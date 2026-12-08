@@ -14,6 +14,7 @@ Kết quả nằm trong ./output/<tên>/: ads.json, ads.csv và thư mục video
 import argparse
 import csv
 import json
+import os
 import random
 import re
 import subprocess
@@ -154,12 +155,16 @@ def scrape(url, max_scrolls, headless):
                                   viewport={"width": 1366, "height": 900})
         page = ctx.new_page()
 
+        gql = []  # (status, số byte, có ad không) của từng lượt gọi GraphQL — để chẩn đoán khi bị chặn
+
         def on_response(resp):
             if "/api/graphql" in resp.url:
                 try:
-                    parse_json_blob(resp.text(), found)
-                except Exception:
-                    pass
+                    text = resp.text()
+                    gql.append((resp.status, len(text), "ad_archive_id" in text))
+                    parse_json_blob(text, found)
+                except Exception as e:
+                    gql.append((resp.status, -1, repr(e)[:80]))
 
         page.on("response", on_response)
         page.goto(url, wait_until="domcontentloaded", timeout=60000)
@@ -179,6 +184,20 @@ def scrape(url, max_scrolls, headless):
             stale = stale + 1 if len(found) == before else 0
             if stale >= 4:  # 4 lần cuộn liền không có gì mới thì coi như hết
                 break
+        debug_dir = os.environ.get("FB_DEBUG_DIR")
+        if debug_dir:  # chụp màn hình + tóm tắt phản hồi để phân biệt "hết QC" với "bị chặn"
+            d = Path(debug_dir)
+            d.mkdir(parents=True, exist_ok=True)
+            q = urllib.parse.parse_qs(urllib.parse.urlparse(url).query)
+            tag = safe_name((q.get("view_all_page_id") or q.get("q") or ["x"])[0])
+            try:
+                page.screenshot(path=str(d / f"{tag}.png"), full_page=False)
+                body = page.inner_text("body")[:3000]
+            except Exception as e:
+                body = f"(không đọc được trang: {e})"
+            (d / f"{tag}.json").write_text(json.dumps({
+                "url": url, "final_url": page.url, "title": page.title(), "ads": len(found),
+                "graphql_calls": gql, "body_text": body}, ensure_ascii=False, indent=2), encoding="utf-8")
         browser.close()
     return list(found.values())
 

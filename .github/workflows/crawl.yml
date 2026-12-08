@@ -11,11 +11,11 @@ on:
       args:
         description: 'Tham số, ví dụ: analyze --project chung-khoan --refresh'
         required: true
-        default: "analyze --project chung-khoan --refresh"
+        default: ""
       result_path:
         description: "Thư mục kết quả cần tải về (artifact)"
         required: true
-        default: "projects/chung-khoan"
+        default: ""
 
 jobs:
   crawl:
@@ -41,6 +41,7 @@ jobs:
         env:
           SCRIPT: ${{ inputs.script }}
           ARGS: ${{ inputs.args }}
+          FB_DEBUG_DIR: _debug
         run: eval "python \"\$SCRIPT\" $ARGS"
 
       - name: Gom file mới / đã thay đổi
@@ -49,7 +50,7 @@ jobs:
           RESULT_PATH: ${{ inputs.result_path }}
         run: |
           mkdir -p _out
-          find "$RESULT_PATH" output -type f -newer /tmp/start_marker 2>/dev/null \
+          find "$RESULT_PATH" output _debug -type f -newer /tmp/start_marker 2>/dev/null \
             | while read -r f; do mkdir -p "_out/$(dirname "$f")"; cp "$f" "_out/$f"; done
           du -sh _out || true
 
