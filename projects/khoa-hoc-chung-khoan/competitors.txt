@@ -25,8 +25,8 @@
 114212403303209   # FireAnt Education - học CK miễn phí (thêm 22/11)
 894533687085632   # FireAnt Invest - khoá hàng hoá phái sinh (thêm 22/11)
 1291556907378925  # Học viện HDSecurities - HD Academy (thêm 22/11)
-197779796755847   # Chứng khoán LPS (198/198 — chuỗi "Học - Hành thành tài")
-2033102266712313  # DNSE (5/5 — Future Tech Summit)
+# 197779796755847   # Chứng khoán LPS — BỎ 07/12: không phải khoá học/đào tạo (198/198 — chuỗi "Học - Hành thành tài")
+# 2033102266712313  # DNSE — BỎ 07/12: không phải khoá học/đào tạo (5/5 — Future Tech Summit)
 
 #@ Khoá học tài chính / chứng chỉ (CFA, ACCA, BCTC)
 100148559966      # Học viện amiCoach - CFA (thêm 22/11)
@@ -41,8 +41,6 @@
 107915428488465   # UniTutor - UniCFA (2/2)
 600060600345511   # Taca - khoá BCTC & thuế (3/3)
 103260535477721   # Audit Care Vietnam - IFRS/ACCA (3/3)
-188962875025436   # Trường doanh nhân HBR - tài chính cho lãnh đạo (3/5)
-215893571789640   # Học viện Quản lý PACE - tài chính cho lãnh đạo (2/4)
 980711205116219   # Khoá Fintech - ĐH Bách khoa HN (2/4)
 
 #@ Tham chiếu: đào tạo trading Forex / vàng
@@ -56,6 +54,10 @@
 110415658701387   # ZEU$ Capital Group (1/1)
 705806329282760   # Giraffe Markets (1/1)
 654016611904007   # Bee Investing Academy (1/1)
+
+#@ Tham chiếu: đào tạo quản trị / doanh nhân (thêm 08/12)
+215893571789640  # Học viện Quản lý PACE - khoá quản trị, lãnh đạo
+188962875025436  # Trường doanh nhân HBR - kế hoạch kinh doanh, marketing cho chủ DN
 
 #@ Cảnh giác: nhóm "chuyên gia" có dấu hiệu lừa đảo
 252387400000877   # "Chuyên gia chứng khoán: NCB" (2/2)

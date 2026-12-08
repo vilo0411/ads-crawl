@@ -1,0 +1,19 @@
+{
+ "url": "https://edu.fireant.vn/canh-bao",
+ "label": "FireAnt",
+ "id": "af8e1c6df268",
+ "final_url": "https://edu.fireant.vn/canh-bao",
+ "error": "",
+ "title": "Cảnh báo · FireAnt Education",
+ "heads": [
+  "Cảnh báo!"
+ ],
+ "fields": [],
+ "buttons": [
+  "Quay lại trang chủ"
+ ],
+ "prices": [],
+ "height": 844,
+ "text": "Cảnh báo!\n\nPhát hiện sử dụng DevTools! Để bảo vệ nội dung khoá học, vui lòng tắt DevTools, extension và thử lại.\n\nNếu hệ thống nhận diện sai, vui lòng thử lại trong chế độ ẩn danh hoặc tắt các extension.\n\nQuay lại trang chủ",
+ "checked_at": 1796721875.739949
+}

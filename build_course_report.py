@@ -22,12 +22,12 @@ from dsc_theme import BASE_CSS, BRAND_STRIP
 ROOT = Path(__file__).resolve().parent
 PROJ = crd.PROJ
 OUT = PROJ / "bao-cao"
-STEM = "Khoa_hoc_chung_khoan_tai_chinh_Facebook_Ads_22-11-2026"
+STEM = "Khoa_hoc_chung_khoan_tai_chinh_Facebook_Ads_08-12-2026"
 CH = "Facebook Ads"
 
 INK, MUTED, LINE, ALT = "#272d2b", "#5b6260", "#d9dcdb", "#f3f4f4"
 PINE, EMERALD, LIME, MINT = "#1d4130", "#1bbe72", "#2ad03d", "#8cffcc"
-SEG_COLOR = {"dt": EMERALD, "ctck": PINE, "cc": "#8a918f", "fx": "#c9cecc", "warn": "#e0e3e2"}
+SEG_COLOR = {"dt": EMERALD, "ctck": PINE, "cc": "#8a918f", "fx": "#c9cecc", "ql": "#a9b0ae", "warn": "#e0e3e2"}
 CH_COLOR = {"Form ngay trên Facebook": PINE, "Landing page có form": EMERALD, "Nhắn tin Messenger": MINT,
             "Tải app": INK, "Bài viết / nội dung": "#8a918f", "Xem video, tương tác": "#d0d4d3"}
 
@@ -38,7 +38,7 @@ E = html.escape
 
 BRAND_NOTE = {
     "Da Vinci Academy": "Có 4 page, 3 page đang chạy và mỗi page một vai trò: page chính chạy series video “Nhà đầu tư trưởng thành” (góc “quyền quyết định đang nằm ở điện thoại người khác”) rồi mời nhắn tin; page “Sói già đầu tư” tặng lớp học online và tài liệu miễn phí; page “Viện đào tạo thực hành” mới mở, dẫn về landing đăng ký ở Hà Nội. Page Hồ Chí Minh đã dừng QC.",
-    "Đặng Trọng Khang": "Bán chương trình “Chiến lược tích sản cổ phiếu 2026–2027”, chốt bằng form ngay trên Facebook. Vừa mở page thứ hai “Học đầu tư bài bản” cho chương trình 5 buổi tối online, dẫn về landing. Tổng 9 mẫu nhân thành 36 QC, toàn bộ mới trong 14 ngày.",
+    "Đặng Trọng Khang": "Bán chương trình “Chiến lược tích sản cổ phiếu 2026–2027”, chốt bằng form ngay trên Facebook. Có 3 page: page chính chốt bằng form Facebook; page “Học đầu tư bài bản” cho chương trình 5 buổi tối online, dẫn về landing; page “Bí Mật Đầu Tư CK” chạy một mẫu khoá 5 ngày từ năm 2023, dẫn về dangtrongkhang.vn (trang đích nay báo 404).",
     "AYP · Nguyễn Hữu Trí": "11 mẫu về tài chính, toàn bộ mới trong 14 ngày: thử nhiều câu chuyện khách hàng (lo đám cưới, lo cho con, trả nợ) cho Intelligent Money, The Intelligent Investor và coaching tài chính 1-1, dẫn về landing có form.",
     "Nguyễn Ngọc Nghĩa": "Khoá “AI Trading” học offline 1 ngày tại hội trường; hứa dùng AI/EA đặt lệnh thay người. Có mẫu đã chạy 47 ngày.",
     "Cole.vn · Quant": "Chuyên đề Quant trading 12 buổi cho nhà đầu tư và người làm IT/Data; mọi mẫu chốt qua Messenger “nhận tư vấn miễn phí”. 3 mẫu đã chạy từ 30 ngày trở lên.",
@@ -47,9 +47,6 @@ BRAND_NOTE = {
     "LITADO · Money Master": "Trường đào tạo digital marketing mở thêm lớp tài chính Money Master K100 (offline Hà Nội, khai giảng 18/12, Early Bird giảm 24%); nhân 2 mẫu thành nhiều QC, chốt qua Messenger.",
     "ProX Community": "Cộng đồng học đầu tư, mồi là “trải nghiệm 2 tuần ProX Community”.",
     "AFA Research & Education": "Bán khoá “Phân tích kinh tế vĩ mô ứng dụng trong đầu tư”, lấy chủ đề GDP, lạm phát 2027 làm nội dung kéo người xem.",
-    "Bí Mật Đầu Tư CK": "Một mẫu “5 ngày học đầu tư chứng khoán nhân quả” chạy liên tục từ năm 2023; kể chuyện từng thua lỗ.",
-    "LPS": "344 QC kéo tải app LOOP. Khoảng một nửa số mẫu dùng “quà tặng tri thức” (100 video học, tài liệu) làm mồi, đi kèm quà tiền, cổ phiếu và miễn phí giao dịch.",
-    "DNSE": "Đẩy sự kiện DNSE Future Tech Summit (20/11) và công cụ DNSE MCP (AI phân tích, backtest). Chủ yếu dẫn về bài viết, chưa thu lead trực tiếp.",
     "FireAnt": "2 page: FireAnt Education quảng bá nền tảng “học đầu tư chứng khoán miễn phí 100%”; FireAnt Invest dùng khoá học miễn phí về bạc phái sinh và bộ 27 chỉ báo làm mồi mở tài khoản hàng hoá phái sinh, kèm nhiều video ngắn kiến thức.",
     "HDSecurities": "HDS ra mắt HD Academy: lộ trình học theo giai đoạn cho người mới (“Tân binh”), chốt qua Messenger và landing.",
     "SAPP Academy": "Brand lớn nhất, 5 page tách theo sản phẩm (CFA, CFA Online, ACCA, CMA, IFRS). Dùng đủ bộ “mồi” thu lead: học thử miễn phí, ebook và template, tư vấn lộ trình, webinar chuyên môn; nhấn cơ hội vào Big4 và ứng dụng AI.",
@@ -74,50 +71,68 @@ def pct(n, d):
     return round(100 * n / d) if d else 0
 
 
+PREV_DT = {"brands": 10, "designs": 56}  # nhóm đào tạo chứng khoán ở kỳ 22/11, để so sánh
+
+
 def findings(D):
     S = {s["key"]: s for s in D["segments"]}
     B = {b["brand"]: b for b in D["brands"]}
-    dt, cc, ct = S["dt"], S["cc"], S["ctck"]
-    land = dt["channels"]["Landing page có form"]
+    dt, cc, ql = S["dt"], S["cc"], S["ql"]
+    nb = lambda name, k="designs": B.get(name, {}).get(k, 0)
+    land, msg = dt["channels"]["Landing page có form"], dt["channels"]["Nhắn tin Messenger"]
+    pace = B.get("Học viện Quản lý PACE", {})
     return [
-        ("Thị trường QC khoá học chứng khoán còn nhỏ và rất mới",
-         f"Chỉ {dt['brands']} brand đào tạo chứng khoán đang chạy {CH}, tổng {dt['designs']} mẫu thiết kế. "
-         f"{dt['new14_pct']}% số mẫu mới xuất hiện trong 14 ngày và chỉ {dt['d30']} mẫu đã chạy từ 30 ngày trở lên. "
-         f"Nhóm chứng chỉ tài chính (CFA, ACCA…) lớn gấp {round(cc['designs'] / max(dt['designs'], 1))} lần, có {cc['d30']} mẫu chạy từ 30 ngày trở lên."),
-        ("Một brand thường chạy nhiều fanpage",
-         f"SAPP Academy chạy 5 page tách theo sản phẩm ({B['SAPP Academy']['designs']} mẫu); FTMS chạy 2 page theo cơ sở; "
-         f"Da Vinci Academy có 4 page, mỗi page chốt một kiểu khác nhau (Messenger, video, landing). Đặng Trọng Khang và FireAnt cũng vừa tách thêm page thứ hai. "
-         "Báo cáo gộp số liệu theo brand để không tính một đối thủ thành nhiều."),
-        ("Cách chốt khách phụ thuộc thói quen từng brand",
-         f"{land}/{dt['designs']} mẫu dẫn về landing có form, nhưng 11 mẫu trong số đó là của AYP và 7 của Nguyễn Ngọc Nghĩa. "
-         f"Messenger ({dt['channels']['Nhắn tin Messenger']} mẫu) gần như chỉ có Cole.vn và Da Vinci; form ngay trên Facebook chỉ Đặng Trọng Khang dùng. "
-         f"Nhóm chứng chỉ dùng Messenger nhiều nhất ({cc['channels']['Nhắn tin Messenger']}/{cc['designs']} mẫu, chủ yếu FTMS). "
+        ("Nhóm đào tạo chứng khoán thu hẹp mạnh",
+         f"Lượt {D['snapshot']} chỉ thấy {dt['brands']} brand đào tạo chứng khoán, {dt['designs']} mẫu "
+         f"(ngày {D['prev']}: {PREV_DT['brands']} brand, {PREV_DT['designs']} mẫu). {len(D['stopped'])} brand có QC ngày 22/11 đã dừng hẳn "
+         "(Quang Dũng DBD, Phạm Thành Biên, LITADO…; đã kiểm tra trên Ad Library). "
+         f"Nhóm chứng chỉ tài chính vẫn lớn nhất: {cc['designs']} mẫu, {cc['d30']} mẫu chạy từ 30 ngày trở lên."),
+        ("AYP chiếm hơn nửa số mẫu nhóm chứng khoán",
+         f"AYP · Nguyễn Hữu Trí có {nb('AYP · Nguyễn Hữu Trí')}/{dt['designs']} mẫu, {nb('AYP · Nguyễn Hữu Trí', 'new14')} mẫu mới trong 14 ngày, "
+         f"đều dẫn về landing có form. Nguyễn Ngọc Nghĩa giữ {nb('Nguyễn Ngọc Nghĩa')} mẫu, nhân thành {nb('Nguyễn Ngọc Nghĩa', 'ads')} QC. "
+         f"Đặng Trọng Khang chỉ còn {nb('Đặng Trọng Khang')} mẫu, {nb('Đặng Trọng Khang', 'ads')} QC ({D['prev']}: 10 mẫu, 39 QC)."),
+        ("Cách chốt: landing có form là chính, không ai dùng form Facebook",
+         f"{land}/{dt['designs']} mẫu nhóm chứng khoán dẫn về landing có form (AYP {nb('AYP · Nguyễn Hữu Trí')}, Nguyễn Ngọc Nghĩa 7). "
+         f"Messenger ({msg} mẫu) chỉ có Cole.vn và Da Vinci. Nhóm chứng chỉ dùng Messenger {cc['channels']['Nhắn tin Messenger']}/{cc['designs']} mẫu. "
+         f"Nhóm tham chiếu quản trị ngược lại: PACE dùng form ngay trên Facebook cho {pace.get('channels', {}).get('Form ngay trên Facebook', 0)}/{pace.get('designs', 0)} mẫu. "
          "Chưa có số liệu chi phí hay chuyển đổi để biết kênh nào hiệu quả hơn."),
-        ("Ưu đãi của nhóm chứng khoán còn mỏng, nhóm chứng chỉ có “mồi” bài bản",
-         f"Trong {dt['edu_designs']} mẫu đào tạo chứng khoán, ưu đãi gặp nhiều nhất chỉ là giới hạn suất ({dt['offers']['Giới hạn suất / hạn chót']} mẫu) "
-         f"và tư vấn miễn phí ({dt['offers']['Tư vấn lộ trình miễn phí']}); không brand nào công bố học phí. "
-         f"Nhóm chứng chỉ dùng tư vấn lộ trình ({cc['offers']['Tư vấn lộ trình miễn phí']}), học thử miễn phí ({cc['offers']['Học thử / tham dự miễn phí']}) "
-         f"và tặng ebook, template ({cc['offers']['Tặng tài liệu / ebook / template']})."),
-        ("Thông điệp xoay quanh phương pháp và uy tín người dạy",
+        ("Ưu đãi nhóm chứng khoán gần như trống, nhóm chứng chỉ có “mồi” bài bản",
+         f"Trong {dt['edu_designs']} mẫu đào tạo chứng khoán, không mẫu nào mời học thử miễn phí hay công bố học phí; "
+         f"tư vấn miễn phí ({dt['offers']['Tư vấn lộ trình miễn phí']}) và tặng tài liệu ({dt['offers']['Tặng tài liệu / ebook / template']}) đều của Cole.vn. "
+         f"Nhóm chứng chỉ dùng tư vấn lộ trình ({cc['offers']['Tư vấn lộ trình miễn phí']}), học thử miễn phí ({cc['offers']['Học thử / tham dự miễn phí']}), "
+         f"tặng ebook, template ({cc['offers']['Tặng tài liệu / ebook / template']}) và ưu đãi học phí ({cc['offers']['Ưu đãi học phí / học bổng']})."),
+        ("Thông điệp: phương pháp, uy tín người dạy và AI",
          f"Nhóm chứng khoán nói nhiều nhất về phương pháp đầu tư cụ thể ({dt['hooks']['Phương pháp đầu tư cụ thể']}/{dt['edu_designs']} mẫu), "
-         f"uy tín giảng viên ({dt['hooks']['Uy tín giảng viên, thành tích học viên']}) và người mới bắt đầu ({dt['hooks']['Người mới, bắt đầu từ 0']}). "
-         f"Góc “thoát phụ thuộc phím hàng” mới có {dt['hooks']['Thoát phụ thuộc ‘phím hàng’']} mẫu. "
-         f"Nhóm chứng chỉ bán bằng sự nghiệp, Big4, thu nhập ({cc['hooks']['Sự nghiệp, Big4, thu nhập']}/{cc['edu_designs']} mẫu)."),
+         f"uy tín giảng viên ({dt['hooks']['Uy tín giảng viên, thành tích học viên']}), AI và công nghệ ({dt['hooks']['AI & công nghệ']}) "
+         f"và người mới bắt đầu ({dt['hooks']['Người mới, bắt đầu từ 0']}). Góc “thoát phụ thuộc phím hàng” có {dt['hooks']['Thoát phụ thuộc ‘phím hàng’']} mẫu. "
+         f"Nhóm chứng chỉ bán bằng sự nghiệp, Big4, thu nhập ({cc['hooks']['Sự nghiệp, Big4, thu nhập']}/{cc['edu_designs']} mẫu) và AI ({cc['hooks']['AI & công nghệ']})."),
+        ("Tham chiếu mới: đào tạo quản trị cho chủ doanh nghiệp",
+         f"PACE và HBR có {ql['designs']} mẫu, {ql['stages']['Chuyển đổi']} mẫu ở tầng chuyển đổi. PACE bán khoá quản trị, lãnh đạo bằng form Facebook; "
+         "HBR bán khoá kế hoạch kinh doanh, marketing qua Messenger. Đây là tham chiếu cách bán khoá giá cao cho người đi làm, không phải đối thủ trực tiếp."),
     ]
 
 
-OPPORTUNITIES = [
-    ("Thêm “mồi” rõ ràng trước khi bán khoá",
-     "Ở nhóm chứng khoán, học thử miễn phí chỉ có 10 mẫu và 7 trong số đó là của Đặng Trọng Khang; ebook, tài liệu có 5 mẫu. Nhóm chứng chỉ (SAPP, FTMS) dùng các mồi này đều hơn. Đây là hướng nên thử, chưa có số liệu hiệu quả để khẳng định."),
-    ("Tự kiểm chứng cách chốt thay vì chép số đếm",
-     "Số mẫu theo từng kênh chủ yếu phản ánh thói quen của 1–2 brand, không cho biết kênh nào ra học viên tốt hơn. Nên giữ cùng một mồi và chia ngân sách thử landing, form Facebook và Messenger, đo chi phí mỗi lead và tỉ lệ chốt."),
-    ("Khai thác góc “tự ra quyết định, không phụ thuộc phím hàng”",
-     "Đây là nỗi đau thật của nhà đầu tư cá nhân nhưng mới vài mẫu sử dụng (Da Vinci, AYP). Nên kết hợp với bằng chứng cụ thể: lộ trình học, bài tập, kết quả học viên có kiểm chứng."),
-    ("Theo dõi các đối thủ đang tăng tốc",
-     "AYP (11 mẫu khoá tài chính, toàn bộ mới), Đặng Trọng Khang (9 mẫu nhân thành 36 QC, mở thêm page thứ hai) và FireAnt (khoá học miễn phí, 10/12 mẫu mới) đều mới đẩy mạnh trong 2 tuần gần đây. Nên cào lại sau 2–4 tuần để xem mẫu nào còn chạy."),
-    ("Giữ thông điệp an toàn",
-     "Tránh hứa lợi nhuận hay “thu nhập cao” như một số page Forex và page có dấu hiệu lừa đảo. Thông điệp về kỹ năng, phương pháp và quản trị rủi ro vừa an toàn vừa tạo khác biệt."),
-]
+def opportunities(D):
+    S = {s["key"]: s for s in D["segments"]}
+    B = {b["brand"]: b for b in D["brands"]}
+    dt, cc = S["dt"], S["cc"]
+    nb = lambda name, k="designs": B.get(name, {}).get(k, 0)
+    return [
+        ("Thêm “mồi” rõ ràng trước khi bán khoá",
+         f"Ở lượt {D['snapshot']}, không mẫu nào của nhóm chứng khoán mời học thử miễn phí ({D['prev']}: 10 mẫu, chủ yếu Đặng Trọng Khang); "
+         f"tặng tài liệu chỉ có {dt['offers']['Tặng tài liệu / ebook / template']} mẫu. Nhóm chứng chỉ dùng học thử ({cc['offers']['Học thử / tham dự miễn phí']} mẫu) "
+         "và ebook đều đặn hơn. Đây là khoảng trống nên thử, chưa có số liệu hiệu quả để khẳng định."),
+        ("Tự kiểm chứng cách chốt thay vì chép số đếm",
+         "Số mẫu theo từng kênh chủ yếu phản ánh thói quen của 1–2 brand, không cho biết kênh nào ra học viên tốt hơn. Nên giữ cùng một mồi và chia ngân sách thử landing, form Facebook và Messenger, đo chi phí mỗi lead và tỉ lệ chốt."),
+        ("Khai thác góc “tự ra quyết định, không phụ thuộc phím hàng”",
+         f"Đây là nỗi đau thật của nhà đầu tư cá nhân nhưng mới {dt['hooks']['Thoát phụ thuộc ‘phím hàng’']} mẫu sử dụng. Nên kết hợp với bằng chứng cụ thể: lộ trình học, bài tập, kết quả học viên có kiểm chứng."),
+        ("Theo dõi các đối thủ đang tăng tốc",
+         f"AYP ({nb('AYP · Nguyễn Hữu Trí')} mẫu, {nb('AYP · Nguyễn Hữu Trí', 'new14')} mẫu mới trong 14 ngày) và FireAnt ({nb('FireAnt', 'new14')}/{nb('FireAnt')} mẫu mới) đang đẩy mạnh. "
+         "Các brand đã dừng QC (Quang Dũng, Phạm Thành Biên, LITADO…) nên cào lại sau 2–4 tuần: brand quay lại chạy thường là đang mở khoá mới."),
+        ("Giữ thông điệp an toàn",
+         "Tránh hứa lợi nhuận hay “thu nhập cao” như một số page Forex và page có dấu hiệu lừa đảo. Thông điệp về kỹ năng, phương pháp và quản trị rủi ro vừa an toàn vừa tạo khác biệt."),
+    ]
+
 
 # ── Landing page: đọc từ projects/<project>/landing/deep (landing_deep.py), nội dung viết tay sau khi đọc từng trang ──
 LANDING_PATTERNS = [
@@ -201,8 +216,9 @@ LANDINGS = [  # id = tên file trong landing/deep; seg để nhóm
      "offer": ["Tặng 3 tháng cộng đồng Pro Vàng / VIP Tích sản, cẩm nang MA", "Ghi “tỷ lệ thắng 86–90%”, “lợi nhuận kỳ vọng $300–2.000+/tháng”: dạng hứa hẹn lợi nhuận nên tránh"],
      "form": "Tên, SĐT Zalo/Telegram, email, chọn khoá", "after": "Hỗ trợ qua Zalo/Telegram"},
 ]
-LANDING_NONE = ("Không có landing (chốt qua Messenger hoặc form trên Facebook): Cole.vn Quant, LITADO, page chính Da Vinci, LPS (dẫn về app). "
-                "Landing của FireAnt Education chặn trình duyệt tự động nên không đọc được. AYP còn chạy 16 mẫu QC cho khoá kỹ năng mềm, hướng nghiệp: không đưa vào đây và không tính vào số liệu.")
+LANDING_NONE = ("Landing đọc ngày 22/11/2026, chưa đọc lại; một số brand không còn QC ở lượt 08/12. "
+                "Không có landing (chốt qua Messenger hoặc form trên Facebook): Cole.vn Quant, LITADO, page chính Da Vinci, PACE (form Facebook). "
+                "Landing của FireAnt Education chặn trình duyệt tự động nên không đọc được. Mẫu QC khoá kỹ năng mềm, hướng nghiệp của AYP không đưa vào đây và không tính vào số liệu.")
 
 
 GLOSSARY = [
@@ -248,7 +264,7 @@ def chart_brands(D, path):
     ax.set_axisbelow(True)
     from matplotlib.patches import Patch
     names = {s["key"]: s["name"] for s in D["segments"]}
-    handles = [Patch(color=SEG_COLOR[k], label=names[k]) for k in ("dt", "ctck", "cc", "fx")]
+    handles = [Patch(color=SEG_COLOR[k], label=names[k]) for k in ("dt", "ctck", "cc", "fx", "ql")]
     handles.append(Patch(facecolor="#bbbbbb", alpha=.5, hatch="////", edgecolor="white", label="Phần sọc: mẫu mới trong 14 ngày"))
     ax.legend(handles=handles, loc="lower right", frameon=False, fontsize=9)
     fig.tight_layout()
@@ -419,12 +435,12 @@ def brand_block(b):
 
 
 def landing_html():
-    seg_title = {"dt": "Đào tạo đầu tư chứng khoán", "ctck": "Công ty chứng khoán dùng đào tạo", "cc": "Tham chiếu: chứng chỉ tài chính", "fx": "Tham chiếu: Forex / vàng"}
+    seg_title = {"dt": "Đào tạo đầu tư chứng khoán", "ctck": "Công ty chứng khoán dùng đào tạo", "cc": "Tham chiếu: chứng chỉ tài chính", "fx": "Tham chiếu: Forex / vàng", "ql": "Tham chiếu: đào tạo quản trị / doanh nhân"}
     pat = "".join(f"<div><h3>{E(t)}</h3><p>{E(p)}</p></div>" for t, p in LANDING_PATTERNS)
     rows = "".join(f"<tr><td><b>{E(l['brand'])}</b></td><td>{E(l['product'])}</td><td class='price'>{E(l['price'])}</td><td>{E(l['form'])}</td></tr>"
                    for l in LANDINGS if l["seg"] == "dt")
     cards = []
-    for seg in ("dt", "ctck", "cc", "fx"):
+    for seg in ("dt", "ctck", "cc", "fx", "ql"):
         ll = [l for l in LANDINGS if l["seg"] == seg]
         if not ll:
             continue
@@ -482,7 +498,7 @@ def build_html(D, path):
         f"<td class='n'>{b['max_days']}</td></tr>" for b in main_brands(D))
     profiles = "".join(f"<h3 style='margin-top:32px'>{E(s['name'])}</h3><p class='note'>{E(s['desc'])}</p>"
                        + "".join(brand_block(b) for b in D["brands"] if b["seg"] == s["key"]) for s in D["segments"])
-    opp = "".join(f"<div><h3>{E(t)}</h3><p>{E(p)}</p></div>" for t, p in OPPORTUNITIES)
+    opp = "".join(f"<div><h3>{E(t)}</h3><p>{E(p)}</p></div>" for t, p in opportunities(D))
     excl = "".join(f"<tr><td>{E(a)}</td><td>{E(b)}</td></tr>" for a, b in D["excluded"])
     toc = "".join(f"<a href='#{i}'>{E(t)}</a>" for i, t in [
         ("tom-tat", "Tóm tắt"), ("doc", "Cách đọc"), ("buc-tranh", "Bức tranh chung"), ("brand", "Brand nhiều page"),
@@ -530,14 +546,14 @@ def build_html(D, path):
 
 <h2 id="dinh-dang">6. Định dạng creative</h2>
 <div class="tbl"><table><thead><tr><th>Brand</th><th class="n">Mẫu</th><th class="n">Video</th><th class="n">Độ dài video (trung vị)</th><th>Tỉ lệ khung phổ biến</th><th class="n">Mẫu lâu nhất (ngày)</th></tr></thead><tbody>{fmt_rows}</tbody></table></div>
-<p class="note">Các KOL chứng khoán dùng video dài 1–4 phút (trích buổi giảng, chia sẻ); LPS và ATFX dùng video ngắn khoảng 10 giây.</p>
+<p class="note">Các KOL chứng khoán dùng video dài 1–4 phút (trích buổi giảng, chia sẻ); ATFX dùng video ngắn khoảng 20 giây.</p>
 
 <h2 id="ho-so" class="pb">7. Hồ sơ từng brand</h2>
 <p class="note">Mỗi brand hiện tối đa 4 mẫu, ưu tiên mẫu về đào tạo chạy lâu nhất. Bấm vào mẫu để mở trên Meta Ad Library.</p>
 {profiles}
 
 <h2 id="landing" class="pb">8. Landing page: họ bán gì, offer gì</h2>
-<p class="lead">Mở từng link đích của QC bằng trình duyệt điện thoại, chụp toàn trang và đọc nội dung (ngày {D['snapshot']}). Bấm vào ảnh để xem toàn trang.</p>
+<p class="lead">Mở từng link đích của QC bằng trình duyệt điện thoại, chụp toàn trang và đọc nội dung (ngày {D['landing_date']}, chưa đọc lại ở kỳ {D['snapshot']}). Bấm vào ảnh để xem toàn trang.</p>
 {landing_html()}
 
 <h2 id="goi-y" class="pb">9. Gợi ý cho chiến dịch khoá học chứng khoán</h2>
@@ -547,6 +563,8 @@ def build_html(D, path):
 <h2 id="phu-luc">Phụ lục · Phương pháp và giới hạn</h2>
 <ul>
 <li>Nguồn: Meta Ad Library, Việt Nam, chỉ QC đang chạy, cào ngày {D['snapshot']}. Danh sách đối thủ lấy từ 4 lượt tìm theo hơn 90 cụm từ khoá (khoá học chứng khoán, phân tích kỹ thuật, price action, tích sản, phím hàng, tự do tài chính, CFA…), sau đó lọc tay.</li>
+<li><b>Giới hạn lượt {D['snapshot']}:</b> cào từ máy chủ GitHub, Facebook chỉ trả lô QC đầu tiên (khoảng 30 QC mỗi page), không tải thêm khi cuộn. Page bị cắt (lấy được / số QC Ad Library hiển thị): {E(', '.join(D['capped']) or 'không có')}. {len(D['stopped'])} brand không còn QC đang chạy, đã kiểm tra bằng ảnh chụp Ad Library (xem bảng dưới).</li>
+<li>Kỳ trước ({D['prev']}) lưu ở crawl-2026-11-22/, kỳ này ở crawl-2026-12-08/.</li>
 <li>Chỉ giữ fanpage có ít nhất một QC nói về khoá học hoặc đào tạo. Tìm kiếm của Ad Library không ổn định giữa các lượt, nên danh sách có thể còn sót đơn vị nhỏ.</li>
 <li>Mẫu thiết kế được gộp theo hình ảnh hoặc video giống nhau. Cách chốt và tầng phễu được suy ra từ nút CTA và trang đích (đã mở {len(D.get('landings', [])) or 'các'} link bằng trình duyệt mobile).</li>
 <li>Ưu đãi và thông điệp được gắn nhãn bằng quy tắc từ khoá trên caption, đã đối chiếu mẫu thủ công; một số nhãn có thể sót hoặc nhầm ở mức nhỏ.</li>
@@ -600,10 +618,11 @@ def slide_specs(D):
     add({"title": "Cách đọc báo cáo", "blocks": [
         {"type": "table", "x": 60, "y": 130, "w": 1160, "h": 520, "cols": [260, 900], "header": None,
          "rows": [[a, b] for a, b in GLOSSARY], "bold_first": True, "size": 15}]})
-    add({"title": "5 điểm chính", "blocks": [
-        {"type": "findings", "x": 60, "y": 120, "w": 1160, "h": 560, "items": F}]})
+    for i in range(0, len(F), 3):  # 3 điểm mỗi slide để chữ không tràn
+        add({"title": f"{len(F)} điểm chính ({i // 3 + 1}/{(len(F) + 2) // 3})", "blocks": [
+            {"type": "findings", "x": 60, "y": 120, "w": 1160, "h": 560, "items": F[i:i + 3], "start": i + 1}]})
     seg_rows = [[s["name"], s["brands"], s["pages"], s["ads"], s["designs"], f"{s['new14_pct']}%", s["d30"]] for s in seg_main]
-    add({"title": f"Bức tranh chung: 4 nhóm đối thủ trên {CH}",
+    add({"title": f"Bức tranh chung: {len(seg_main)} nhóm đối thủ trên {CH}",
          "kicker": "Nhóm chính là đào tạo đầu tư chứng khoán; các nhóm còn lại để so sánh cách làm.",
          "blocks": [{"type": "table", "x": 60, "y": 150, "w": 1160, "h": 300, "cols": [420, 110, 110, 120, 120, 150, 130],
                      "header": ["Nhóm", "Brand", "Fanpage", "QC", "Mẫu", "Mẫu mới 14 ngày", "Mẫu ≥ 30 ngày"],
@@ -642,19 +661,20 @@ def slide_specs(D):
     per = 16  # số dòng mỗi slide để bảng không tràn
     for i in range(0, len(fmt), per):
         add({"title": "Định dạng creative" + (f" ({i // per + 1})" if len(fmt) > per else ""),
-             "kicker": "KOL chứng khoán dùng video dài 1–4 phút (trích buổi giảng); LPS, ATFX dùng video ngắn khoảng 10 giây.",
+             "kicker": "KOL chứng khoán dùng video dài 1–4 phút (trích buổi giảng); ATFX dùng video ngắn khoảng 20 giây.",
              "blocks": [{"type": "table", "x": 60, "y": 128, "w": 1160, "h": 540, "cols": [380, 110, 120, 220, 180, 150],
                          "header": ["Brand", "Mẫu", "Video", "Độ dài video (trung vị)", "Tỉ lệ khung", "Mẫu lâu nhất (ngày)"],
                          "rows": fmt[i:i + per], "size": 11, "num_from": 1, "compact": True}]})
     order = [("dt", "Hồ sơ: đào tạo đầu tư chứng khoán"), ("ctck", "Hồ sơ: CTCK dùng đào tạo"),
-             ("cc", "Hồ sơ: chứng chỉ & nghề tài chính"), ("fx", "Hồ sơ: tham chiếu Forex / vàng")]
+             ("cc", "Hồ sơ: chứng chỉ & nghề tài chính"), ("fx", "Hồ sơ: tham chiếu Forex / vàng"),
+             ("ql", "Hồ sơ: tham chiếu đào tạo quản trị / doanh nhân")]
     for seg, title in order:
         bb = [b for b in D["brands"] if b["seg"] == seg]
         for i in range(0, len(bb), 3):
             chunk = bb[i:i + 3]
             add({"title": title + (f" ({i // 3 + 1})" if len(bb) > 3 else ""),
                  "blocks": [{"type": "profiles", "x": 60, "y": 120, "w": 1160, "h": 545, "brands": chunk}]})
-    add({"title": "Landing page: 6 điểm chung", "kicker": "Đọc toàn trang link đích của QC bằng trình duyệt điện thoại.",
+    add({"title": "Landing page: 6 điểm chung", "kicker": f"Đọc toàn trang link đích của QC bằng trình duyệt điện thoại, ngày {D['landing_date']}.",
          "blocks": [{"type": "findings", "x": 60, "y": 130, "w": 1160, "h": 560, "items": LANDING_PATTERNS}]})
     ll = [l for l in LANDINGS if l["seg"] == "dt"]
     for i in range(0, len(ll), 2):
@@ -666,16 +686,18 @@ def slide_specs(D):
              "blocks": [{"type": "landings", "x": 60, "y": 150, "w": 1160, "h": 530, "items": ll[i:i + 2]}]})
     add({"title": "Gợi ý cho chiến dịch khoá học chứng khoán",
          "kicker": "Hướng nên thử rút ra từ QC đang chạy; chưa có số liệu hiệu quả của đối thủ.",
-         "blocks": [{"type": "findings", "x": 60, "y": 150, "w": 1160, "h": 540, "items": OPPORTUNITIES}]})
+         "blocks": [{"type": "findings", "x": 60, "y": 150, "w": 1160, "h": 540, "items": opportunities(D)}]})
     add({"title": "Phụ lục: phương pháp, giới hạn, loại trừ", "blocks": [
-        {"type": "bullets", "x": 60, "y": 120, "w": 1160, "h": 250, "size": 14, "items": [
+        {"type": "bullets", "x": 60, "y": 112, "w": 1160, "h": 300, "size": 12, "items": [
             f"Nguồn: Meta Ad Library, Việt Nam, chỉ QC đang chạy, cào ngày {D['snapshot']}; hơn 90 cụm từ khoá qua 4 lượt tìm, lọc tay.",
+            f"Giới hạn lượt {D['snapshot']}: Facebook chỉ trả ~30 QC/page khi cào từ máy chủ GitHub. Page bị cắt (lấy được/thực có): {', '.join(D['capped'])}. "
+            f"{len(D['stopped'])} brand không còn QC đang chạy (đã kiểm tra ảnh chụp Ad Library).",
             "Chỉ giữ fanpage có ít nhất một QC nói về khoá học/đào tạo. Tìm kiếm của Ad Library không ổn định nên có thể sót đơn vị nhỏ.",
             "Tỉ lệ tính theo mẫu thiết kế. Cách chốt, tầng phễu suy ra từ CTA và trang đích. Ưu đãi, thông điệp gắn nhãn bằng quy tắc từ khoá, đã đối chiếu mẫu.",
             "Số ngày chạy và số QC nhân bản là tín hiệu quan sát, không phải bằng chứng ngân sách hay hiệu quả.",
             "Cảnh giác: " + BRAND_NOTE["“Chuyên gia chứng khoán: NCB”"]]},
-        {"type": "table", "x": 60, "y": 400, "w": 1160, "h": 280, "cols": [420, 740], "header": ["Đã cào nhưng loại", "Lý do"],
-         "rows": [list(r) for r in D["excluded"]], "size": 12}]})
+        {"type": "table", "x": 60, "y": 420, "w": 1160, "h": 270, "cols": [420, 740], "header": ["Đã cào nhưng loại", "Lý do"],
+         "rows": [list(r) for r in D["excluded"]], "size": 10}]})
     return slides
 
 
@@ -736,7 +758,8 @@ def slide_html(spec, i, n):
         st = f"left:{b['x']}px;top:{b['y']}px;width:{b['w']}px;height:{b['h']}px;font-size:{b.get('size', 14)}px"
         t = b["type"]
         if t == "text":
-            out.append(f"<div class='blk' style='{st};line-height:1.45;font-weight:{700 if b.get('bold') else 400}'>{E(b['text'])}</div>")
+            out.append(f"<div class='blk' style='{st};line-height:1.45;white-space:pre-line;color:{b.get('color', 'inherit')};"
+                       f"font-weight:{700 if b.get('bold') else 400}'>{E(b['text'])}</div>")
         elif t == "bullets":
             out.append(f"<div class='blk' style='{st}'><ul style='margin:0;padding-left:20px;line-height:1.5'>"
                        + "".join(f"<li style='margin-bottom:6px'>{E(x)}</li>" for x in b["items"]) + "</ul></div>")
@@ -745,7 +768,7 @@ def slide_html(spec, i, n):
         elif t == "findings":
             out.append(f"<div class='blk' style='{st}'>" + "".join(
                 f"<div class='fi'><div class='n'>{k}</div><div><h3>{E(a)}</h3><p>{E(p)}</p></div></div>"
-                for k, (a, p) in enumerate(b["items"], 1)) + "</div>")
+                for k, (a, p) in enumerate(b["items"], b.get("start", 1))) + "</div>")
         elif t == "table":
             cols = "".join(f"<col style='width:{c}px'>" for c in b["cols"])
             head = ("<thead><tr>" + "".join(f"<th class='{'n' if b.get('num_from') is not None and j >= b['num_from'] and j <= b.get('num_to', 99) else ''}'>{E(h)}</th>"
@@ -875,12 +898,16 @@ def build_pptx(specs, path):
             tf.word_wrap = True
             p = tf.paragraphs[0]
             p.text = ""
-            r = p.add_run()
-            r.text = str(text)
-            r.font.size, r.font.bold, r.font.name = Pt(sz), bold, FONT
-            r.font.color.rgb = rgb(color)
-            if align:
-                p.alignment = align
+            # one paragraph per line so "\n" renders as a real line break in PowerPoint
+            for k, line in enumerate(str(text).split("\n")):
+                if k:
+                    p = tf.add_paragraph()
+                r = p.add_run()
+                r.text = line
+                r.font.size, r.font.bold, r.font.name = Pt(sz), bold, FONT
+                r.font.color.rgb = rgb(color)
+                if align:
+                    p.alignment = align
         r0 = 0
         if header:
             for j, h in enumerate(header):
@@ -915,7 +942,7 @@ def build_pptx(specs, path):
         for b in spec["blocks"]:
             t = b["type"]
             if t == "text":
-                tb(s, b["x"], b["y"], b["w"], b["h"], b["text"], b.get("size", 14), b.get("bold", False))
+                tb(s, b["x"], b["y"], b["w"], b["h"], b["text"].split("\n"), b.get("size", 14), b.get("bold", False), b.get("color", INK))
             elif t == "bullets":
                 tb(s, b["x"], b["y"], b["w"], b["h"], ["• " + x for x in b["items"]], b.get("size", 14))
             elif t == "image":
@@ -923,7 +950,7 @@ def build_pptx(specs, path):
             elif t == "findings":
                 y = b["y"]
                 step = b["h"] / len(b["items"])
-                for k, (a, ptxt) in enumerate(b["items"], 1):
+                for k, (a, ptxt) in enumerate(b["items"], b.get("start", 1)):
                     r = rect(s, b["x"], y + 2, 30, 30, LIME)
                     r.text_frame.text = str(k)
                     rr = r.text_frame.paragraphs[0].runs[0]

@@ -17,7 +17,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 PROJ = ROOT / "projects/khoa-hoc-chung-khoan"
-SNAPSHOT_DATE = "22/11/2026"
+SNAPSHOT_DATE = "08/12/2026"
+PREV_DATE = "22/11/2026"      # kỳ cào trước (lưu ở crawl-2026-11-22/)
+LANDING_DATE = "22/11/2026"   # landing/deep đọc ở kỳ trước, chưa đọc lại
+# Lượt 08/12 cào trên máy chủ GitHub: Facebook chỉ trả lô QC đầu (~30/page), không tải thêm khi cuộn.
+# crawl-2026-12-08/_debug: text trang Ad Library từng page (lượt chẩn đoán crawl-3), dùng để lấy số QC thật
+PAGE_CAP = 30
 
 # ── Phân khúc & brand. Ánh xạ page_id → brand viết tay, không đoán theo tên. ──
 SEGMENTS = [
@@ -25,6 +30,7 @@ SEGMENTS = [
     ("ctck", "Công ty chứng khoán dùng đào tạo", "CTCK dùng khoá học, sự kiện làm mồi mở tài khoản"),
     ("cc", "Chứng chỉ & nghề tài chính", "CFA, ACCA, CMA, IFRS, BCTC cho sinh viên và người đi làm"),
     ("fx", "Tham chiếu: đào tạo Forex / vàng", "Sàn và chuyên gia Forex, vàng dùng đào tạo kéo khách"),
+    ("ql", "Tham chiếu: đào tạo quản trị / doanh nhân", "Khoá quản trị, kinh doanh cho chủ doanh nghiệp và lãnh đạo"),
     ("warn", "Cảnh giác", "Page tự xưng chuyên gia, có dấu hiệu lừa đảo"),
 ]
 BRANDS = [  # (brand, segment, [(page_id, vai trò ngắn)])
@@ -33,19 +39,17 @@ BRANDS = [  # (brand, segment, [(page_id, vai trò ngắn)])
                                 ("150389878953916", "Chi nhánh HCM · chuỗi chuyên đề"),
                                 ("140790359120072", "Viện đào tạo thực hành · landing Hà Nội")]),
     ("Đặng Trọng Khang", "dt", [("103560292523362", "KOL · tích sản cổ phiếu"),
-                                ("1476708278856572", "Học đầu tư bài bản · 5 buổi online")]),
+                                ("1476708278856572", "Học đầu tư bài bản · 5 buổi online"),
+                                ("104407095873070", "Bí Mật Đầu Tư CK · khoá 5 ngày, QC từ 2023, dẫn về dangtrongkhang.vn")]),
     ("AYP · Nguyễn Hữu Trí", "dt", [("1416800418458998", "KOL · Intelligent Investor / Money")]),
     ("Nguyễn Ngọc Nghĩa", "dt", [("478376278905693", "KOL · AI Trading offline")]),
     ("Cole.vn · Quant", "dt", [("1194560673739428", "Chuyên đề Quant trading")]),
     ("FlowCap · Trần Hữu Chung", "dt", [("314491455070404", "CEO Fialda · khoá FlowCap")]),
-    ("Bí Mật Đầu Tư CK", "dt", [("104407095873070", "Khoá 5 ngày · QC từ 2023")]),
     ("Quang Dũng DBD", "dt", [("101395798576919", "KOL · Đọc vị dòng tiền qua mẫu hình")]),
     ("Phạm Thành Biên", "dt", [("1681252095439210", "KOL · webinar dòng tiền, tích sản")]),
     ("LITADO · Money Master", "dt", [("108975761847038", "Lớp offline Money Master K100")]),
     ("ProX Community", "dt", [("1146772301846357", "Cộng đồng học đầu tư · trải nghiệm 2 tuần")]),
     ("AFA Research & Education", "dt", [("329039727208609", "Khoá vĩ mô ứng dụng trong đầu tư")]),
-    ("LPS", "ctck", [("197779796755847", "App LOOP · Học - Hành thành tài")]),
-    ("DNSE", "ctck", [("2033102266712313", "Future Tech Summit · DNSE MCP")]),
     ("FireAnt", "ctck", [("114212403303209", "FireAnt Education · học CK miễn phí"),
                          ("894533687085632", "FireAnt Invest · khoá hàng hoá phái sinh")]),
     ("HDSecurities", "ctck", [("1291556907378925", "Học viện HDS · HD Academy")]),
@@ -66,12 +70,13 @@ BRANDS = [  # (brand, segment, [(page_id, vai trò ngắn)])
     ("Gia Cát Lợi", "fx", [("1002982026504005", "Thực chiến đầu tư hàng hoá")]),
     ("Mr SL Trade", "fx", [("119967891196558", "Vàng · tặng khoá Price Action")]),
     ("Giraffe Markets", "fx", [("705806329282760", "Sàn Forex"), ("110415658701387", "ZEU$ · đối tác giới thiệu")]),
+    ("Học viện Quản lý PACE", "ql", [("215893571789640", "Khoá quản trị, lãnh đạo · lead form Facebook")]),
+    ("Trường doanh nhân HBR", "ql", [("188962875025436", "Kế hoạch kinh doanh, marketing cho chủ DN")]),
     ("“Chuyên gia chứng khoán: NCB”", "warn", [("252387400000877", "Mời ‘đầu tư nước ngoài’, hứa lãi 58%/tuần")]),
 ]
 EXCLUDED = [  # page đã cào nhưng không đưa vào phân tích, ghi rõ lý do trong phụ lục
-    ("Học viện Quản lý PACE", "93 QC, gần như toàn bộ là khoá quản trị (OKR, văn hoá, lãnh đạo), không phải tài chính"),
-    ("Trường doanh nhân HBR", "13 QC về kế hoạch kinh doanh, marketing cho chủ doanh nghiệp"),
-    ("UniTutor (UniCFA), Bee Investing Academy", "Không có QC đang chạy tại ngày cào"),
+    ("Chứng khoán LPS, DNSE", "Bỏ từ 07/12/2026: QC kéo tải app / sự kiện công nghệ, không phải khoá học hay đào tạo"),
+    ("UniTutor (UniCFA), Bee Investing Academy", "Không có QC ở lượt cào 22/11 nên chưa xếp nhóm; 08/12 có QC trở lại (UniTutor 7, Bee 3), chưa phân tích"),
     ("Anfin, AKVSA, HCT, Giao dịch hàng hoá 3D…", "Có QC tài chính nhưng không QC nào nói về khoá học"),
     ("Kho khoá học share giá rẻ, khoá kế toán thuần, IELTS…", "Lạc đề hoặc bán lại khoá học"),
 ]
@@ -161,6 +166,29 @@ def load(proj: Path = PROJ):
         r["design"] = r["asset_id"] or r["ad_archive_id"]
         out.append(r)
     return out, name_by_pid, landings
+
+
+def page_total(pid: str) -> str:
+    """Số QC Ad Library hiển thị cho page (“~78 kết quả”), đọc từ ảnh chụp chẩn đoán của lượt cào; '' nếu không có."""
+    f = PROJ / f"crawl-{SNAPSHOT_DATE[6:]}-{SNAPSHOT_DATE[3:5]}-{SNAPSHOT_DATE[:2]}" / "_debug" / f"{pid}.json"
+    if not f.exists():
+        return ""
+    m = re.search(r"(~?[\d.,]+) kết quả", json.loads(f.read_text(encoding="utf-8")).get("body_text") or "")
+    return m.group(1) if m else ""
+
+
+def capped_pages(name_by_pid) -> list[str]:
+    """Page có đúng PAGE_CAP QC ở lượt cào này: bị cắt, kèm số QC thật Ad Library hiển thị nếu có."""
+    brand_of = {pid: (b, role) for b, _, pages in BRANDS for pid, role in pages}
+    out = []
+    for f in sorted((PROJ / "pages").glob("*.json")):
+        n = len(json.loads(f.read_text(encoding="utf-8")))
+        if f.stem in brand_of and n >= PAGE_CAP:
+            b, role = brand_of[f.stem]
+            name = f"{b} ({role.split(' · ')[0]})" if sum(1 for x in brand_of.values() if x[0] == b) > 1 else b
+            tot = page_total(f.stem)
+            out.append(f"{name}: {n}/{tot}" if tot else name)
+    return out
 
 
 def page_id_of(r) -> str:
@@ -290,7 +318,8 @@ def build():
     # Brand không còn QC nào đang chạy tại ngày cào: bỏ khỏi số liệu, ghi vào phụ lục
     stopped = [b["brand"] for b in brands if not b["designs"]]
     brands = [b for b in brands if b["designs"]]
-    excluded = ([(", ".join(stopped), "Có QC khoá học ở lượt cào trước nhưng đã dừng toàn bộ QC tại ngày cào")]
+    excluded = ([(", ".join(stopped), f"Có QC khoá học ở lượt {PREV_DATE} nhưng lượt {SNAPSHOT_DATE} không lấy được QC nào. "
+                                     "Đã kiểm tra ảnh chụp Ad Library: “Không có quảng cáo nào khớp”, tức đã dừng QC tại ngày cào")]
                 if stopped else []) + ([("Mẫu lạc đề: " + ", ".join(f"{b} ({n} mẫu)" for b, n in dropped.most_common()),
                                          "QC cho khoá không phải đầu tư, tài chính (hướng nghiệp, kỹ năng mềm, AI cho chủ doanh nghiệp), không tính vào số liệu")]
                                        if dropped else []) + EXCLUDED
@@ -311,7 +340,9 @@ def build():
             "video_pct": round(100 * sum(1 for d in dd if d["format"] == "Video") / len(dd)) if dd else 0,
         })
     return {
-        "snapshot": SNAPSHOT_DATE, "segments": segs, "brands": brands,
+        "snapshot": SNAPSHOT_DATE, "prev": PREV_DATE, "landing_date": LANDING_DATE,
+        "stopped": stopped, "capped": capped_pages(name_by_pid),
+        "segments": segs, "brands": brands,
         "offers_order": [k for k, _ in OFFERS], "hooks_order": [k for k, _ in HOOKS],
         "channels_order": CHANNEL_ORDER, "stages_order": STAGES, "excluded": excluded,
         "totals": {"brands": len(brands), "pages": sum(len(b["pages"]) for b in brands),
