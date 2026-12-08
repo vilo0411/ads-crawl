@@ -1,0 +1,61 @@
+name: Crawl ads (chạy trên GitHub, không cần mạng nội bộ vào Facebook)
+
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: "Script cần chạy"
+        type: choice
+        options: [competitor_intel.py, fb_ads_scraper.py, google_ads_intel.py]
+        default: competitor_intel.py
+      args:
+        description: 'Tham số, ví dụ: analyze --project chung-khoan --refresh'
+        required: true
+        default: "analyze --project chung-khoan --refresh"
+      result_path:
+        description: "Thư mục kết quả cần tải về (artifact)"
+        required: true
+        default: "projects/chung-khoan"
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4   # không kéo LFS video cũ để tiết kiệm băng thông
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cài đặt
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Đánh dấu thời điểm bắt đầu
+        run: touch /tmp/start_marker
+
+      - name: Chạy crawl
+        env:
+          SCRIPT: ${{ inputs.script }}
+          ARGS: ${{ inputs.args }}
+        run: eval "python \"\$SCRIPT\" $ARGS"
+
+      - name: Gom file mới / đã thay đổi
+        if: always()
+        env:
+          RESULT_PATH: ${{ inputs.result_path }}
+        run: |
+          mkdir -p _out
+          find "$RESULT_PATH" output -type f -newer /tmp/start_marker 2>/dev/null \
+            | while read -r f; do mkdir -p "_out/$(dirname "$f")"; cp "$f" "_out/$f"; done
+          du -sh _out || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: crawl-${{ github.run_number }}
+          path: _out
+          retention-days: 14
