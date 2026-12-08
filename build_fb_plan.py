@@ -22,6 +22,7 @@ from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from docx.shared import Mm, Pt, RGBColor
 
 from dsc_theme import BASE_CSS, BRAND_STRIP
+from fb_plan_revision import revise
 
 ROOT = Path(__file__).resolve().parent
 PROJECT = ROOT / 'projects/chung-khoan'
@@ -41,7 +42,7 @@ SOURCES = [
     ('S08', 'DSC — Giới thiệu doanh nghiệp', 'https://www.dsc.com.vn/gioi-thieu', 'Dùng để kiểm tra thông tin doanh nghiệp trước khi thiết kế nội dung uy tín; chưa dùng số vốn cũ làm headline.'),
     ('S09', 'DSC Demo', 'https://demo.dsc.com.vn/', 'Lần khảo sát có tiêu đề HVS; cần chốt tên thương mại và đường dẫn chính thức trước sản xuất.'),
     ('S10', 'DSC Forum', 'https://forum.dsc.com.vn/', 'Lần khảo sát chuyển sang tên miền HVS; cần chốt nhận diện và quyền lợi khách DSC.'),
-    ('S11', 'Người lập kế hoạch DSC — thông tin cung cấp trong trao đổi', '', 'Xác nhận khách mục tiêu F0; đăng ký E-broking đồng thời mở tài khoản DSC; dùng hệ sinh thái chưa cần eKYC; DSC One cần mở tài khoản. Mốc Google khoảng 100.000đ là đăng ký chưa eKYC. Chưa có attribution eKYC tin cậy.'),
+    ('S11', 'Người lập kế hoạch DSC — thông tin cung cấp trong trao đổi', '', 'Xác nhận khách mục tiêu F0; đăng ký E-broking đồng thời mở tài khoản DSC; dùng hệ sinh thái chưa cần eKYC; DSC One là trading app mới của DSC và cần mở tài khoản. Cập nhật: DSC có Forum và Zalo trao đổi nhận định; trục F0 là học / tập mô phỏng / trao đổi, không thay lợi ích cuối bằng trading app. Chưa cung cấp link Zalo chính thức và điều kiện tham gia cụ thể. Mốc Google khoảng 100.000đ là đăng ký chưa eKYC. Chưa có attribution eKYC tin cậy.'),
     ('S12', 'Snapshot Facebook đối thủ 22/11/2026', '', 'Nguồn nội bộ: projects/chung-khoan/crawl-2026-11-22/all_ads.csv, pages và report_snapshot.json. Không crawl lại toàn bộ đối thủ khi lập tài liệu.'),
     ('S13', 'Gói video và ghi chép 29/10/2026', '', 'Nguồn nội bộ: projects/chung-khoan/winners. Chỉ dùng các clip có nguồn media đã đối chiếu; bỏ các gói DCO thiếu video URL khỏi dẫn chứng video chính.'),
     ('S14', 'Meta — Xử lý event trùng giữa Pixel và Conversions API', 'https://developers.facebook.com/documentation/ads-commerce/conversions-api/deduplicate-pixel-and-server-events', 'Kiểm tra 02/12/2026; phương án event ID và event name phải khớp giữa browser/server. Cần QA với cấu hình tài khoản thực tế.'),
@@ -84,16 +85,6 @@ ANGLE_DATA = [
          bridge='Hiểu điều kiện chi phí rồi chọn mở tài khoản DSC.',
          caveat='Cần xác nhận khách từ link quảng cáo được gán đúng nhóm Tư vấn số. Không gắn mặc định phí 0,1% với chuyên viên riêng 1:1.',
          reference='C03, C04', hypothesis='Minh bạch phí tăng tỷ lệ hoàn tất và giảm câu hỏi/hiểu nhầm; không định vị rẻ nhất thị trường.'),
-    dict(id='A03', name='Chọn số tài khoản miễn phí', funnel='BOF', phase='Dự phòng',
-         insight='Một quyền lợi cụ thể có thể giúp quyết định đăng ký dễ hình dung hơn.',
-         hook='Chọn số tài khoản chứng khoán của bạn khi đăng ký DSC.',
-         proof='Luồng công khai có bước chọn số tài khoản miễn phí. [S02]',
-         image='Minh họa số tài khoản mẫu và quyền lợi chọn số; ghi rõ phạm vi miễn phí sau khi được xác nhận.',
-         video='15–20 giây: thao tác tìm/chọn một số mẫu đang khả dụng → bước tiếp theo → CTA.',
-         carousel='3 thẻ: quyền lợi / cách chọn / điều kiện và đăng ký.',
-         bridge='CTA về đúng bước đăng ký để khách tiếp tục chọn số.',
-         caveat='Không hứa mọi số mong muốn đều miễn phí hoặc còn trống. Không gán số tài khoản với tài lộc hay lợi nhuận.',
-         reference='C01', hypothesis='Quyền lợi đơn giản tăng đăng ký; theo dõi eKYC về sau để kiểm tra động lực có bền không.'),
     dict(id='A04', name='Mở trước, từng bước làm quen sau', funnel='BOF', phase='Chờ xác nhận',
          insight='Đồng nhất mở tài khoản với việc phải nạp tiền hoặc mua cổ phiếu ngay.',
          hook='Mở tài khoản, xác thực, nạp tiền, giao dịch: hiểu từng bước trước khi bắt đầu.',
@@ -288,7 +279,7 @@ def build_content():
             ['Trọng tâm', 'BOF; nội dung MOF được nối trực tiếp với lợi ích mở tài khoản. Chưa dành ngân sách riêng cho TOF trong đợt đầu.'],
             ['Concept đợt 1', 'A01 quy trình, A02 chi phí, A07 DSC One; A09 học từ đầu, A10 Demo, A11 học–thực hành được đặt ngang nhau.'],
             ['Đích đến', 'Trang mở tài khoản DSC là đối chứng chính; One là nhánh thử riêng sau khi kiểm tra luồng. Landing là giai đoạn sau.'],
-            ['Đầu ra sáng tạo', '13 angle có brief; phương án cơ sở sản xuất 6 ảnh và 6 video trước chạy, nhưng không kích hoạt tất cả cùng lúc.'],
+            ['Đầu ra sáng tạo', '12 angle có brief; phương án cơ sở sản xuất 6 ảnh và 6 video trước chạy, nhưng không kích hoạt tất cả cùng lúc.'],
         ]),
         p('Ba cơ sở lựa chọn: quyền lợi cụ thể giúp lời mời đăng ký dễ hiểu; công cụ thật tạo lý do chọn DSC ngoài phí/quà; hướng dẫn quy trình giúp người mới biết mình đang đăng ký gì và bước nào tiếp theo. Đây là các giả thuyết chuyển đổi, không phải kết quả đã được kiểm chứng.'),
         bullets('Phải chốt trước phân phối: định nghĩa thành công trong backend, nguồn/UTM, event kiểm thử, điều kiện mức phí và quyền truy cập sản phẩm.', 'Không tối ưu theo tin nhắn, form tư vấn hoặc click rồi báo như tài khoản đã mở.', 'Lãnh đạo duyệt phương án ngân sách và phạm vi; marketing, sản phẩm, kỹ thuật xác nhận các mục phụ thuộc trong phần 11.'),
@@ -339,18 +330,18 @@ def build_content():
         p('Thứ tự dưới đây là thứ tự khảo sát, không phải xếp hạng hiệu quả. Điểm yếu là nhận định về khả năng truyền đạt và độ phù hợp với F0; chưa có số liệu CPA để xác nhận.'),
     ] + [dict(kind='competitor', data=c) for c in COMPETITORS])
 
-    section('angles', '05 · Thư viện 13 angle và brief creative', [
-        p('13 angle là danh mục để chọn và thay thế, không phải 13 nhóm quảng cáo phải bật cùng lúc. A09/A10/A11 ngang nhau về mức ưu tiên và cơ hội thử. BOF là trọng tâm; A13 được giữ ở danh mục nuôi dưỡng, chưa có ngân sách riêng đợt đầu.'),
+    section('angles', '05 · Thư viện 12 angle và brief creative', [
+        p('12 angle là danh mục để chọn và thay thế, không phải 13 nhóm quảng cáo phải bật cùng lúc. A09/A10/A11 ngang nhau về mức ưu tiên và cơ hội thử. BOF là trọng tâm; A13 được giữ ở danh mục nuôi dưỡng, chưa có ngân sách riêng đợt đầu.'),
         note('Mọi hook trong brief là bản nháp để sản xuất sau xác nhận sản phẩm. Mỗi quảng cáo phải nói rõ hành động mở tài khoản chứng khoán DSC. Không thay CTA đó bằng “học miễn phí” rồi đưa khách tới form mở tài khoản mà thiếu giải thích.'),
         table(['Mã', 'Angle', 'Funnel', 'Vai trò'], [[a['id'],a['name'],a['funnel'],a['phase']] for a in ANGLE_DATA]),
     ] + [dict(kind='angle', data=a) for a in ANGLE_DATA])
 
     section('creative', '06 · Gói sản xuất và ma trận thử nghiệm', [
-        p('Phương án cơ sở: chuẩn bị 6 concept A01/A02/A07/A09/A10/A11, mỗi concept có một ảnh và một video. 12 asset được hoàn thành trước phân phối để tránh vừa chạy vừa thay cấu trúc; kích hoạt theo từng pha dưới đây. Không tạo nhiều caption/hook trùng nhau chỉ để tăng số quảng cáo.'),
+        p('Phương án cơ sở: chuẩn bị 6 concept A06/A11/A04/A05/A01/A02, mỗi concept có một ảnh và một video. 12 asset được hoàn thành trước phân phối để tránh vừa chạy vừa thay cấu trúc; kích hoạt theo từng pha dưới đây. Không tạo nhiều caption/hook trùng nhau chỉ để tăng số quảng cáo.'),
         table(['Pha', 'Asset và biến thay đổi', 'Yếu tố giữ tương đương'], [
             ['Khảo sát angle · ngày 1–7', '6 video, mỗi concept 1 bản; chia ngân sách đều ở cấp nhóm. Chỉ thay angle và bằng chứng tương ứng.', 'Cùng tệp, đích đăng ký, lịch và mức ngân sách; thời lượng gần nhau 20–30 giây, cùng style phụ đề/CTA.'],
             ['Kiểm tra format · ngày 8–14', 'Tối đa 3 concept đủ dữ liệu, mỗi concept ảnh vs video. Trong mỗi cặp, giữ lợi ích, CTA và đích giống nhau.', 'Dùng split test chính thức nếu tài khoản hỗ trợ; nếu không, ghi là phân phối thuật toán, chưa kết luận nhân quả ảnh tốt hơn video.'],
-            ['Mở rộng sau đợt đầu', 'Thay một concept yếu bằng A03/A05/A06/A08 sau khi xác nhận; thử carousel khi cần giải thích theo bước.', 'Không đổi tệp, format và đích cùng một lúc nếu muốn tìm nguyên nhân.'],
+            ['Mở rộng sau đợt đầu', 'Thay một concept yếu bằng A07/A08/A09/A10 sau khi xác nhận; thử carousel khi cần giải thích theo bước.', 'Không đổi tệp, format và đích cùng một lúc nếu muốn tìm nguyên nhân.'],
         ]),
         p('Nếu A02 chưa xác nhận điều kiện phí, thay bằng A03 sau khi chốt kho số. Nếu A07 chưa chốt quyền truy cập, thay bằng A05 sau khi có hướng dẫn sau đăng ký. Nếu một trong A09/A10/A11 chưa đủ tư liệu hoặc quyền lợi rõ, hoãn cả bộ so sánh ba hướng và dời ngày khởi động thay vì tự ưu tiên một hướng.'),
         sub('Quy chuẩn sản xuất đề xuất'),
@@ -374,7 +365,7 @@ def build_content():
         sub('Luồng 3 · Landing — giai đoạn sau'),
         p('Quảng cáo → landing theo lời hứa → nút mở tài khoản → trang đăng ký DSC hiện có. Không thêm form tư vấn ở giữa. Landing chưa được xây trong phạm vi tạo tài liệu này.'),
         table(['Khung landing', 'Thứ tự nội dung', 'CTA / phép thử'], [
-            ['L1 · Tài khoản đầu tiên', 'Headline theo A01/A02/A03/A04 → lợi ích DSC → quy trình và điều kiện → phí rõ → FAQ → CTA.', 'Mở tài khoản DSC; so trực tiếp với đi thẳng form trên cùng angle.'],
+            ['L1 · Tài khoản đầu tiên', 'Headline theo A01/A02/A04 → lợi ích DSC → quy trình và điều kiện → phí rõ → FAQ → CTA.', 'Mở tài khoản DSC; so trực tiếp với đi thẳng form trên cùng angle.'],
             ['L2 · Công cụ và quyền lợi', 'Headline theo A07–A11 → một demo → quyền truy cập → cần làm gì để sử dụng → phí/điều kiện → CTA.', 'Mở tài khoản để sử dụng; với khóa học công khai, nêu rõ giá trị tiếp nối là thực hành.'],
             ['L3 · Niềm tin và hỗ trợ', 'Băn khoăn người mới → bằng chứng doanh nghiệp/kênh chính thức → phạm vi hỗ trợ → sản phẩm và phí → FAQ → CTA.', 'Mở tài khoản; chỉ phát hành khi đủ tư liệu và chính sách hỗ trợ.'],
         ]),
@@ -399,7 +390,7 @@ def build_content():
     section('ngan-sach', '09 · Ngân sách và giới hạn thử nghiệm', [
         note('Tất cả số tiền trong phần này là đề xuất chưa duyệt. Đơn vị ngân sách media là chi tiêu quảng cáo; chưa bao gồm thuế/phụ phí thanh toán, sản xuất và kỹ thuật. Không tự tăng hạn mức khi thiếu dữ liệu.'),
         table(['Media / 14 ngày', 'Phạm vi đề xuất', 'Quy mô asset'], [
-            ['10 triệu', 'Hai đợt so sánh: A01/A02/A07 và A09/A10/A11, mỗi bộ 7 ngày và 5 triệu. Không kết luận khác biệt giữa hai bộ do khác thời điểm.', '6 video; ảnh chuẩn bị sau khi có dữ liệu. Ba hướng hệ sinh thái có ngân sách bằng nhau trong cùng đợt.'],
+            ['10 triệu', 'Hai đợt: A06/A11/A01 và A04/A05/A02, mỗi bộ 7 ngày và 5 triệu. G1/G2 có một concept đối chứng trong cùng đợt; không kết luận khác biệt giữa hai bộ do khác thời điểm.', '6 video; ảnh chuẩn bị sau khi có dữ liệu. Chia đều ngân sách trong từng đợt. Phạm vi này khác phương án cơ sở 20 triệu.'],
             ['20 triệu · cơ sở', 'Pha 1: 12 triệu cho 6 concept; pha 2: tối đa 8 triệu cho tối đa 3 concept đủ dữ liệu.', '6 video + 6 ảnh. Pha 1 chỉ bật video; pha 2 bật cặp ảnh/video đã chọn.'],
             ['30 triệu', 'Pha 1: 18 triệu cho cùng 6 concept; pha 2: tối đa 12 triệu cho tối đa 3 concept.', 'Giữ cùng phạm vi; thêm quan sát cho mỗi concept, chưa tự tăng số angle hoặc thử đích song song.'],
         ]),
@@ -481,9 +472,10 @@ def build_content():
         sub('Quy ước sửa và đồng bộ'),
         p('Bản Word có văn bản và bảng chỉnh sửa trực tiếp. HTML và Word được xuất từ cùng dữ liệu tại thời điểm bàn giao. Sửa Word sau đó không tự cập nhật HTML; muốn đồng bộ, cập nhật nội dung nguồn rồi xuất lại hai bản. Không coi số tiền dự trù, số tài khoản minh họa hoặc ngưỡng vận hành là dữ liệu đã chạy.'),
         sub('Nhật ký phiên bản'),
-        table(['Phiên bản', 'Nội dung', 'Trạng thái'], [['v1.0 · '+STAMP, 'Tổng hợp trao đổi, 8 mẫu đối thủ, 13 angle, ngân sách/đo lường và lịch đề xuất.', 'Bản làm việc để duyệt; chưa kích hoạt quảng cáo.']]),
+        table(['Phiên bản', 'Nội dung', 'Trạng thái'], [['v1.0 · '+STAMP, 'Tổng hợp trao đổi, 8 mẫu đối thủ, 12 angle, ngân sách/đo lường và lịch đề xuất.', 'Bản làm việc để duyệt; chưa kích hoạt quảng cáo.']]),
     ])
-    return {'title': 'Kế hoạch Facebook Ads DSC', 'subtitle': 'Mở tài khoản cho người mới · Ưu tiên chuyển đổi cuối phễu', 'date': STAMP, 'version': 'v1.0 · Bản đề xuất', 'sections': sections}
+    sections = revise(sections, ANGLE_DATA)
+    return {'title': 'Kế hoạch Facebook Ads DSC', 'subtitle': 'Người trẻ F0 · Học, tập mô phỏng và trao đổi nhận định', 'date': STAMP, 'version': 'v1.2 · Cập nhật theo phản hồi', 'sections': sections}
 
 
 def expand(block):
@@ -522,6 +514,7 @@ def image_bytes(path):
 
 
 CSS = """
+.viz{display:block;padding:24px;background:#edf7f1;border:1px solid #c4ddce}.viz h3{margin:0 0 18px}.viz-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;width:100%}.viz-item{background:white;padding:18px;border-top:4px solid #1bbe72;position:relative}.viz-item strong,.viz-item span{display:block}.viz-item span{font-size:13px;margin-top:10px}.viz .bars{grid-template-columns:1fr}.viz-item i{display:block;height:14px;background:#1bbe72;margin-top:12px}.viz figcaption{margin-top:14px}.angle summary{cursor:pointer;padding:18px 8px;font-weight:700;background:var(--surface-alt)}.angle summary small{font-weight:400}.angle.card{margin:12px 0}.viz .flow .viz-item:not(:last-child):after{content:'→';position:absolute;right:-14px;top:35%;z-index:1;color:#1d4130}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{font-size:15px}button,input{font:inherit}button{cursor:pointer}
 .shell{max-width:1500px;margin:auto;display:grid;grid-template-columns:238px minmax(0,1fr);gap:48px;padding:32px}
@@ -553,10 +546,16 @@ def render_html(data, path):
 
     def block_html(b):
         kind = b['kind']
+        if kind == 'visual':
+            items = ''.join('<div class="viz-item"><strong>'+esc(str(row[0]))+'</strong><span>'+esc(str(row[1]))+'</span>'+('<i style="width:'+str(row[2]/8*100)+'%"></i>' if b['mode']=='bars' else '')+'</div>' for row in b['items'])
+            return '<figure class="viz"><h3>'+esc(b['title'])+'</h3><div class="viz-grid '+b['mode']+'">'+items+'</div><figcaption>'+esc(b['caption'])+'</figcaption></figure>'
         if kind in ('angle','competitor'):
             d = b['data']
             attrs = f' data-funnel="{esc(d["funnel"], quote=True)}"' if kind=='angle' else ''
-            return f'<article class="card {kind}" id="{d["id"]}"{attrs}>'+''.join(block_html(x) for x in expand(b))+'</article>'
+            contents = ''.join(block_html(x) for x in expand(b))
+            if kind == 'angle':
+                return f'<details class="card {kind}" id="{d["id"]}"{attrs}><summary>{esc(d["id"]+" · "+d["name"])} <small>— {esc(d["phase"])} · mở brief</small></summary>'+contents+'</details>'
+            return f'<article class="card {kind}" id="{d["id"]}"{attrs}>'+contents+'</article>'
         if kind == 'source': return ''.join(block_html(x) for x in expand(b))
         if kind == 'p': return '<p>'+esc(b['text'])+'</p>'
         if kind == 'note': return '<div class="note">'+esc(b['text'])+'</div>'
@@ -579,10 +578,10 @@ def render_html(data, path):
     for s in data['sections']:
         filt=''
         if s['id']=='angles':
-            filt='<div class="toolbar" aria-label="Lọc brief theo funnel">'+''.join(f'<button type="button" class="{"active" if f=="all" else ""}" data-filter="{f}" aria-pressed="{"true" if f=="all" else "false"}">{label}</button>' for f,label in [('all','Tất cả 13 angle'),('BOF','BOF thuần'),('MOF','Có MOF'),('TOF','Có TOF')])+'</div><p class="filter-count" aria-live="polite">Đang hiển thị 13/13 brief.</p>'
+            filt='<div class="toolbar" aria-label="Lọc brief theo funnel">'+''.join(f'<button type="button" class="{"active" if f=="all" else ""}" data-filter="{f}" aria-pressed="{"true" if f=="all" else "false"}">{label}</button>' for f,label in [('all','Tất cả 12 angle'),('BOF','BOF thuần'),('MOF','Có MOF'),('TOF','Có TOF')])+'</div><p class="filter-count" aria-live="polite">Đang hiển thị 12/12 brief.</p>'
         sections.append(f'<section aria-labelledby="title-{s["id"]}"><h2 id="{s["id"]}"><span id="title-{s["id"]}">{esc(s["title"])}</span></h2>'+filt+''.join(block_html(b) for b in s['blocks'])+'</section>')
-    script='''document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{const f=btn.dataset.filter;let count=0;document.querySelectorAll('.angle').forEach(card=>{const v=card.dataset.funnel;const show=f==='all'||(f==='BOF'?v==='BOF':v.includes(f));card.classList.toggle('hidden',!show);if(show)count++});document.querySelectorAll('[data-filter]').forEach(x=>{const on=x===btn;x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on))});document.querySelector('.filter-count').textContent=`Đang hiển thị ${count}/13 brief.`}));'''
-    document=f'''<!doctype html><html lang="vi" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(data['title'])}</title><style>{font_rules}{BASE_CSS}{CSS}</style></head><body>{BRAND_STRIP}<div class="shell"><aside><div class="wordmark">DSC<span> /</span></div><div class="aside-label">Facebook Ads · Working plan</div><div class="toolbar"><button type="button" onclick="window.print()">In / lưu PDF</button></div><nav aria-label="Mục lục">{nav}</nav><details class="mobile-toc"><summary>Mục lục kế hoạch</summary>{nav}</details></aside><main><header class="hero"><div class="eyebrow">Kế hoạch đề xuất · 2026</div><h1>{esc(data['title'])}</h1><p>{esc(data['subtitle'])}</p><div class="hero-meta"><span>{esc(data['version'])}</span><span>Lập ngày {STAMP}</span><span>Phục vụ duyệt và triển khai</span></div></header><div class="stats"><div class="stat"><strong>13</strong><small>angle có brief</small></div><div class="stat"><strong>8</strong><small>mẫu đối thủ minh họa</small></div><div class="stat"><strong>14 ngày</strong><small>thử nghiệm đề xuất</small></div><div class="stat"><strong>20 triệu</strong><small>media cơ sở · chưa duyệt</small></div></div>{''.join(sections)}<footer class="foot">DSC · {STAMP} · Bản đề xuất làm việc. Các giả định chưa phải kết quả đã chạy. HTML/Word đồng bộ tại thời điểm xuất.</footer></main></div><script>{script}</script></body></html>'''
+    script='''document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{const f=btn.dataset.filter;let count=0;document.querySelectorAll('.angle').forEach(card=>{const v=card.dataset.funnel;const show=f==='all'||(f==='BOF'?v==='BOF':v.includes(f));card.classList.toggle('hidden',!show);if(show)count++});document.querySelectorAll('[data-filter]').forEach(x=>{const on=x===btn;x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on))});document.querySelector('.filter-count').textContent=`Đang hiển thị ${count}/12 brief.`}));'''
+    document=f'''<!doctype html><html lang="vi" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(data['title'])}</title><style>{font_rules}{BASE_CSS}{CSS}</style></head><body>{BRAND_STRIP}<div class="shell"><aside><div class="wordmark">DSC<span> /</span></div><div class="aside-label">Facebook Ads · Working plan</div><div class="toolbar"><button type="button" onclick="window.print()">In / lưu PDF</button></div><nav aria-label="Mục lục">{nav}</nav><details class="mobile-toc"><summary>Mục lục kế hoạch</summary>{nav}</details></aside><main><header class="hero"><div class="eyebrow">Kế hoạch đề xuất · 2026</div><h1>{esc(data['title'])}</h1><p>{esc(data['subtitle'])}</p><div class="hero-meta"><span>{esc(data['version'])}</span><span>Lập ngày {STAMP}</span><span>Phục vụ duyệt và triển khai</span></div></header><div class="stats"><div class="stat"><strong>12</strong><small>angle có brief</small></div><div class="stat"><strong>8</strong><small>mẫu đối thủ minh họa</small></div><div class="stat"><strong>14 ngày</strong><small>thử nghiệm đề xuất</small></div><div class="stat"><strong>20 triệu</strong><small>media cơ sở · chưa duyệt</small></div></div>{''.join(sections)}<footer class="foot">DSC · {STAMP} · Bản đề xuất làm việc. Các giả định chưa phải kết quả đã chạy. HTML/Word đồng bộ tại thời điểm xuất.</footer></main></div><script>{script}</script></body></html>'''
     path.write_text(document,encoding='utf-8')
 
 
@@ -611,7 +610,7 @@ def render_docx(data,path):
                 fonts.attrib.pop(qn('w:'+key),None)
     header=sec.header.paragraphs[0];header.text='DSC  /  FACEBOOK ADS · KẾ HOẠCH ĐỀ XUẤT'
     for run in header.runs:run.font.size=Pt(7);run.font.color.rgb=RGBColor.from_string('5B6260')
-    footer=sec.footer.paragraphs[0];footer.text='v1.0 · '+STAMP+'   |   Bản làm việc, chưa phải số liệu đã chạy   |   '
+    footer=sec.footer.paragraphs[0];footer.text='v1.2 · '+STAMP+'   |   Bản làm việc, chưa phải số liệu đã chạy   |   '
     field=OxmlElement('w:fldSimple');field.set(qn('w:instr'),'PAGE');footer._p.append(field)
     for run in footer.runs:run.font.size=Pt(7)
     doc.core_properties.title=data['title'];doc.core_properties.subject=data['subtitle'];doc.core_properties.author='DSC · Marketing'
@@ -619,7 +618,7 @@ def render_docx(data,path):
     doc.add_paragraph(data['title'],style='Title')
     doc.add_paragraph(data['subtitle'],style='Subtitle')
     doc.add_paragraph(data['version']+'\nNgày lập: '+STAMP+'\nDùng cho duyệt và triển khai.')
-    doc.add_paragraph('13 angle có brief  ·  8 mẫu đối thủ  ·  14 ngày thử đề xuất  ·  20 triệu media cơ sở')
+    doc.add_paragraph('12 angle có brief  ·  8 mẫu đối thủ  ·  14 ngày thử đề xuất  ·  20 triệu media cơ sở')
     doc.add_paragraph('Bản Word chỉnh sửa được. Ngân sách và ngưỡng là đề xuất để DSC điều chỉnh; chưa phải cam kết hoặc kết quả đã chạy.')
     doc.add_paragraph('Mục lục',style='Heading 2')
     for s in data['sections']:doc.add_paragraph(s['title'])
@@ -635,6 +634,11 @@ def render_docx(data,path):
 
     def add_block(b):
         kind=b['kind']
+        if kind=='visual':
+            doc.add_paragraph(b['title'],style='Heading 2')
+            add_block(table(['Bước / nhóm','Nội dung'], [row[:2] for row in b['items']]))
+            doc.add_paragraph(b['caption'])
+            return
         if kind in ('angle','competitor','source'):
             for index,item in enumerate(expand(b)):
                 if kind=='competitor' and index==0:
@@ -692,7 +696,7 @@ def main():
     data=build_content()
     for a in ANGLE_DATA:
         assert len(a['id'])==3
-    assert len(ANGLE_DATA)==13 and len(COMPETITORS)==8
+    assert len(ANGLE_DATA)==12 and len(COMPETITORS)==8
     for c in COMPETITORS:
         assert (PROJECT/c['image']).is_file(), c['image']
         if c['date']=='22/11/2026':source_ad(c['ad'])

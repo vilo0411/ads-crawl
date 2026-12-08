@@ -1,0 +1,19 @@
+﻿Trục,Mã,Định nghĩa / quy tắc
+Ưu đãi,O1,Giảm/miễn phí giao dịch
+Ưu đãi,O2,Giảm/miễn lãi vay margin
+Ưu đãi,O3,"Tiền, voucher, cổ phiếu, hoàn tiền/hoàn phí"
+Ưu đãi,O4,Tư vấn cá nhân do con người cung cấp
+Ưu đãi,O5,"Báo cáo, đào tạo, webinar, cộng đồng kiến thức"
+Ưu đãi,O6,"Công cụ, AI, tính năng nền tảng"
+Ưu đãi,O0,Không có ưu đãi rõ ràng hoặc chưa đủ dữ liệu
+Xu hướng,T1,Trình diễn thao tác/tính năng sản phẩm
+Xu hướng,T2,"Dẫn dắt bằng phí, lãi, con số hoặc nhiều quyền lợi"
+Xu hướng,T3,Dẫn dắt bằng phân tích/kiến thức thị trường
+Xu hướng,T4,Dẫn dắt bằng chuyên gia/uy tín tổ chức
+Xu hướng,T5,Nhắc hoàn tất hành động cá nhân
+Xu hướng,T6,Chứng thực khách hàng/kết quả được dẫn chứng
+Xu hướng,T0,Khác/chưa đủ dữ liệu
+Quy tắc,MECE,Mỗi dòng đúng 1 nhóm chính trên mỗi trục. Ưu đãi = quyền lợi; xu hướng = cách dẫn dắt thông điệp. Nhóm phụ không được tính vào tổng.
+Quy tắc,Ưu tiên ưu đãi,"Chọn quyền lợi chính của sản phẩm trong plan; đồng hạng theo CTA, rồi hook, rồi thứ tự O3 > O2 > O1 > O4 > O5 > O6; không có thì O0."
+Quy tắc,Ưu tiên xu hướng,Chọn cơ chế chính của hook; đồng hạng T5 > T6 > T1 > T2 > T4 > T3; không có thì T0.
+Lưu ý,Phạm vi,Phân nhóm 16 dòng dựa trên ý tưởng gốc. Không dùng để kết luận xu hướng thị trường hay hiệu quả quảng cáo.

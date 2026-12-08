@@ -1,0 +1,11 @@
+﻿Mục,Hướng dẫn
+File ưu tiên,"Import DSC_Competitor_Research.xlsx vào Google Sheets để giữ nhiều tab, liên kết và ảnh xem trước."
+CSV,"UTF-8 BOM; dấu phẩy; hàng đầu là tên cột; dữ liệu nhiều dòng nằm trong dấu ngoặc kép. File > Import > Upload, chọn separator Comma và tắt Convert text to numbers, dates, and formulas nếu có."
+Liên kết,URL được giữ dưới dạng văn bản thuần trong CSV; trong XLSX các URL HTTP/HTTPS là hyperlink. Ad ID giữ kiểu text.
+Ảnh,Ảnh thumbnail được nhúng trong tab Media_preview của XLSX và có bản gốc trong thư mục media của ZIP. Google Sheets có thể thay đổi vị trí ảnh khi chuyển đổi; ZIP giữ bản sao để chèn lại.
+Video,Google Sheets không phát video trong ô. Dùng link Ads Library để xem nguồn; URL video CDN là bản lưu có thể hết hạn. Không cam kết link bên thứ ba tồn tại vĩnh viễn.
+16 dòng plan,"Giữ đầy đủ nội dung và phân tích gốc; các khẳng định về ưu đãi, hiệu quả, targeting và định dạng chưa được xác minh. Không đổi mẫu khác thành mẫu gốc."
+Link đích,Đã thêm trang mở tài khoản tham khảo của 8 thương hiệu. Không phải URL CTA gốc được khôi phục; xem cột Loại link đích. Với webinar/Zalo/margin có thể không trùng đích của ý tưởng.
+Thư viện mẫu,"36 mẫu quảng cáo từ dữ liệu dự án đã lưu. Giữ caption, nguồn, CTA, link đích có sẵn và thumbnail. Không xác nhận còn chạy tại ngày đối chiếu."
+Các ô thiếu,Để trống khi chưa có nguồn đủ căn cứ; không chèn link giả hoặc media khác thương hiệu.
+Hiệu lực,Nguồn mẫu lưu 2026-10-29; nguồn web mở TK đối chiếu 2026-12-01. Ưu đãi có thể hết hạn; cần thể lệ chiến dịch trước khi sử dụng.

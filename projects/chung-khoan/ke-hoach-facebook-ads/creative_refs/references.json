@@ -1,0 +1,40 @@
+[
+  {
+    "id": "C02",
+    "source_image": "projects/chung-khoan/winners/09_Chứng_khoán_LPS_1831952091296639/storyboard.jpg",
+    "ad_library": "https://www.facebook.com/ads/library/?id=1831952091296639",
+    "files": [
+      "C02_storyboard.jpg",
+      "C02_video.mp4"
+    ],
+    "use": "Học bố cục điện thoại + ba thẻ và cách lần lượt phóng to từng quyền lợi. Storyboard có mốc 1,4–4,1s để thấy bố cục; 8,2–9,6s nhấn thẻ học–hành; khoảng 11s trở đi có CTA. DSC vào vấn đề ngay từ frame đầu, không giữ đoạn mở trống. Không dùng chữ tặng quà, margin, cổ phiếu hay màu vàng của mẫu."
+  },
+  {
+    "id": "C04",
+    "source_image": "projects/chung-khoan/thumbs/1689284655984570.jpg",
+    "ad_library": "https://www.facebook.com/ads/library/?id=1673936533583269",
+    "files": [
+      "C04_image.jpg"
+    ],
+    "use": "Học thứ bậc headline gọi đối tượng → nhân vật trẻ → các thẻ lợi ích → CTA. Bản DSC dùng tình huống ngập ngừng/bỏ đó để tạo đồng cảm, không chỉ đặt người trẻ vào ảnh. Không dùng tên KB Bestie, người mẫu, mức phí/lãi vay hoặc bố cục y hệt."
+  },
+  {
+    "id": "C07",
+    "source_image": "projects/chung-khoan/winners/03_HD_Securities_2483355245465502/storyboard.jpg",
+    "ad_library": "https://www.facebook.com/ads/library/?id=2483355245465502",
+    "files": [
+      "C07_storyboard.jpg",
+      "C07_video.mp4"
+    ],
+    "use": "Học cách hỏi đúng điều người mới thắc mắc, chữ lớn và hình minh họa tình huống. Storyboard lưu có câu hỏi vốn ở khoảng 4,8s, cảnh hiểu lầm ở 9,6s; DSC đưa câu hỏi lên ngay 0–2s, rút còn một vấn đề và có CTA mở tài khoản. Mẫu HDS kêu gọi theo dõi, không mặc định đó là video mở tài khoản."
+  },
+  {
+    "id": "C03",
+    "source_image": "projects/chung-khoan/thumbs/1874200230404634.jpg",
+    "ad_library": "https://www.facebook.com/ads/library/?id=1588769779958382",
+    "files": [
+      "C03_image.jpg"
+    ],
+    "use": "Học headline ưu thế, thông tin phụ và CTA có thứ tự rõ. A02 chỉ dùng hai cột phân biệt loại phí, không sao chép 0%, trọn đời, tư vấn 1:1, hạn mức hoặc ưu đãi trong ảnh."
+  }
+]

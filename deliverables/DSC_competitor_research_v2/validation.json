@@ -1,0 +1,25 @@
+{
+  "plan_rows": 16,
+  "brands": 8,
+  "reference_ads": 36,
+  "local_thumbnails": 36,
+  "plan_rows_with_related_reference": 7,
+  "csv_roundtrip": "PASS",
+  "xlsx_zip_integrity": null,
+  "offer_counts": {
+    "O1 Phí giao dịch": 3,
+    "O2 Lãi vay margin": 3,
+    "O5 Kiến thức và cộng đồng": 4,
+    "O4 Tư vấn con người": 2,
+    "O3 Quà và hoàn tiền": 2,
+    "O6 Công cụ và công nghệ": 2
+  },
+  "trend_counts": {
+    "T1 Trải nghiệm sản phẩm": 3,
+    "T2 Lợi ích định lượng": 5,
+    "T3 Kiến thức thị trường": 2,
+    "T4 Chuyên gia và uy tín": 3,
+    "T5 Hoàn tất hành động": 2,
+    "T6 Bằng chứng xã hội": 1
+  }
+}
