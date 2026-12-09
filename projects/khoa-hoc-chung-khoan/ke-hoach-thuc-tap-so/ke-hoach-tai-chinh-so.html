@@ -1,0 +1,1106 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DSC Tài Chính Số · Thị trường và kế hoạch Facebook Ads (giai đoạn 1: Thực Tập Số)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--gunmetal:#272d2b;--pine-teal:#1d4130;--lime-green:#2ad03d;--emerald:#1bbe72;--frosted-mint:#8cffcc;--white:#ffffff;--mint-50:#eafff4;
+--surface:var(--white);--surface-alt:#f3f4f4;--ink:var(--gunmetal);--ink-muted:#5b6260;--hairline:var(--gunmetal);
+--line:rgba(39,45,43,.14);--track:rgba(39,45,43,.08);--chip:#eceeed;
+--primary:var(--lime-green);--on-primary:var(--gunmetal);--accent:var(--emerald);--accent-text:var(--pine-teal);--bar-2:#5b6260;
+--heat:var(--lime-green);--heat-max:55%;
+--font-sans:"Plus Jakarta Sans",system-ui,sans-serif;--space-1:8px;--space-2:16px;--space-3:24px;--space-4:48px;
+--radius-sm:4px;--radius-md:8px;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--surface:#1c1f1e;--surface-alt:#242827;--ink:var(--white);--ink-muted:#b3b9b7;--hairline:#3a403e;--line:rgba(255,255,255,.12);--track:rgba(255,255,255,.08);--chip:#323736;--accent-text:var(--lime-green);--bar-2:#b3b9b7;--heat-max:45%;color-scheme:dark}}
+:root[data-theme=dark]{--surface:#1c1f1e;--surface-alt:#242827;--ink:var(--white);--ink-muted:#b3b9b7;--hairline:#3a403e;--line:rgba(255,255,255,.12);--track:rgba(255,255,255,.08);--chip:#323736;--accent-text:var(--lime-green);--bar-2:#b3b9b7;--heat-max:45%;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface);color:var(--ink);font:400 15px/1.5 var(--font-sans);-webkit-font-smoothing:antialiased}
+h1{font-size:32px;line-height:1.2;font-weight:700;letter-spacing:-.01em;margin:0 0 var(--space-1)}
+h2{font-size:20px;line-height:1.3;font-weight:600;margin:var(--space-4) 0 var(--space-2);padding-bottom:var(--space-1);border-bottom:1px solid var(--hairline)}
+h3{font-size:15px;line-height:1.5;font-weight:700;margin:var(--space-3) 0 var(--space-1)}
+h4{font-size:14px;line-height:1.45;font-weight:600;color:var(--ink-muted);margin:var(--space-2) 0 var(--space-1)}
+a{color:var(--accent-text);text-underline-offset:2px}
+b,strong{font-weight:700}
+code{font-size:13px;background:var(--chip);padding:1px 6px;border-radius:var(--radius-sm)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:var(--space-1);border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--ink-muted);font-weight:600;white-space:nowrap;border-bottom-color:var(--hairline)}
+:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}
+.brand-strip{display:flex;height:8px}.brand-strip i{display:block}
+footer.foot{display:flex;justify-content:space-between;gap:var(--space-2);flex-wrap:wrap;border-top:1px solid var(--hairline);
+margin-top:var(--space-4);padding-top:var(--space-2);font-size:14px;font-weight:600;color:var(--ink-muted)}
+
+.wrap{max-width:1040px;margin:0 auto;padding:var(--space-3) var(--space-2) var(--space-4)}
+.lede{font-size:17px;color:var(--ink-muted);margin:0 0 var(--space-3)}
+.muted{color:var(--ink-muted)} .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.barcell{width:36%}.bar{display:block;height:10px;background:var(--emerald)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border-top:1px solid var(--hairline);border-left:1px solid var(--line)}
+.kpi{padding:var(--space-2);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kpi b{display:block;font-size:28px;line-height:1.2}.kpi span{font-size:13px;color:var(--ink-muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3)} @media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.box{background:var(--surface-alt);padding:var(--space-2)}
+.box h3{margin-top:0}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;background:var(--chip);border-radius:var(--radius-sm);margin-right:4px}
+.tag.try{background:var(--frosted-mint);color:var(--gunmetal)}
+.ads{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-2)}
+.ad{margin:0}.ad img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border:1px solid var(--line)}
+.ad figcaption{font-size:13px;margin-top:var(--space-1)}
+.shot{width:100%;border:1px solid var(--line);display:block}
+ol.tight li,ul.tight li{margin-bottom:6px}
+.glossary{font-size:14px;border:1px solid var(--line);padding:var(--space-2)}
+td.stage{font-weight:700;white-space:nowrap}
+
+/* bổ sung cho trang này */
+:root{--pos:#1bbe72;--pos-rgb:27,190,114;--neg:#dc3c3d;--neg-rgb:220,60,61;--ctx:#c9cecc;--st-good:#0aac23;--st-warn:#fbb315;--st-bad:#dc3c3d;
+--g1:var(--lime-green);--g2:var(--emerald);--g3:var(--pine-teal);--g4:#8a918f;--g5:#c9cecc;--nav:248px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--pos:#16a864;--pos-rgb:22,168,100;--ctx:#4a514f;--g3:#4f8a6c;--g5:#5b6260}}
+:root[data-theme=dark]{--pos:#16a864;--pos-rgb:22,168,100;--ctx:#4a514f;--g3:#4f8a6c;--g5:#5b6260}
+html{scroll-snap-type:y proximity;scroll-behavior:smooth}
+body{font-size:14px;line-height:1.45}
+h2{font-size:22px;margin:2px 0 6px;padding:0;border:0}
+h3{font-size:14px;margin:12px 0 6px}
+h4{font-size:13px;margin:10px 0 4px}
+th,td{padding:5px 8px}
+table{font-size:13px}
+/* mục lục cố định */
+.nav{position:fixed;inset:0 auto 0 0;width:var(--nav);overflow-y:auto;background:var(--surface-alt);border-right:1px solid var(--line);padding:14px 12px 20px;font-size:13px;z-index:5}
+.nav .brand b{display:block;font-size:15px;margin-top:10px}.nav .brand span{color:var(--ink-muted);font-size:12px}
+.nav ol{list-style:none;margin:12px 0 0;padding:0}
+.nav li.sep{margin:14px 0 4px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-text)}
+.nav a{display:block;padding:6px 8px;border-left:3px solid transparent;color:var(--ink);text-decoration:none;border-radius:0 4px 4px 0}
+.nav a:hover{background:var(--chip)}
+.nav a.on{border-left-color:var(--lime-green);background:var(--surface)}
+.nav .nt{display:block;font-weight:700}
+.nav .nk{display:none;font-size:12px;color:var(--ink-muted);line-height:1.35;margin-top:2px}
+.nav a.on .nk{display:block}
+.nav .hint{color:var(--ink-muted);font-size:11px;margin-top:14px}
+main{margin-left:var(--nav)}
+/* slide */
+.sl{min-height:100vh;scroll-snap-align:start;padding:22px 36px 26px;border-bottom:1px solid var(--line);max-width:1500px;display:flex;flex-direction:column}
+.sl-h{border-bottom:1px solid var(--hairline);padding-bottom:10px;margin-bottom:6px}
+.kick{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-text)}
+.take{margin:0;font-size:16px;font-weight:600;background:var(--mint-50);border-left:4px solid var(--lime-green);padding:6px 12px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .take{background:var(--surface-alt)}}
+:root[data-theme=dark] .take{background:var(--surface-alt)}
+.sl-b{flex:1}
+.cover-sl{justify-content:center}
+.cover h1{font-size:30px}.cover .lede{margin-bottom:14px}
+.cover .kpi b{font-size:24px}
+ol.key{margin:16px 0;padding-left:22px;font-size:15px}ol.key li{margin-bottom:6px}
+.gloss{font-size:12.5px;color:var(--ink-muted);border-top:1px solid var(--line);padding-top:8px}
+.cols{display:grid;gap:28px;align-items:start}
+.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:1fr 1fr 1fr}.c32{grid-template-columns:3fr 2fr}
+.tightgap{gap:6px 22px}
+@media(max-width:1100px){.c2,.c3,.c32{grid-template-columns:1fr}.nav{display:none}main{margin-left:0}.sl{min-height:auto;padding:20px 16px}}
+.small{font-size:12.5px}.links a{white-space:nowrap}
+.scroll{overflow-x:auto}
+.read{font-size:13px;border-left:3px solid var(--emerald);padding:3px 0 3px 10px;margin:8px 0}
+.box{padding:12px}
+/* màu nhóm */
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:baseline}
+.dot.g1,.g1 .gnum{background:var(--g1)}.dot.g2,.g2 .gnum{background:var(--g2)}.dot.g3,.g3 .gnum{background:var(--g3);color:#fff}.dot.g4,.g4 .gnum{background:var(--g4);color:#fff}.dot.g5,.g5 .gnum{background:var(--g5)}
+.gnum{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:50%;margin-right:6px;font-weight:700;color:var(--gunmetal);font-size:13px}
+.tagrel{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:var(--radius-sm);background:var(--chip);white-space:nowrap}
+.tagrel.direct{background:var(--lime-green);color:var(--gunmetal)}.tagrel.model{background:var(--frosted-mint);color:var(--gunmetal)}
+.tagrel.avoid{background:transparent;border:1px solid var(--ink-muted)}
+.chip{display:inline-block;font-size:12px;background:var(--chip);border-radius:var(--radius-sm);padding:1px 6px;margin:0 3px 3px 0;white-space:nowrap}
+/* ma trận nhóm */
+table.mx{table-layout:fixed;min-width:980px}
+table.mx th:first-child{width:110px}
+table.mx tr:first-child th{white-space:normal;vertical-align:bottom;font-size:13px;color:var(--ink);border-top:5px solid var(--line)}
+table.mx tr:first-child th.g1{border-top-color:var(--g1)}table.mx tr:first-child th.g2{border-top-color:var(--g2)}table.mx tr:first-child th.g3{border-top-color:var(--g3)}table.mx tr:first-child th.g4{border-top-color:var(--g4)}table.mx tr:first-child th.g5{border-top-color:var(--g5)}
+table.mx tr:first-child th .tagrel{display:block;width:max-content;margin-top:4px}
+table.mx td.g1{background:var(--mint-50)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) table.mx td.g1{background:var(--surface-alt)}}
+:root[data-theme=dark] table.mx td.g1{background:var(--surface-alt)}
+table.mx th{white-space:normal}
+.mbar{display:block;height:8px;background:var(--track);margin-bottom:4px;border-radius:0 4px 4px 0}
+.mbar i{display:block;height:100%;background:var(--bar-2);border-radius:0 4px 4px 0}
+/* bảng đối tượng */
+table.aud td{vertical-align:middle}
+table.aud .barc{width:22%}
+table.aud tr.now td:first-child{font-weight:700}
+table.aud tr.now .mbar i{background:var(--lime-green)}
+table.aud tr.later .mbar i{background:var(--bar-2)}
+table.aud tr.out td{color:var(--ink-muted)}table.aud tr.out .mbar i{background:var(--ctx)}
+table.aud tr.now td{background:var(--mint-50)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) table.aud tr.now td{background:var(--surface-alt)}}
+:root[data-theme=dark] table.aud tr.now td{background:var(--surface-alt)}
+.why-box{background:var(--surface-alt);padding:4px 16px 10px}
+/* thanh ngang */
+.hb,.wf{display:grid;gap:5px;font-size:13px}
+.hb-row{display:grid;grid-template-columns:minmax(140px,40%) 1fr 70px;gap:8px;align-items:center}
+.hb.withx .hb-row{grid-template-columns:minmax(170px,44%) 1fr 64px 60px}
+.hb-x{font-size:12px;color:var(--ink-muted);text-align:right}
+.hb-l{line-height:1.3}.hb-v{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;font-weight:600}
+.hb-t{position:relative;height:12px}
+.hb-t i{position:absolute;left:0;top:0;bottom:0;background:var(--ctx);border-radius:0 4px 4px 0}
+.hb .hb-row .hb-t i{background:var(--bar-2);opacity:.55}
+.hb .hb-row.hl .hb-t i{background:var(--pos);opacity:1}
+.hb .hb-row.hl{font-weight:700}
+.hb-row:hover .hb-t i{filter:brightness(.9)}
+/* thang giá */
+.pl2{display:grid;gap:2px;font-size:12.5px}
+.pr{display:grid;grid-template-columns:minmax(200px,42%) 1fr 72px;gap:8px;align-items:center;min-height:20px}
+.pr .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.pt-t{position:relative;height:14px;background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/16.666% 100%}
+.pt-t .pt{position:absolute;top:1px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--bar-2);border:2px solid var(--surface)}
+.pt-t .rg{position:absolute;top:3px;height:8px;background:var(--bar-2);border-radius:4px}
+.pt-t .span{position:absolute;top:6px;height:2px;background:var(--ctx)}
+.pr.axis{color:var(--ink-muted);font-size:11px}.pr.axis .pt-t{background:none}
+.pr.axis em{position:absolute;font-style:normal;transform:translateX(-50%)}.pr.axis em:first-child{transform:none}.pr.axis em:last-child{transform:translateX(-100%)}
+.pr.ghd{margin-top:8px;font-weight:700;font-size:13px;border-bottom:2px solid var(--line)}
+.pr.ghd.g1{border-bottom-color:var(--g1)}.pr.ghd.g2{border-bottom-color:var(--g2)}.pr.ghd.g3{border-bottom-color:var(--g3)}.pr.ghd.g4{border-bottom-color:var(--g4)}.pr.ghd.g5{border-bottom-color:var(--g5)}.pr.ghd.dsc{border-bottom-color:var(--lime-green)}
+.pr.sub>span:first-child{padding-left:16px;color:var(--ink-muted)}
+.pr.dsc .pt{background:var(--lime-green);border-color:var(--gunmetal)}
+.pr.dsc:not(.ghd){background:var(--mint-50)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pr.dsc:not(.ghd){background:var(--surface-alt)}}
+:root[data-theme=dark] .pr.dsc:not(.ghd){background:var(--surface-alt)}
+.pr:hover:not(.axis):not(.ghd){background:var(--chip)}
+/* so sánh + SWOT */
+table.cmp td.dsc{font-weight:600}
+table.cmp td.good{background:rgba(var(--pos-rgb),.16)}table.cmp td.bad{background:rgba(var(--neg-rgb),.12)}
+table.cmp th.dsc{color:var(--ink);border-bottom:3px solid var(--lime-green)}
+table.cmp th.g1{border-bottom:3px solid var(--g1)}table.cmp th.g2{border-bottom:3px solid var(--g2)}table.cmp th.g3{border-bottom:3px solid var(--g3)}
+table.cmp th{white-space:normal}
+.swot{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sw{padding:8px 12px 6px;background:var(--surface-alt);border-top:4px solid var(--ctx)}
+.sw.S{border-top-color:var(--pos)}.sw.O{border-top-color:var(--emerald)}.sw.W{border-top-color:var(--neg)}.sw.T{border-top-color:var(--st-warn)}
+.sw h3{margin:0 0 4px;font-size:14px}
+.swl{display:inline-flex;width:22px;height:22px;align-items:center;justify-content:center;margin-right:6px;background:var(--ink);color:var(--surface);border-radius:4px;font-size:12px}
+.sw ul{margin:0;padding-left:18px;font-size:12.5px}.sw li{margin-bottom:4px}
+.sw .vs{font-size:11px;color:var(--ink-muted);white-space:nowrap}
+/* thẻ QC cuộn ngang */
+.strip{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity}
+.strip .ad{flex:0 0 172px;scroll-snap-align:start}
+.strip.sm .ad{flex-basis:150px}
+.ad{margin:0;background:var(--surface-alt);display:flex;flex-direction:column}
+.ad img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:top;background:var(--chip)}
+.ad.lp img{aspect-ratio:1/1}
+.strip.sm .ad img{aspect-ratio:4/3}
+.ad.blur img{filter:blur(7px) grayscale(.5)}
+.ad figcaption{padding:8px;font-size:12px;line-height:1.35;display:grid;gap:3px}
+.ad .meta{color:var(--ink-muted);font-size:11px}
+.ad q{font-style:italic}
+.ad .why{border-top:1px solid var(--line);padding-top:4px}
+.ad.lp{outline:1px solid var(--line);outline-offset:-1px}
+.ad.dsc{outline:3px solid var(--lime-green);outline-offset:-3px}
+.gb h3{margin:6px 0}
+.gb{border-top:4px solid var(--line);padding-top:4px}
+.gb.g2{border-top-color:var(--g2)}.gb.g3{border-top-color:var(--g3)}.gb.g4{border-top-color:var(--g4)}.gb.g5{border-top-color:var(--g5)}
+/* lộ trình */
+.phase{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.phase .box{border-top:4px solid var(--ctx)}.phase .box.now{border-top-color:var(--lime-green)}
+.phase .box h3{margin:4px 0}.phase p{margin:4px 0}
+table.compact th{white-space:nowrap;width:1%}
+table.compact.why th{white-space:normal;width:120px}
+/* flow */
+.flow{display:flex;flex-wrap:nowrap;align-items:stretch;margin:6px 0}
+.flow .st{flex:1 1 0;background:var(--surface-alt);padding:8px 10px;border-top:4px solid var(--emerald)}
+.flow .st b{display:block;font-size:20px;line-height:1.2}
+.flow .st span{font-size:12px;color:var(--ink-muted)}
+.flow .st.end{border-top-color:var(--lime-green);background:var(--mint-50)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .flow .st.end{background:var(--chip)}}
+:root[data-theme=dark] .flow .st.end{background:var(--chip)}
+.flow .ar{align-self:center;padding:0 6px;font-size:12px;font-weight:700;color:var(--ink-muted);white-space:nowrap}
+/* waterfall */
+.wf .hb-row{grid-template-columns:minmax(170px,40%) 1fr 92px}
+.wf .hb-t{height:20px;background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/25% 100%}
+.wf .hb-t i{border-radius:2px}
+.wf .tot .hb-t i{background:var(--bar-2)}
+.wf .cost .hb-t i{background:var(--ctx)}
+.wf .sub .hb-t i{background:transparent;border:2px solid var(--pos)}
+.wf .ads .hb-t i{background:repeating-linear-gradient(135deg,var(--ctx) 0 4px,transparent 4px 8px);border:1px solid var(--bar-2)}
+.wf .win .hb-t i{background:var(--pos)}
+.wf .sub,.wf .win{font-weight:700}
+.pth{display:inline-flex;width:24px;height:24px;align-items:center;justify-content:center;border-radius:50%;background:var(--ink);color:var(--surface);margin-right:6px;font-size:13px}
+.pathcol{background:var(--surface-alt);padding:4px 14px 0}
+/* dải CAC */
+.cz{position:relative;margin:4px 0 6px;font-size:12px}
+.cz-bar{position:relative;height:28px}
+.cz-z{position:absolute;top:0;bottom:0;display:flex;align-items:center;padding:0 8px;font-weight:700;color:#0b0b0b;border-right:2px solid var(--surface);white-space:nowrap;overflow:hidden}
+.cz-z.good{background:var(--st-good);color:#fff}.cz-z.warn{background:var(--st-warn)}.cz-z.bad{background:var(--st-bad);color:#fff}
+.cz-ticks{position:relative;height:16px;color:var(--ink-muted)}
+.cz-ticks em{position:absolute;font-style:normal;transform:translateX(-50%)}
+.cz-ticks em:first-child{transform:none}.cz-ticks em:last-child{transform:translateX(-100%)}
+.cz-marks{position:relative;height:34px}
+.cz-m{position:absolute;top:0;height:34px;border-left:2px solid var(--ink)}
+.cz-m b{position:absolute;top:16px;left:4px;white-space:nowrap;font-size:11px}
+.cz-m:nth-child(2) b{top:2px}
+.cz-m:last-child b{left:auto;right:4px}
+/* công thức, kịch bản, heatmap */
+.formula{display:flex;flex-wrap:wrap;gap:8px 28px;background:var(--surface-alt);padding:8px 12px;font-size:14px;margin-top:6px}
+table.sc td.pos{color:var(--ink)}table.sc td.neg{font-weight:700}
+table.heat{width:auto}
+table.heat td{text-align:center;font-weight:600;min-width:64px;font-size:12px}
+table.heat td.base{outline:3px solid var(--ink);outline-offset:-3px}
+table.sm td{vertical-align:middle;white-space:nowrap}
+.smb{display:inline-block;width:70px;height:9px;vertical-align:middle;margin-right:6px}
+.smb i{display:block;height:100%;background:var(--pos);border-radius:0 4px 4px 0}
+/* phương án */
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.opt{border:1px solid var(--line);padding:10px 12px}
+.opt.rec{border:2px solid var(--lime-green)}
+.opt h3{margin:0 0 2px}
+.opt .big{display:block;font-size:24px;font-weight:700}
+.wk{display:flex;height:22px;margin:6px 0;font-size:11px;gap:2px}
+.wk i{display:flex;align-items:center;padding:0 6px;background:var(--ctx);font-style:normal;white-space:nowrap;overflow:hidden}
+.wk i.w34{background:var(--bar-2);color:var(--surface)}
+.opt table th{width:30%;white-space:normal}
+/* lãi lỗ */
+.pl{display:grid;gap:3px;font-size:12.5px}
+.pl-row{display:grid;grid-template-columns:150px 1fr 80px;gap:8px;align-items:center}
+.pl-row.stop{font-weight:700}
+.pl-t{position:relative;height:12px}
+.pl-axis .pl-t{color:var(--ink-muted);font-size:11px}.pl-axis em{position:absolute;font-style:normal;transform:translateX(-50%)}
+.pl-t i{position:absolute;top:0;bottom:0}
+.pl-t i.z{width:0;border-left:1px solid var(--ink);top:-3px;bottom:-3px}
+.pl-t i.pos{background:var(--pos);border-radius:0 4px 4px 0}
+.pl-t i.neg{background:var(--neg);border-radius:4px 0 0 4px}
+.pl-row.stop .pl-t i.neg{background:repeating-linear-gradient(135deg,var(--neg) 0 4px,transparent 4px 7px);border:1px solid var(--neg)}
+.pl-grp{margin-top:6px;font-size:13px}
+.decide{border-left:4px solid var(--lime-green)}
+.decide h3{margin-top:0}
+b.ok{color:var(--st-good)}b.wa{color:var(--ink)}b.ba{color:var(--neg)}
+/* lịch */
+ol.tl{list-style:none;padding:0;margin:0;border-left:2px solid var(--line)}
+ol.tl li{padding:0 0 10px 14px;position:relative;font-size:13px}
+ol.tl li::before{content:"";position:absolute;left:-6px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--emerald)}
+.when{display:block}
+/* ===== v3: thị trường có tỉ trọng ===== */
+.nav a{padding:4px 8px}.nav li.sep{margin:10px 0 2px}
+.stk{display:flex;gap:2px;height:22px;width:100%;margin:4px 0 10px}
+.stk i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:700;color:#fff;min-width:2px;overflow:hidden;white-space:nowrap}
+.stk i:first-child{border-radius:4px 0 0 4px}.stk i:last-child{border-radius:0 4px 4px 0}
+.stk i[style*="lime-green"],.stk i[style*="frosted-mint"],.stk i[style*="--g1"],.stk i[style*="--g5"],.stk i[style*="--ctx"]{color:var(--gunmetal)}
+h3+.stk{height:28px;font-size:12px}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--ink-muted);margin:2px 0 4px}
+.lg span{display:inline-flex;align-items:center;gap:5px}.lg i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.stkt{margin-bottom:8px}.stkr{display:grid;grid-template-columns:130px 1fr;align-items:center;gap:8px}.stkr .stk{margin:2px 0}
+.stkl{font-size:12.5px;white-space:nowrap}
+table.ov,table.bt,table.ht{width:100%;border-collapse:collapse;font-size:13px}
+table.ov th,table.ov td,table.bt th,table.bt td,table.ht th,table.ht td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+table.ov th,table.bt th,table.ht tr:first-child th{font-size:12px;color:var(--ink-muted);font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+table.ov tr.tot td{border-top:2px solid var(--ink);font-weight:600}
+td.shc{min-width:120px;white-space:nowrap}
+.mbar.inl{display:inline-block;width:70px;vertical-align:middle;margin:0 6px 0 0}
+table.bt{font-size:12.5px}table.bt td{padding:2px 6px}
+table.bt tr.ghd td{background:var(--chip);font-weight:700;padding-top:5px}
+table.ht td{text-align:center;font-variant-numeric:tabular-nums;border:1px solid var(--surface)}
+table.ht th{font-weight:400;font-size:12.5px}table.ht tr:first-child th{text-align:center;font-size:11.5px;line-height:1.25}
+.mt{margin-top:10px}
+.flowline{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 14px}
+.flowline span{background:var(--chip);border:1px solid var(--line);padding:5px 12px;border-radius:999px;font-weight:600;font-size:14px}
+.flowline i{font-style:normal;color:var(--ink-muted)}
+ol.steps{list-style:none;padding:0;counter-reset:s}ol.steps li{border-left:3px solid var(--lime-green);padding:4px 10px;margin-bottom:8px}
+ol.steps li span{display:block;font-size:13px;color:var(--ink-muted)}
+ol.recap{font-size:16px;line-height:1.5;max-width:1100px}ol.recap li{margin-bottom:10px}ol.recap a{font-size:12px;margin-left:4px}
+a.vs{font-size:11px;font-weight:700;text-decoration:none;background:var(--chip);border-radius:4px;padding:0 4px;margin-left:2px}
+.tows{display:grid;gap:8px}
+.tw{border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:var(--surface)}
+.tw .twk{display:inline-block;background:var(--gunmetal);color:#fff;border-radius:4px;padding:1px 7px;font-size:12px;margin-right:6px}
+.tw .twt{font-weight:700}.tw p{margin:4px 0 0;font-size:13.5px}
+table.tep tr.now td:first-child{border-left:4px solid var(--lime-green)}table.tep tr.later td{color:var(--ink-muted)}
+table.tep td{vertical-align:top;padding:6px 8px}
+table.goc td{vertical-align:top}
+table.ht{table-layout:fixed}table.ht tr th:first-child{width:30%;white-space:normal;line-height:1.25}
+table.ht td,table.ht th{padding:4px 3px;font-size:12px}
+table.tep td:first-child{min-width:170px}table.bt td:first-child{white-space:nowrap}
+/* v4: QC có nội dung */
+.adg{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:316px;gap:12px}
+.adx{display:grid;grid-template-columns:108px 1fr;grid-template-rows:auto 1fr auto;gap:6px 10px;border:1px solid var(--line);padding:8px;background:var(--surface-alt);min-height:0}
+.adx .th{grid-row:1/3}.adx .th img{width:108px;height:108px;object-fit:cover;object-position:top;display:block;background:var(--chip)}
+.adx .hd{display:flex;flex-direction:column;gap:1px;font-size:12px;line-height:1.3}
+.adx .hd b{font-size:14px}.adx .dy{font-weight:700;color:var(--pos)}.adx .mt,.adx .tg{color:var(--ink-muted);font-size:11px}
+.adx .gl{font-size:11px;font-weight:600}
+.adx .tx{grid-column:2;overflow-y:auto;white-space:pre-line;font-size:12px;line-height:1.4;border-left:2px solid var(--line);padding:0 6px;min-height:0}
+.adx .tx b{display:block;margin-bottom:2px}
+.adx .dst{grid-column:1/3;display:flex;gap:8px;align-items:center;font-size:11.5px;line-height:1.3;border-top:1px solid var(--line);padding-top:6px}
+.adx .dst>div,.adx .dst.msg,.adx .dst.fb{display:flex;flex-direction:column}
+.adx .dst img{width:96px;height:52px;object-fit:cover;object-position:top;display:block;border:1px solid var(--line)}
+.adx .dst span{color:var(--ink-muted)}
+.adnote{margin-top:8px}
+.th img{max-width:none}
+/* v4: bảng to hơn ở phần C */
+.cols.c6l{display:grid;grid-template-columns:1.35fr 1fr;gap:28px}
+#c6 .pl{font-size:15px;gap:6px}#c6 .pl-row{grid-template-columns:190px 1fr 110px}#c6 .hb-v{text-align:right;white-space:nowrap}#c6 .pl-t{height:20px}#c6 .pl-grp{font-size:16px;margin-top:10px}
+#c6 table.compact td,#c6 table.compact th{font-size:14.5px;padding:8px}
+.wf.big{font-size:15px;gap:9px}.wf.big .hb-row{grid-template-columns:minmax(200px,38%) 1fr 110px}.wf.big .hb-t{height:28px}
+table.why.big th,table.why.big td{font-size:14px;padding:8px}
+#c3 .cz-bar{height:34px;font-size:14px}#c3 .pathcol{margin-bottom:14px}
+#c4 table.sc td,#c4 table.sc th{font-size:14.5px;padding:7px 8px}
+#c4 table.heat td{min-width:84px;font-size:14px;padding:7px 4px}#c4 table.heat th{font-size:14px;padding:7px 8px}
+#c5 .opt{font-size:14px}#c5 .opt table td,#c5 .opt table th{font-size:13.5px;padding:6px}#c5 .opt .big{font-size:30px}
+.edbar{display:flex;gap:6px;margin:10px 12px 0}.edbar button{font:inherit;font-size:12px;padding:4px 8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+body.editing main{outline:3px dashed var(--lime-green);outline-offset:-3px}body.editing #ed{background:var(--lime-green);color:#fff}
+
+/* v5 cách tính */
+table.calc{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 8px}
+table.calc th,table.calc td{padding:6px 8px;border-bottom:1px solid var(--line,#ddd);text-align:left;vertical-align:bottom}
+table.calc th{font-weight:600;font-size:13px;color:var(--ink-muted)}table.calc th small{font-weight:400}
+table.calc .r{text-align:right;white-space:nowrap}table.calc tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
+table.calc td.pos{color:#0a7d33}table.calc td.neg{color:#c62828}
+.calcw .steps{font-size:15px;margin:4px 0 14px}.calcw .steps li{margin:4px 0}
+.stopcmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.stopcmp>div{border:1px solid var(--line,#ddd);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.stopcmp .sc-a{border:2px solid var(--brand,#1db954);background:rgba(29,185,84,.06)}
+.stopcmp .big{font-size:30px;font-weight:700}.stopcmp .big.neg{color:#c62828}.stopcmp small{font-size:13px;color:var(--ink-muted)}
+</style></head><body>
+<nav class="nav" aria-label="Mục lục"><div class="brand"><div class="brand-strip" aria-hidden="true"><i style="flex:3;background:var(--gunmetal)"></i><i style="flex:2;background:var(--pine-teal)"></i><i style="flex:4.5;background:var(--lime-green)"></i><i style="flex:2.5;background:var(--emerald)"></i><i style="flex:2.5;background:var(--frosted-mint)"></i></div>
+<b>DSC Tài Chính Số</b><span>Kế hoạch Facebook Ads · chờ duyệt</span></div><ol><li><a href="#top"><span class="nt">Tóm tắt</span></a></li><li class="sep">A · Thị trường</li><li><a href="#a1"><span class="nt">Nghiên cứu gì</span><span class=nk>280 mẫu QC của 25 brand đang chạy trên Facebook, kỳ 08/12/2026. Phần A chỉ mô tả thị trường; so với DSC ở phần B.</span></a></li><li><a href="#a2"><span class="nt">Tổng quan 5 nhóm</span><span class=nk>Chứng chỉ, nghề tài chính chiếm 55% số mẫu; riêng SAPP 37%. Đào tạo đầu tư CK chỉ còn 14%.</span></a></li><li><a href="#a3"><span class="nt">Ai dẫn từng nhóm</span><span class=nk>Mỗi nhóm có 1 brand chiếm phần lớn: SAPP 66% nhóm chứng chỉ, PACE 87% nhóm quản trị.</span></a></li><li><a href="#a4"><span class="nt">Mời gì, nói gì</span><span class=nk>Chứng chỉ kéo bằng mồi miễn phí (56% mẫu) và nói về sự nghiệp. Đầu tư CK bán thẳng và nói về phương pháp.</span></a></li><li><a href="#a5"><span class="nt">Phễu, kênh, định dạng</span><span class=nk>Chứng chỉ chạy đủ 3 tầng; quản trị, forex dồn vào chuyển đổi (≥ 81%); CTCK chủ yếu nhận biết. LDP có form và Messenger là 2 kênh chốt chính.</span></a></li><li><a href="#a6"><span class="nt">QC nói với ai</span><span class=nk>Sinh viên chỉ 12% số mẫu, mới tốt nghiệp <1%. Nhà đầu tư 27%, lẫn forex.</span></a></li><li><a href="#a7"><span class="nt">QC chứng chỉ → LDP, form</span><span class=nk>90 mẫu (64% QC đào tạo của nhóm) dẫn về trang đích hoặc form. Mồi hay gặp: học thử, tài liệu, tư vấn lộ trình.</span></a></li><li><a href="#a8"><span class="nt">QC chứng chỉ → Messenger</span><span class=nk>42 mẫu (30% QC đào tạo của nhóm) chốt qua Messenger. Bài dài, kể lộ trình học và lộ trình nghề, cuối bài mời nhắn tin.</span></a></li><li><a href="#a9"><span class="nt">QC nhóm khác</span><span class=nk>CTCK kéo bằng khoá 0đ; đào tạo đầu tư dùng LDP hoặc Messenger; quản trị chốt bằng form FB; forex dùng khẩn cấp.</span></a></li><li><a href="#a10"><span class="nt">Thang giá</span><span class=nk>Hai tầng: 0đ làm mồi, và khoá trả phí từ 6 triệu. Khoảng 1–5 triệu gần như trống.</span></a></li><li><a href="#a11"><span class="nt">Kết luận thị trường</span><span class=nk>Thị trường là của khoá chứng chỉ; sinh viên, người mới tốt nghiệp ít được nói tới; khoảng giá 1–5 triệu trống.</span></a></li><li class="sep">B · SWOT, tệp, nội dung</li><li><a href="#b1"><span class="nt">SWOT</span><span class=nk>Mạnh: đúng nghề CTCK, rẻ, ngắn. Yếu: chưa có học viên, chưa có mồi miễn phí. Cơ hội: tệp sinh viên ít cạnh tranh.</span></a></li><li><a href="#b2"><span class="nt">Đề xuất tệp khách</span><span class=nk>Chạy tệp 1 sinh viên và tệp 2 mới tốt nghiệp: đúng sản phẩm, ít cạnh tranh (12% mẫu QC). Tệp 3, 4 để sau.</span></a></li><li><a href="#b3"><span class="nt">Đề xuất nội dung</span><span class=nk>6 góc thử ở vòng 1, mồi trắc nghiệm và học thử, 2 đích đến. Không hạn giả, không hứa việc làm.</span></a></li><li class="sep">C · Kế hoạch, ngân sách</li><li><a href="#c1"><span class="nt">Lộ trình, hạ tầng</span><span class=nk>Chạy TTS trước; Excel và tệp F0 mở khi đủ điều kiện. Hạ tầng đo lường dựng 1 lần cho cả TCS.</span></a></li><li><a href="#c2"><span class="nt">Chiến dịch: 2 đường</span><span class=nk>Cùng bộ QC, 2 đích đến. Sau 2 tuần dồn tiền cho đường có CAC thấp hơn.</span></a></li><li><a href="#c3"><span class="nt">Được tốn bao nhiêu</span><span class=nk>Hoà vốn 1,475tr/học viên cho cả 2 đường (chưa tính lương CSKH, mentor). Mục tiêu 750k.</span></a></li><li><a href="#c4"><span class="nt">CAC thật từ đâu</span><span class=nk>Kịch bản cơ sở cả hai đường ≈ 1tr/học viên: có lãi nhưng mỏng. Để về mục tiêu 750k: CPL 80k cần chốt ≥ 10,7%, hoặc trang khoá học bán được ≥ 0,53%.</span></a></li><li><a href="#c5"><span class="nt">3 phương án ngân sách</span><span class=nk>A ≈ 19,6tr · B ≈ 47,6tr (đề xuất) · C ≈ 68,6tr. Chỉ B, C so được 2 đường.</span></a></li><li><a href="#c6a"><span class="nt">Lãi/lỗ tính thế nào</span><span class=nk>Lãi/lỗ = học viên × 1,475tr − tiền QC. Chặn lỗ: 29/12 thấy CAC > 1,475tr thì không chi tiếp tuần 3–4, nên B lỗ tối đa ≈ 8tr.</span></a></li><li><a href="#c6"><span class="nt">Lãi/lỗ 3 phương án</span><span class=nk>Kịch bản xấu mà dừng đúng 29/12 thì B lỗ tối đa ≈ 8tr. Kịch bản cơ sở B lãi ≈ 22,6tr.</span></a></li><li><a href="#c7"><span class="nt">Việc cần duyệt, lịch</span><span class=nk>Sếp chọn phương án trước 12/12; LDP và sự kiện đo xong trước 15/12; chạy 16/12.</span></a></li></ol><div class="edbar"><button id="ed" type="button">✎ Sửa nội dung</button><button id="sv" type="button" title="Ctrl+S">Lưu file</button></div><p class="hint">← → để chuyển mục · bấm "Sửa" để gõ trực tiếp, "Lưu file" để ghi đè</p></nav>
+<main><section class="sl cover-sl" id="top"><div class="cover">
+<p class="muted">Bản trình duyệt · 09/12/2026 · dữ liệu Facebook Ads kỳ 08/12/2026</p>
+<h1>DSC Tài Chính Số: thị trường và kế hoạch Facebook Ads</h1>
+<p class="lede">Giai đoạn 1 chạy <b>Thực Tập Số (TTS)</b>: khoá học nghề nghiệp, giúp sinh viên và người mới vào nghề phân tích, tư vấn chứng khoán. <b>Ngân sách chờ duyệt.</b></p>
+<div class="flowline"><span>A · Thị trường</span><i>→</i><span>B · SWOT</span><i>→</i><span>Tệp khách</span><i>→</i><span>Nội dung</span><i>→</i><span>C · Kế hoạch, ngân sách</span></div>
+<ol class="key">
+<li><b>Thị trường</b>: 280 mẫu QC của 25 brand. Nhóm chứng chỉ, nghề tài chính chiếm <b>55%</b>; riêng SAPP <b>37%</b> cả thị trường. Đào tạo đầu tư CK chỉ còn 14% và đang thu hẹp. <a href="#a2">→ A2</a></li>
+<li><b>Tệp khách</b>: QC nói với sinh viên chỉ <b>12%</b> (33 mẫu), 85% là SAPP; mới tốt nghiệp gần như trống. Tệp nhà đầu tư đông hơn (27%) và lẫn forex. <a href="#a6">→ A6</a></li>
+<li><b>SWOT</b>: mạnh ở chỗ dạy đúng nghề trong CTCK, rẻ, ngắn; yếu ở chỗ chưa có học viên và chưa có mồi miễn phí. <a href="#b1">→ B1</a></li>
+<li><b>Đề xuất</b>: chạy tệp 1 sinh viên, tệp 2 mới tốt nghiệp; 6 góc nội dung, mồi trắc nghiệm và học thử; định vị bổ trợ cho CFA/ACCA. <a href="#b2">→ B2</a> <a href="#b3">→ B3</a></li>
+<li><b>Cần duyệt</b>: phương án B ≈ 48 triệu, thử song song LDP và trang khoá học. Kịch bản xấu mà dừng đúng mốc 29/12 thì lỗ tối đa ≈ 8 triệu. <a href="#c5">→ C5</a></li>
+</ol>
+<p class="gloss"><b>Cách đọc.</b> <b>Mẫu</b> = 1 thiết kế QC (1 mẫu có thể nhân thành nhiều QC). % là tỉ trọng trên số mẫu. <b>LDP</b> = landing page có form. <b>Lead</b> = người gửi form. <b>Học viên</b> = người đã trả đủ 1,5 triệu.
+<b>CPC</b> = chi phí 1 lượt bấm. <b>CPL</b> = chi phí 1 lead. <b>CAC</b> = tiền QC ÷ số học viên. Rê chuột lên biểu đồ để xem số.</p>
+</div></section><section class="sl " id="a1"><header class="sl-h"><span class="kick">Phần A · Thị trường</span><h2>Nghiên cứu đã làm gì</h2><p class="take">280 mẫu QC của 25 brand đang chạy trên Facebook, kỳ 08/12/2026. Phần A chỉ mô tả thị trường; so với DSC ở phần B.</p></header><div class="sl-b"><div class="cols c2">
+<div><h3>Đã làm gì</h3>
+<ul class="tight">
+<li><b>Meta Ad Library</b>, Việt Nam, QC đang chạy, 2 kỳ <b>22/11</b> và <b>08/12/2026</b>.</li>
+<li>Theo dõi <b>47 fanpage</b>, gộp thành <b>25 brand</b> có QC (35 page): <b>280 mẫu</b>, 468 QC.</li>
+<li>Mỗi mẫu được gắn: nhóm, mồi kéo khách, thông điệp, đối tượng, kênh chốt, tầng phễu, định dạng, số ngày chạy. Đọc thêm landing page của từng brand.</li>
+<li><b>Khảo sát giá</b> các khoá tài chính, kinh tế.</li>
+</ul>
+<h3>Không có trong dữ liệu</h3>
+<ul class="tight muted">
+<li>Chi phí và kết quả QC của đối thủ (Ad Library không công bố). Chạy lâu chỉ là tín hiệu, không phải bằng chứng hiệu quả.</li>
+<li>Mỗi page chỉ lấy được ~30 QC: SAPP thực tế có thể nhiều hơn.</li>
+<li>TikTok, Google; chương trình thực tập miễn phí của CTCK lớn.</li>
+</ul>
+<h3>File chi tiết</h3>
+<p class="links"><a href="../bao_cao.html">Báo cáo thị trường</a> · <a href="../report.html">Hồ sơ từng đối thủ</a> · <a href="../bao-cao/Tom_tat_va_phan_bien_08-12-2026.md">Phản biện</a> · <a href="nghien-cuu-gia.md">Nghiên cứu giá</a> · <a href="ke-hoach-facebook-ads.md">Plan chi tiết</a></p>
+</div>
+<div><h3>Thứ tự trình bày</h3>
+<ol class="steps">
+<li><b>A · Thị trường</b><span>Ai chạy, chiếm bao nhiêu; mời gì, nói gì, chốt ở đâu; nói với ai; giá. Chưa so với DSC.</span></li>
+<li><b>B · Phân tích, đề xuất</b><span>SWOT của Thực Tập Số dựa trên phần A → chọn tệp khách → chọn nội dung.</span></li>
+<li><b>C · Kế hoạch, ngân sách</b><span>Chiến dịch, bài toán giá, 3 phương án, lịch.</span></li>
+</ol>
+<h3>280 mẫu chia thành 5 nhóm</h3>
+<ul class="tight small"><li><span class="dot g1"></span>Chứng chỉ, nghề tài chính: <span class="muted">CFA, ACCA, CMA, IFRS, BCTC cho sinh viên và người đi làm</span></li><li><span class="dot g3"></span>Đào tạo đầu tư CK: <span class="muted">Học viện, KOL bán khoá đầu tư cho nhà đầu tư cá nhân</span></li><li><span class="dot g5"></span>Forex, vàng, lừa đảo: <span class="muted">Sàn, chuyên gia forex/vàng; page có dấu hiệu lừa đảo (tham chiếu)</span></li><li><span class="dot g4"></span>Đào tạo quản trị: <span class="muted">Khoá quản trị cho chủ doanh nghiệp (tham chiếu)</span></li><li><span class="dot g2"></span>CTCK dùng đào tạo: <span class="muted">CTCK, nền tảng dùng khoá 0đ để kéo mở tài khoản</span></li></ul>
+</div>
+</div></div></section><section class="sl " id="a2"><header class="sl-h"><span class="kick">Phần A · Thị trường</span><h2>Tổng quan: 5 nhóm chiếm bao nhiêu</h2><p class="take">Chứng chỉ, nghề tài chính chiếm 55% số mẫu; riêng SAPP 37%. Đào tạo đầu tư CK chỉ còn 14%.</p></header><div class="sl-b"><h3>Tỉ trọng mẫu QC theo nhóm (280 mẫu = 100%)</h3><span class="stk"><i style="flex:155;background:var(--g1)" title="Chứng chỉ, nghề tài chính: 155/280 = 55%">55%</i><i style="flex:39;background:var(--g3)" title="Đào tạo đầu tư CK: 39/280 = 14%">14%</i><i style="flex:38;background:var(--g5)" title="Forex, vàng, lừa đảo: 38/280 = 14%">14%</i><i style="flex:31;background:var(--g4)" title="Đào tạo quản trị: 31/280 = 11%">11%</i><i style="flex:17;background:var(--g2)" title="CTCK dùng đào tạo: 17/280 = 6%">6%</i></span>
+<table class="ov"><tr><th>Nhóm</th><th class="num">Brand</th><th class="num">Mẫu</th><th>Tỉ trọng</th><th class="num">Mới 14 ngày</th><th class="num">Chạy ≥ 30 ngày</th><th class="num">Video</th><th>Kênh chốt chính</th><th>Brand lớn nhất</th></tr><tr><td><span class="dot g1"></span>Chứng chỉ, nghề tài chính</td><td class="num">7</td><td class="num"><b>155</b></td><td class="shc"><span class="mbar inl"><i style="width:55.4%;background:var(--g1)"></i></span><b>55%</b></td><td class="num">63%</td><td class="num">28%</td><td class="num">28%</td><td>LDP có form <b>44%</b></td><td>SAPP <b>66%</b></td></tr><tr><td><span class="dot g3"></span>Đào tạo đầu tư CK</td><td class="num">6</td><td class="num"><b>39</b></td><td class="shc"><span class="mbar inl"><i style="width:13.9%;background:var(--g3)"></i></span><b>14%</b></td><td class="num">54%</td><td class="num">33%</td><td class="num">15%</td><td>LDP có form <b>74%</b></td><td>AYP <b>54%</b></td></tr><tr><td><span class="dot g5"></span>Forex, vàng, lừa đảo</td><td class="num">8</td><td class="num"><b>38</b></td><td class="shc"><span class="mbar inl"><i style="width:13.6%;background:var(--g5)"></i></span><b>14%</b></td><td class="num">21%</td><td class="num">45%</td><td class="num">24%</td><td>Messenger <b>34%</b></td><td>ATFX <b>29%</b></td></tr><tr><td><span class="dot g4"></span>Đào tạo quản trị</td><td class="num">2</td><td class="num"><b>31</b></td><td class="shc"><span class="mbar inl"><i style="width:11.1%;background:var(--g4)"></i></span><b>11%</b></td><td class="num">42%</td><td class="num">48%</td><td class="num">10%</td><td>Form FB <b>55%</b></td><td>PACE <b>87%</b></td></tr><tr><td><span class="dot g2"></span>CTCK dùng đào tạo</td><td class="num">2</td><td class="num"><b>17</b></td><td class="shc"><span class="mbar inl"><i style="width:6.1%;background:var(--g2)"></i></span><b>6%</b></td><td class="num">76%</td><td class="num">6%</td><td class="num">71%</td><td>Video, tương tác <b>59%</b></td><td>FireAnt <b>82%</b></td></tr><tr class="tot"><td>Tổng</td><td class="num">25</td><td class="num"><b>280</b></td><td><b>100%</b></td><td class="num">55%</td><td class="num">32%</td><td class="num">26%</td><td></td><td>SAPP <b>37%</b> cả thị trường</td></tr></table>
+<div class="cols c3 mt">
+<p class="read"><b>Thị trường là của nhóm chứng chỉ.</b> 55% số mẫu; SAPP một mình chiếm 37% cả thị trường và 66% nhóm. Nhóm này vừa chạy nhiều mẫu mới (63% mới 14 ngày) vừa giữ mẫu lâu.</p>
+<p class="read"><b>Đào tạo đầu tư CK thu hẹp.</b> 22/11 có 10 brand, 56 mẫu; 08/12 còn 6 brand, 39 mẫu. AYP chiếm 54% nhóm. Nhiều KOL đã dừng QC.</p>
+<p class="read"><b>CTCK dùng đào tạo ít và ở đầu phễu.</b> Chỉ 6% thị trường (FireAnt, HDS), 71% là video, chủ yếu để xem và tương tác.</p>
+</div></div></section><section class="sl " id="a3"><header class="sl-h"><span class="kick">Phần A · Thị trường</span><h2>Ai dẫn đầu từng nhóm</h2><p class="take">Mỗi nhóm có 1 brand chiếm phần lớn: SAPP 66% nhóm chứng chỉ, PACE 87% nhóm quản trị.</p></header><div class="sl-b"><div class="cols c2 tightgap"><table class="bt"><tr><th>Brand</th><th class="num">Mẫu</th><th>% trong nhóm</th><th class="num">% thị trường</th><th class="num">Mới 14 ngày</th><th>Kênh chốt chính</th></tr><tr class="ghd"><td colspan="6"><span class="dot g1"></span>Chứng chỉ, nghề tài chính <span class="muted">· 155 mẫu · 55% thị trường</span></td></tr><tr title="SAPP Academy: 103 mẫu"><td>SAPP</td><td class="num">103</td><td class="shc"><span class="mbar inl"><i style="width:66.5%;background:var(--g1)"></i></span>66%</td><td class="num">37%</td><td class="num">73%</td><td class="small">LDP có form 57%</td></tr><tr title="FIDT: 21 mẫu"><td>FIDT</td><td class="num">21</td><td class="shc"><span class="mbar inl"><i style="width:13.5%;background:var(--g1)"></i></span>14%</td><td class="num">8%</td><td class="num">67%</td><td class="small">LDP có form 33%</td></tr><tr title="FTMS Global: 13 mẫu"><td>FTMS</td><td class="num">13</td><td class="shc"><span class="mbar inl"><i style="width:8.4%;background:var(--g1)"></i></span>8%</td><td class="num">5%</td><td class="num">31%</td><td class="small">Messenger 92%</td></tr><tr title="AuditCare (ACV): 9 mẫu"><td>AuditCare (ACV)</td><td class="num">9</td><td class="shc"><span class="mbar inl"><i style="width:5.8%;background:var(--g1)"></i></span>6%</td><td class="num">3%</td><td class="num">56%</td><td class="small">Messenger 67%</td></tr><tr title="Fintech · ĐH Bách khoa HN: 5 mẫu"><td>Fintech Bách khoa</td><td class="num">5</td><td class="shc"><span class="mbar inl"><i style="width:3.2%;background:var(--g1)"></i></span>3%</td><td class="num">2%</td><td class="num">0%</td><td class="small">Messenger 60%</td></tr><tr title="amiCoach: 3 mẫu"><td>amiCoach</td><td class="num">3</td><td class="shc"><span class="mbar inl"><i style="width:1.9%;background:var(--g1)"></i></span>2%</td><td class="num">1%</td><td class="num">0%</td><td class="small">Messenger 67%</td></tr><tr title="Taca Tax Academy: 1 mẫu"><td>Taca</td><td class="num">1</td><td class="shc"><span class="mbar inl"><i style="width:0.6%;background:var(--g1)"></i></span>1%</td><td class="num"><1%</td><td class="num">0%</td><td class="small">Messenger 100%</td></tr><tr class="ghd"><td colspan="6"><span class="dot g2"></span>CTCK dùng đào tạo <span class="muted">· 17 mẫu · 6% thị trường</span></td></tr><tr title="FireAnt: 14 mẫu"><td>FireAnt</td><td class="num">14</td><td class="shc"><span class="mbar inl"><i style="width:82.4%;background:var(--g2)"></i></span>82%</td><td class="num">5%</td><td class="num">93%</td><td class="small">Video, tương tác 64%</td></tr><tr title="HDSecurities: 3 mẫu"><td>HDSecurities</td><td class="num">3</td><td class="shc"><span class="mbar inl"><i style="width:17.6%;background:var(--g2)"></i></span>18%</td><td class="num">1%</td><td class="num">0%</td><td class="small">Video, tương tác 33%</td></tr></table><table class="bt"><tr><th>Brand</th><th class="num">Mẫu</th><th>% trong nhóm</th><th class="num">% thị trường</th><th class="num">Mới 14 ngày</th><th>Kênh chốt chính</th></tr><tr class="ghd"><td colspan="6"><span class="dot g3"></span>Đào tạo đầu tư CK <span class="muted">· 39 mẫu · 14% thị trường</span></td></tr><tr title="AYP · Nguyễn Hữu Trí: 21 mẫu"><td>AYP</td><td class="num">21</td><td class="shc"><span class="mbar inl"><i style="width:53.8%;background:var(--g3)"></i></span>54%</td><td class="num">8%</td><td class="num">100%</td><td class="small">LDP có form 100%</td></tr><tr title="Nguyễn Ngọc Nghĩa: 8 mẫu"><td>Nguyễn Ngọc Nghĩa</td><td class="num">8</td><td class="shc"><span class="mbar inl"><i style="width:20.5%;background:var(--g3)"></i></span>21%</td><td class="num">3%</td><td class="num">0%</td><td class="small">LDP có form 88%</td></tr><tr title="Cole.vn · Quant: 6 mẫu"><td>Cole Quant</td><td class="num">6</td><td class="shc"><span class="mbar inl"><i style="width:15.4%;background:var(--g3)"></i></span>15%</td><td class="num">2%</td><td class="num">0%</td><td class="small">Messenger 100%</td></tr><tr title="Da Vinci Academy: 2 mẫu"><td>Da Vinci</td><td class="num">2</td><td class="shc"><span class="mbar inl"><i style="width:5.1%;background:var(--g3)"></i></span>5%</td><td class="num">1%</td><td class="num">0%</td><td class="small">Messenger 100%</td></tr><tr title="AFA Research & Education: 1 mẫu"><td>AFA</td><td class="num">1</td><td class="shc"><span class="mbar inl"><i style="width:2.6%;background:var(--g3)"></i></span>3%</td><td class="num"><1%</td><td class="num">0%</td><td class="small">Video, tương tác 100%</td></tr><tr title="Đặng Trọng Khang: 1 mẫu"><td>Đặng Trọng Khang</td><td class="num">1</td><td class="shc"><span class="mbar inl"><i style="width:2.6%;background:var(--g3)"></i></span>3%</td><td class="num"><1%</td><td class="num">0%</td><td class="small">LDP có form 100%</td></tr><tr class="ghd"><td colspan="6"><span class="dot g5"></span>Forex, vàng, lừa đảo <span class="muted">· 38 mẫu · 14% thị trường</span></td></tr><tr title="ATFX: 11 mẫu"><td>ATFX</td><td class="num">11</td><td class="shc"><span class="mbar inl"><i style="width:28.9%;background:var(--g5)"></i></span>29%</td><td class="num">4%</td><td class="num">55%</td><td class="small">Form FB 82%</td></tr><tr title="Kolia Phan: 7 mẫu"><td>Kolia Phan</td><td class="num">7</td><td class="shc"><span class="mbar inl"><i style="width:18.4%;background:var(--g5)"></i></span>18%</td><td class="num">2%</td><td class="num">14%</td><td class="small">Messenger 71%</td></tr><tr title="Gia Cát Lợi: 6 mẫu"><td>Gia Cát Lợi</td><td class="num">6</td><td class="shc"><span class="mbar inl"><i style="width:15.8%;background:var(--g5)"></i></span>16%</td><td class="num">2%</td><td class="num">17%</td><td class="small">LDP có form 100%</td></tr><tr title="Mr SL Trade: 5 mẫu"><td>Mr SL Trade</td><td class="num">5</td><td class="shc"><span class="mbar inl"><i style="width:13.2%;background:var(--g5)"></i></span>13%</td><td class="num">2%</td><td class="num">0%</td><td class="small">Messenger 100%</td></tr><tr title="SFVN: 4 mẫu"><td>SFVN</td><td class="num">4</td><td class="shc"><span class="mbar inl"><i style="width:10.5%;background:var(--g5)"></i></span>11%</td><td class="num">1%</td><td class="num">0%</td><td class="small">Video, tương tác 75%</td></tr><tr title="Giraffe Markets: 2 mẫu"><td>Giraffe Markets</td><td class="num">2</td><td class="shc"><span class="mbar inl"><i style="width:5.3%;background:var(--g5)"></i></span>5%</td><td class="num">1%</td><td class="num">0%</td><td class="small">Form FB 100%</td></tr><tr title="“Chuyên gia chứng khoán: NCB”: 2 mẫu"><td>page "chuyên gia"</td><td class="num">2</td><td class="shc"><span class="mbar inl"><i style="width:5.3%;background:var(--g5)"></i></span>5%</td><td class="num">1%</td><td class="num">0%</td><td class="small">Messenger 100%</td></tr><tr title="AutoTrade Forex: 1 mẫu"><td>AutoTrade Forex</td><td class="num">1</td><td class="shc"><span class="mbar inl"><i style="width:2.6%;background:var(--g5)"></i></span>3%</td><td class="num"><1%</td><td class="num">0%</td><td class="small">Messenger 100%</td></tr><tr class="ghd"><td colspan="6"><span class="dot g4"></span>Đào tạo quản trị <span class="muted">· 31 mẫu · 11% thị trường</span></td></tr><tr title="Học viện Quản lý PACE: 27 mẫu"><td>PACE</td><td class="num">27</td><td class="shc"><span class="mbar inl"><i style="width:87.1%;background:var(--g4)"></i></span>87%</td><td class="num">10%</td><td class="num">33%</td><td class="small">Form FB 63%</td></tr><tr title="Trường doanh nhân HBR: 4 mẫu"><td>HBR</td><td class="num">4</td><td class="shc"><span class="mbar inl"><i style="width:12.9%;background:var(--g4)"></i></span>13%</td><td class="num">1%</td><td class="num">100%</td><td class="small">Messenger 75%</td></tr></table></div>
+<p class="muted small">% trong nhóm = mẫu của brand ÷ mẫu của nhóm. Mới 14 ngày = tỉ lệ mẫu bắt đầu chạy trong 14 ngày trước 08/12 (brand đang ra mẫu mới nhanh hay chậm).</p></div></section><section class="sl " id="a4"><header class="sl-h"><span class="kick">Phần A · Thị trường</span><h2>Mồi kéo khách và thông điệp theo nhóm</h2><p class="take">Chứng chỉ kéo bằng mồi miễn phí (56% mẫu) và nói về sự nghiệp. Đầu tư CK bán thẳng và nói về phương pháp.</p></header><div class="sl-b"><div class="cols c2 tightgap">
+<div><h3>Mồi kéo khách · % mẫu trong nhóm</h3><table class="ht"><tr><th>Mồi</th><th class="num"><span class="dot g1"></span>Chứng chỉ<br><span class="muted">140 mẫu</span></th><th class="num"><span class="dot g3"></span>Đầu tư CK<br><span class="muted">39 mẫu</span></th><th class="num"><span class="dot g5"></span>Forex, vàng<br><span class="muted">28 mẫu</span></th><th class="num"><span class="dot g4"></span>Quản trị<br><span class="muted">30 mẫu</span></th><th class="num"><span class="dot g2"></span>CTCK<br><span class="muted">8 mẫu</span></th></tr><tr><th>Học thử / tham dự miễn phí</th><td class="num" style="background:rgba(var(--pos-rgb),0.34)" title="Chứng chỉ · Học thử / tham dự miễn phí: 29/140">21%</td><td class="num" style="background:rgba(var(--pos-rgb),0.00)" title="Đầu tư CK · Học thử / tham dự miễn phí: 0/39">–</td><td class="num" style="background:rgba(var(--pos-rgb),0.39)" title="Forex, vàng · Học thử / tham dự miễn phí: 7/28">25%</td><td class="num" style="background:rgba(var(--pos-rgb),0.12)" title="Quản trị · Học thử / tham dự miễn phí: 1/30">3%</td><td class="num" style="background:rgba(var(--pos-rgb),0.00)" title="CTCK · Học thử / tham dự miễn phí: 0/8">–</td></tr><tr><th>Tặng tài liệu / ebook / template</th><td class="num" style="background:rgba(var(--pos-rgb),0.21)" title="Chứng chỉ · Tặng tài liệu / ebook / template: 15/140">11%</td><td class="num" style="background:rgba(var(--pos-rgb),0.21)" title="Đầu tư CK · Tặng tài liệu / ebook / template: 4/39">10%</td><td class="num" style="background:rgba(var(--pos-rgb),0.17)" title="Forex, vàng · Tặng tài liệu / ebook / template: 2/28">7%</td><td class="num" style="background:rgba(var(--pos-rgb),0.12)" title="Quản trị · Tặng tài liệu / ebook / template: 1/30">3%</td><td class="num" style="background:rgba(var(--pos-rgb),0.00)" title="CTCK · Tặng tài liệu / ebook / template: 0/8">–</td></tr><tr><th>Tư vấn lộ trình miễn phí</th><td class="num" style="background:rgba(var(--pos-rgb),0.45)" title="Chứng chỉ · Tư vấn lộ trình miễn phí: 41/140">29%</td><td class="num" style="background:rgba(var(--pos-rgb),0.27)" title="Đầu tư CK · Tư vấn lộ trình miễn phí: 6/39">15%</td><td class="num" style="background:rgba(var(--pos-rgb),0.26)" title="Forex, vàng · Tư vấn lộ trình miễn phí: 4/28">14%</td><td class="num" style="background:rgba(var(--pos-rgb),0.25)" title="Quản trị · Tư vấn lộ trình miễn phí: 4/30">13%</td><td class="num" style="background:rgba(var(--pos-rgb),0.00)" title="CTCK · Tư vấn lộ trình miễn phí: 0/8">–</td></tr><tr><th>Ưu đãi học phí / học bổng</th><td class="num" style="background:rgba(var(--pos-rgb),0.18)" title="Chứng chỉ · Ưu đãi học phí / học bổng: 11/140">8%</td><td class="num" style="background:rgba(var(--pos-rgb),0.00)" title="Đầu tư CK · Ưu đãi học phí / học bổng: 0/39">–</td><td class="num" style="background:rgba(var(--pos-rgb),0.17)" title="Forex, vàng · Ưu đãi học phí / học bổng: 2/28">7%</td><td class="num" style="background:rgba(var(--pos-rgb),0.00)" title="Quản trị · Ưu đãi học phí / học bổng: 0/30">–</td><td class="num" style="background:rgba(var(--pos-rgb),0.00)" title="CTCK · Ưu đãi học phí / học bổng: 0/8">–</td></tr><tr><th>Công bố giá khoá học</th><td class="num" style="background:rgba(var(--pos-rgb),0.09)" title="Chứng chỉ · Công bố giá khoá học: 1/140">1%</td><td class="num" style="background:rgba(var(--pos-rgb),0.00)" title="Đầu tư CK · Công bố giá khoá học: 0/39">–</td><td class="num" style="background:rgba(var(--pos-rgb),0.00)" title="Forex, vàng · Công bố giá khoá học: 0/28">–</td><td class="num" style="background:rgba(var(--pos-rgb),0.00)" title="Quản trị · Công bố giá khoá học: 0/30">–</td><td class="num" style="background:rgba(var(--pos-rgb),0.00)" title="CTCK · Công bố giá khoá học: 0/8">–</td></tr><tr><th>Cam kết đầu ra / học lại miễn phí</th><td class="num" style="background:rgba(var(--pos-rgb),0.12)" title="Chứng chỉ · Cam kết đầu ra / học lại miễn phí: 4/140">3%</td><td class="num" style="background:rgba(var(--pos-rgb),0.00)" title="Đầu tư CK · Cam kết đầu ra / học lại miễn phí: 0/39">–</td><td class="num" style="background:rgba(var(--pos-rgb),0.00)" title="Forex, vàng · Cam kết đầu ra / học lại miễn phí: 0/28">–</td><td class="num" style="background:rgba(var(--pos-rgb),0.00)" title="Quản trị · Cam kết đầu ra / học lại miễn phí: 0/30">–</td><td class="num" style="background:rgba(var(--pos-rgb),0.00)" title="CTCK · Cam kết đầu ra / học lại miễn phí: 0/8">–</td></tr><tr><th>Cộng đồng miễn phí (Zalo / Telegram)</th><td class="num" style="background:rgba(var(--pos-rgb),0.09)" title="Chứng chỉ · Cộng đồng miễn phí (Zalo / Telegram): 1/140">1%</td><td class="num" style="background:rgba(var(--pos-rgb),0.14)" title="Đầu tư CK · Cộng đồng miễn phí (Zalo / Telegram): 2/39">5%</td><td class="num" style="background:rgba(var(--pos-rgb),0.17)" title="Forex, vàng · Cộng đồng miễn phí (Zalo / Telegram): 2/28">7%</td><td class="num" style="background:rgba(var(--pos-rgb),0.00)" title="Quản trị · Cộng đồng miễn phí (Zalo / Telegram): 0/30">–</td><td class="num" style="background:rgba(var(--pos-rgb),0.00)" title="CTCK · Cộng đồng miễn phí (Zalo / Telegram): 0/8">–</td></tr><tr><th>Quà tài chính khi mở tài khoản</th><td class="num" style="background:rgba(var(--pos-rgb),0.00)" title="Chứng chỉ · Quà tài chính khi mở tài khoản: 0/140">–</td><td class="num" style="background:rgba(var(--pos-rgb),0.00)" title="Đầu tư CK · Quà tài chính khi mở tài khoản: 0/39">–</td><td class="num" style="background:rgba(var(--pos-rgb),0.17)" title="Forex, vàng · Quà tài chính khi mở tài khoản: 2/28">7%</td><td class="num" style="background:rgba(var(--pos-rgb),0.00)" title="Quản trị · Quà tài chính khi mở tài khoản: 0/30">–</td><td class="num" style="background:rgba(var(--pos-rgb),0.00)" title="CTCK · Quà tài chính khi mở tài khoản: 0/8">–</td></tr><tr><th>Giới hạn suất / hạn chót</th><td class="num" style="background:rgba(var(--pos-rgb),0.19)" title="Chứng chỉ · Giới hạn suất / hạn chót: 12/140">9%</td><td class="num" style="background:rgba(var(--pos-rgb),0.21)" title="Đầu tư CK · Giới hạn suất / hạn chót: 4/39">10%</td><td class="num" style="background:rgba(var(--pos-rgb),0.35)" title="Forex, vàng · Giới hạn suất / hạn chót: 6/28">21%</td><td class="num" style="background:rgba(var(--pos-rgb),0.00)" title="Quản trị · Giới hạn suất / hạn chót: 0/30">–</td><td class="num" style="background:rgba(var(--pos-rgb),0.00)" title="CTCK · Giới hạn suất / hạn chót: 0/8">–</td></tr></table>
+<p class="read">Nhóm chứng chỉ dùng mồi miễn phí cho <b>56%</b> mẫu: tư vấn lộ trình 29%, học thử 21%, tài liệu 11%. Đầu tư CK gần như bán thẳng (chỉ 15% có mồi miễn phí). Gần như không ai công bố giá.</p></div>
+<div><h3>Thông điệp · % mẫu trong nhóm</h3><table class="ht"><tr><th>Thông điệp</th><th class="num"><span class="dot g1"></span>Chứng chỉ<br><span class="muted">140 mẫu</span></th><th class="num"><span class="dot g3"></span>Đầu tư CK<br><span class="muted">39 mẫu</span></th><th class="num"><span class="dot g5"></span>Forex, vàng<br><span class="muted">28 mẫu</span></th><th class="num"><span class="dot g4"></span>Quản trị<br><span class="muted">30 mẫu</span></th><th class="num"><span class="dot g2"></span>CTCK<br><span class="muted">8 mẫu</span></th></tr><tr><th>Nỗi sợ thua lỗ, mất tiền</th><td class="num" style="background:rgba(var(--pos-rgb),0.00)" title="Chứng chỉ · Nỗi sợ thua lỗ, mất tiền: 0/140">–</td><td class="num" style="background:rgba(var(--pos-rgb),0.40)" title="Đầu tư CK · Nỗi sợ thua lỗ, mất tiền: 10/39">26%</td><td class="num" style="background:rgba(var(--pos-rgb),0.17)" title="Forex, vàng · Nỗi sợ thua lỗ, mất tiền: 2/28">7%</td><td class="num" style="background:rgba(var(--pos-rgb),0.00)" title="Quản trị · Nỗi sợ thua lỗ, mất tiền: 0/30">–</td><td class="num" style="background:rgba(var(--pos-rgb),0.00)" title="CTCK · Nỗi sợ thua lỗ, mất tiền: 0/8">–</td></tr><tr><th>Thoát phụ thuộc ‘phím hàng’</th><td class="num" style="background:rgba(var(--pos-rgb),0.10)" title="Chứng chỉ · Thoát phụ thuộc ‘phím hàng’: 2/140">1%</td><td class="num" style="background:rgba(var(--pos-rgb),0.21)" title="Đầu tư CK · Thoát phụ thuộc ‘phím hàng’: 4/39">10%</td><td class="num" style="background:rgba(var(--pos-rgb),0.00)" title="Forex, vàng · Thoát phụ thuộc ‘phím hàng’: 0/28">–</td><td class="num" style="background:rgba(var(--pos-rgb),0.00)" title="Quản trị · Thoát phụ thuộc ‘phím hàng’: 0/30">–</td><td class="num" style="background:rgba(var(--pos-rgb),0.00)" title="CTCK · Thoát phụ thuộc ‘phím hàng’: 0/8">–</td></tr><tr><th>Người mới, bắt đầu từ 0</th><td class="num" style="background:rgba(var(--pos-rgb),0.29)" title="Chứng chỉ · Người mới, bắt đầu từ 0: 23/140">16%</td><td class="num" style="background:rgba(var(--pos-rgb),0.59)" title="Đầu tư CK · Người mới, bắt đầu từ 0: 16/39">41%</td><td class="num" style="background:rgba(var(--pos-rgb),0.12)" title="Forex, vàng · Người mới, bắt đầu từ 0: 1/28">4%</td><td class="num" style="background:rgba(var(--pos-rgb),0.00)" title="Quản trị · Người mới, bắt đầu từ 0: 0/30">–</td><td class="num" style="background:rgba(var(--pos-rgb),0.55)" title="CTCK · Người mới, bắt đầu từ 0: 3/8">38%</td></tr><tr><th>Phương pháp đầu tư cụ thể</th><td class="num" style="background:rgba(var(--pos-rgb),0.17)" title="Chứng chỉ · Phương pháp đầu tư cụ thể: 10/140">7%</td><td class="num" style="background:rgba(var(--pos-rgb),0.83)" title="Đầu tư CK · Phương pháp đầu tư cụ thể: 25/39">64%</td><td class="num" style="background:rgba(var(--pos-rgb),0.39)" title="Forex, vàng · Phương pháp đầu tư cụ thể: 7/28">25%</td><td class="num" style="background:rgba(var(--pos-rgb),0.25)" title="Quản trị · Phương pháp đầu tư cụ thể: 4/30">13%</td><td class="num" style="background:rgba(var(--pos-rgb),0.24)" title="CTCK · Phương pháp đầu tư cụ thể: 1/8">12%</td></tr><tr><th>AI & công nghệ</th><td class="num" style="background:rgba(var(--pos-rgb),0.53)" title="Chứng chỉ · AI & công nghệ: 50/140">36%</td><td class="num" style="background:rgba(var(--pos-rgb),0.62)" title="Đầu tư CK · AI & công nghệ: 17/39">44%</td><td class="num" style="background:rgba(var(--pos-rgb),0.17)" title="Forex, vàng · AI & công nghệ: 2/28">7%</td><td class="num" style="background:rgba(var(--pos-rgb),0.37)" title="Quản trị · AI & công nghệ: 7/30">23%</td><td class="num" style="background:rgba(var(--pos-rgb),0.00)" title="CTCK · AI & công nghệ: 0/8">–</td></tr><tr><th>Sự nghiệp, Big4, thu nhập</th><td class="num" style="background:rgba(var(--pos-rgb),0.57)" title="Chứng chỉ · Sự nghiệp, Big4, thu nhập: 55/140">39%</td><td class="num" style="background:rgba(var(--pos-rgb),0.21)" title="Đầu tư CK · Sự nghiệp, Big4, thu nhập: 4/39">10%</td><td class="num" style="background:rgba(var(--pos-rgb),0.35)" title="Forex, vàng · Sự nghiệp, Big4, thu nhập: 6/28">21%</td><td class="num" style="background:rgba(var(--pos-rgb),0.25)" title="Quản trị · Sự nghiệp, Big4, thu nhập: 4/30">13%</td><td class="num" style="background:rgba(var(--pos-rgb),0.00)" title="CTCK · Sự nghiệp, Big4, thu nhập: 0/8">–</td></tr><tr><th>Mục tiêu tài chính cá nhân</th><td class="num" style="background:rgba(var(--pos-rgb),0.12)" title="Chứng chỉ · Mục tiêu tài chính cá nhân: 5/140">4%</td><td class="num" style="background:rgba(var(--pos-rgb),0.24)" title="Đầu tư CK · Mục tiêu tài chính cá nhân: 5/39">13%</td><td class="num" style="background:rgba(var(--pos-rgb),0.00)" title="Forex, vàng · Mục tiêu tài chính cá nhân: 0/28">–</td><td class="num" style="background:rgba(var(--pos-rgb),0.00)" title="Quản trị · Mục tiêu tài chính cá nhân: 0/30">–</td><td class="num" style="background:rgba(var(--pos-rgb),0.00)" title="CTCK · Mục tiêu tài chính cá nhân: 0/8">–</td></tr><tr><th>Uy tín giảng viên, thành tích học viên</th><td class="num" style="background:rgba(var(--pos-rgb),0.38)" title="Chứng chỉ · Uy tín giảng viên, thành tích học viên: 34/140">24%</td><td class="num" style="background:rgba(var(--pos-rgb),0.66)" title="Đầu tư CK · Uy tín giảng viên, thành tích học viên: 18/39">46%</td><td class="num" style="background:rgba(var(--pos-rgb),0.30)" title="Forex, vàng · Uy tín giảng viên, thành tích học viên: 5/28">18%</td><td class="num" style="background:rgba(var(--pos-rgb),0.41)" title="Quản trị · Uy tín giảng viên, thành tích học viên: 8/30">27%</td><td class="num" style="background:rgba(var(--pos-rgb),0.00)" title="CTCK · Uy tín giảng viên, thành tích học viên: 0/8">–</td></tr><tr><th>Thời điểm thị trường</th><td class="num" style="background:rgba(var(--pos-rgb),0.24)" title="Chứng chỉ · Thời điểm thị trường: 18/140">13%</td><td class="num" style="background:rgba(var(--pos-rgb),0.18)" title="Đầu tư CK · Thời điểm thị trường: 3/39">8%</td><td class="num" style="background:rgba(var(--pos-rgb),0.30)" title="Forex, vàng · Thời điểm thị trường: 5/28">18%</td><td class="num" style="background:rgba(var(--pos-rgb),0.00)" title="Quản trị · Thời điểm thị trường: 0/30">–</td><td class="num" style="background:rgba(var(--pos-rgb),0.00)" title="CTCK · Thời điểm thị trường: 0/8">–</td></tr></table>
+<p class="read">Chứng chỉ bán bằng <b>sự nghiệp, Big4, thu nhập</b> (39%) và AI (36%). Đầu tư CK bán bằng <b>phương pháp</b> (64%), uy tín người dạy (46%), người mới (41%).</p></div>
+</div>
+<p class="muted small">Chỉ tính mẫu nói về đào tạo. 1 mẫu có thể có nhiều mồi, nhiều thông điệp, nên cột không cộng thành 100%. Ô càng đậm, tỉ lệ càng cao.</p></div></section><section class="sl " id="a5"><header class="sl-h"><span class="kick">Phần A · Thị trường</span><h2>Tầng phễu, kênh chốt, định dạng</h2><p class="take">Chứng chỉ chạy đủ 3 tầng; quản trị, forex dồn vào chuyển đổi (≥ 81%); CTCK chủ yếu nhận biết. LDP có form và Messenger là 2 kênh chốt chính.</p></header><div class="sl-b"><div class="cols c2 tightgap">
+<div><h3>Tầng phễu · % mẫu trong nhóm</h3><p class="lg"><span><i style="background:var(--ctx)"></i>Nhận biết</span><span><i style="background:var(--frosted-mint)"></i>Cân nhắc</span><span><i style="background:var(--lime-green)"></i>Chuyển đổi</span></p><div class="stkt"><div class="stkr"><span class="stkl"><span class="dot g1"></span>Chứng chỉ <span class="muted">(155)</span></span><span class="stk"><i style="flex:24;background:var(--ctx)" title="Nhận biết: 24/155 = 15%">15%</i><i style="flex:68;background:var(--frosted-mint)" title="Cân nhắc: 68/155 = 44%">44%</i><i style="flex:63;background:var(--lime-green)" title="Chuyển đổi: 63/155 = 41%">41%</i></span></div><div class="stkr"><span class="stkl"><span class="dot g3"></span>Đầu tư CK <span class="muted">(39)</span></span><span class="stk"><i style="flex:2;background:var(--ctx)" title="Nhận biết: 2/39 = 5%"></i><i style="flex:13;background:var(--frosted-mint)" title="Cân nhắc: 13/39 = 33%">33%</i><i style="flex:24;background:var(--lime-green)" title="Chuyển đổi: 24/39 = 62%">62%</i></span></div><div class="stkr"><span class="stkl"><span class="dot g5"></span>Forex, vàng <span class="muted">(38)</span></span><span class="stk"><i style="flex:4;background:var(--ctx)" title="Nhận biết: 4/38 = 11%">11%</i><i style="flex:3;background:var(--frosted-mint)" title="Cân nhắc: 3/38 = 8%"></i><i style="flex:31;background:var(--lime-green)" title="Chuyển đổi: 31/38 = 82%">82%</i></span></div><div class="stkr"><span class="stkl"><span class="dot g4"></span>Quản trị <span class="muted">(31)</span></span><span class="stk"><i style="flex:1;background:var(--ctx)" title="Nhận biết: 1/31 = 3%"></i><i style="flex:5;background:var(--frosted-mint)" title="Cân nhắc: 5/31 = 16%">16%</i><i style="flex:25;background:var(--lime-green)" title="Chuyển đổi: 25/31 = 81%">81%</i></span></div><div class="stkr"><span class="stkl"><span class="dot g2"></span>CTCK <span class="muted">(17)</span></span><span class="stk"><i style="flex:10;background:var(--ctx)" title="Nhận biết: 10/17 = 59%">59%</i><i style="flex:6;background:var(--frosted-mint)" title="Cân nhắc: 6/17 = 35%">35%</i><i style="flex:1;background:var(--lime-green)" title="Chuyển đổi: 1/17 = 6%"></i></span></div></div>
+<h3>Kênh chốt · % mẫu trong nhóm</h3><p class="lg"><span><i style="background:var(--pine-teal)"></i>Form FB</span><span><i style="background:var(--lime-green)"></i>LDP có form</span><span><i style="background:var(--emerald)"></i>Messenger</span><span><i style="background:var(--gunmetal)"></i>Tải app</span><span><i style="background:var(--frosted-mint)"></i>Bài viết</span><span><i style="background:var(--ctx)"></i>Video, tương tác</span></p><div class="stkt"><div class="stkr"><span class="stkl"><span class="dot g1"></span>Chứng chỉ <span class="muted">(155)</span></span><span class="stk"><i style="flex:7;background:var(--pine-teal)" title="Form FB: 7/155 = 5%"></i><i style="flex:68;background:var(--lime-green)" title="LDP có form: 68/155 = 44%">44%</i><i style="flex:44;background:var(--emerald)" title="Messenger: 44/155 = 28%">28%</i><i style="flex:12;background:var(--frosted-mint)" title="Bài viết: 12/155 = 8%"></i><i style="flex:24;background:var(--ctx)" title="Video, tương tác: 24/155 = 15%">15%</i></span></div><div class="stkr"><span class="stkl"><span class="dot g3"></span>Đầu tư CK <span class="muted">(39)</span></span><span class="stk"><i style="flex:29;background:var(--lime-green)" title="LDP có form: 29/39 = 74%">74%</i><i style="flex:8;background:var(--emerald)" title="Messenger: 8/39 = 21%">21%</i><i style="flex:2;background:var(--ctx)" title="Video, tương tác: 2/39 = 5%"></i></span></div><div class="stkr"><span class="stkl"><span class="dot g5"></span>Forex, vàng <span class="muted">(38)</span></span><span class="stk"><i style="flex:11;background:var(--pine-teal)" title="Form FB: 11/38 = 29%">29%</i><i style="flex:8;background:var(--lime-green)" title="LDP có form: 8/38 = 21%">21%</i><i style="flex:13;background:var(--emerald)" title="Messenger: 13/38 = 34%">34%</i><i style="flex:1;background:var(--gunmetal)" title="Tải app: 1/38 = 3%"></i><i style="flex:1;background:var(--frosted-mint)" title="Bài viết: 1/38 = 3%"></i><i style="flex:4;background:var(--ctx)" title="Video, tương tác: 4/38 = 11%">11%</i></span></div><div class="stkr"><span class="stkl"><span class="dot g4"></span>Quản trị <span class="muted">(31)</span></span><span class="stk"><i style="flex:17;background:var(--pine-teal)" title="Form FB: 17/31 = 55%">55%</i><i style="flex:10;background:var(--lime-green)" title="LDP có form: 10/31 = 32%">32%</i><i style="flex:3;background:var(--emerald)" title="Messenger: 3/31 = 10%"></i><i style="flex:1;background:var(--ctx)" title="Video, tương tác: 1/31 = 3%"></i></span></div><div class="stkr"><span class="stkl"><span class="dot g2"></span>CTCK <span class="muted">(17)</span></span><span class="stk"><i style="flex:6;background:var(--lime-green)" title="LDP có form: 6/17 = 35%">35%</i><i style="flex:1;background:var(--emerald)" title="Messenger: 1/17 = 6%"></i><i style="flex:10;background:var(--ctx)" title="Video, tương tác: 10/17 = 59%">59%</i></span></div></div></div>
+<div><h3>Định dạng</h3><table class="compact"><tr><th>Nhóm</th><th class="num">Video</th><th class="num">Độ dài (trung vị)</th><th>Định dạng chính</th></tr><tr><td><span class="dot g1"></span>Chứng chỉ</td><td class="num">28%</td><td class="num">92 giây</td><td class="small">Ảnh đơn 59%, Video 28% · khung 9:16 (dọc) 22%</td></tr><tr><td><span class="dot g3"></span>Đầu tư CK</td><td class="num">15%</td><td class="num">142 giây</td><td class="small">Ảnh đơn 82%, Video 15% · khung 9:16 (dọc) 10%</td></tr><tr><td><span class="dot g5"></span>Forex, vàng</td><td class="num">24%</td><td class="num">75 giây</td><td class="small">Ảnh đơn 53%, Video 24% · khung 9:16 (dọc) 37%</td></tr><tr><td><span class="dot g4"></span>Quản trị</td><td class="num">10%</td><td class="num">197 giây</td><td class="small">Ảnh đơn 84%, Video 10% · khung 9:16 (dọc) 6%</td></tr><tr><td><span class="dot g2"></span>CTCK</td><td class="num">71%</td><td class="num">63 giây</td><td class="small">Video 71%, Ảnh đơn 18% · khung 9:16 (dọc) 71%</td></tr></table>
+<p class="read">Chứng chỉ chạy cả 3 tầng: 15% nhận biết, 44% cân nhắc, 41% chuyển đổi. Đầu tư CK 62%, quản trị 81%, forex 82% là chuyển đổi. CTCK 59% là nhận biết.</p>
+<p class="read">Nhóm chứng chỉ chốt bằng LDP có form 44%, Messenger 28%. Form ngay trên Facebook chủ yếu là PACE 49%, ATFX 26% (35 mẫu).</p>
+<p class="muted small">Tầng phễu và kênh chốt suy ra từ nút CTA và trang đích; Meta không công bố mục tiêu chiến dịch.</p></div>
+</div></div></section><section class="sl " id="a6"><header class="sl-h"><span class="kick">Phần A · Thị trường</span><h2>QC đang nói với ai (theo tệp khách của TCS)</h2><p class="take">Sinh viên chỉ 12% số mẫu, mới tốt nghiệp <1%. Nhà đầu tư 27%, lẫn forex.</p></header><div class="sl-b"><table class="aud"><tr><th>Đối tượng QC nhắm tới</th><th class="num">Mẫu</th><th>% thị trường</th><th class="num">Brand</th><th>Brand nói nhiều nhất (% của tệp)</th><th>Nhóm chiếm ưu thế</th></tr><tr class="tcs"><td>Tệp 1 · Sinh viên năm 2–4</td><td class="num"><b>33</b></td><td class="shc" title="Tệp 1 · Sinh viên năm 2–4: 33/280 mẫu"><span class="mbar inl"><i style="width:34%"></i></span><b>12%</b></td><td class="num">5</td><td class="small">SAPP <b>85%</b>, FTMS <b>6%</b>, AYP <b>3%</b></td><td class="small"><span class="dot g1" title="Chứng chỉ, nghề tài chính: 32/33"></span>97% <span class="dot g3" title="Đào tạo đầu tư CK: 1/33"></span>3%</td></tr><tr class="tcs"><td>Tệp 2 · Mới tốt nghiệp, trái ngành</td><td class="num"><b>1</b></td><td class="shc" title="Tệp 2 · Mới tốt nghiệp, trái ngành: 1/280 mẫu"><span class="mbar inl"><i style="width:1%"></i></span><b><1%</b></td><td class="num">1</td><td class="small">SAPP <b>100%</b></td><td class="small"><span class="dot g1" title="Chứng chỉ, nghề tài chính: 1/1"></span>100%</td></tr><tr class="tcs"><td>Tệp 3 · Người đi làm, tài chính cá nhân</td><td class="num"><b>28</b></td><td class="shc" title="Tệp 3 · Người đi làm, tài chính cá nhân: 28/280 mẫu"><span class="mbar inl"><i style="width:29%"></i></span><b>10%</b></td><td class="num">4</td><td class="small">AYP <b>39%</b>, FIDT <b>39%</b>, ATFX <b>14%</b></td><td class="small"><span class="dot g1" title="Chứng chỉ, nghề tài chính: 13/28"></span>46% <span class="dot g3" title="Đào tạo đầu tư CK: 11/28"></span>39%</td></tr><tr class="tcs"><td>Tệp 4a · Người mới bắt đầu đầu tư (F0)</td><td class="num"><b>22</b></td><td class="shc" title="Tệp 4a · Người mới bắt đầu đầu tư (F0): 22/280 mẫu"><span class="mbar inl"><i style="width:23%"></i></span><b>8%</b></td><td class="num">7</td><td class="small">FireAnt <b>27%</b>, Gia Cát Lợi <b>23%</b>, AYP <b>18%</b></td><td class="small"><span class="dot g2" title="CTCK dùng đào tạo: 8/22"></span>36% <span class="dot g5" title="Forex, vàng, lừa đảo: 6/22"></span>27%</td></tr><tr class="tcs"><td>Tệp 4b · Nhà đầu tư đang giao dịch</td><td class="num"><b>54</b></td><td class="shc" title="Tệp 4b · Nhà đầu tư đang giao dịch: 54/280 mẫu"><span class="mbar inl"><i style="width:56%"></i></span><b>19%</b></td><td class="num">16</td><td class="small">FireAnt <b>15%</b>, Nguyễn Ngọc Nghĩa <b>13%</b>, Cole Quant <b>11%</b></td><td class="small"><span class="dot g5" title="Forex, vàng, lừa đảo: 22/54"></span>41% <span class="dot g3" title="Đào tạo đầu tư CK: 20/54"></span>37%</td></tr><tr class="out"><td>Người đang làm tài chính, kế toán</td><td class="num"><b>97</b></td><td class="shc" title="Người đang làm tài chính, kế toán: 97/280 mẫu"><span class="mbar inl"><i style="width:100%"></i></span><b>35%</b></td><td class="num">8</td><td class="small">SAPP <b>69%</b>, FTMS <b>10%</b>, FIDT <b>7%</b></td><td class="small"><span class="dot g1" title="Chứng chỉ, nghề tài chính: 95/97"></span>98% <span class="dot g4" title="Đào tạo quản trị: 1/97"></span>1%</td></tr><tr class="out"><td>Chủ doanh nghiệp, quản lý</td><td class="num"><b>34</b></td><td class="shc" title="Chủ doanh nghiệp, quản lý: 34/280 mẫu"><span class="mbar inl"><i style="width:35%"></i></span><b>12%</b></td><td class="num">5</td><td class="small">PACE <b>65%</b>, AuditCare (ACV) <b>15%</b>, HBR <b>12%</b></td><td class="small"><span class="dot g4" title="Đào tạo quản trị: 26/34"></span>76% <span class="dot g1" title="Chứng chỉ, nghề tài chính: 8/34"></span>24%</td></tr><tr class="out"><td>Không rõ</td><td class="num"><b>11</b></td><td class="shc" title="Không rõ: 11/280 mẫu"><span class="mbar inl"><i style="width:11%"></i></span><b>4%</b></td><td class="num">6</td><td class="small">PACE <b>36%</b>, AYP <b>18%</b>, SFVN <b>18%</b></td><td class="small"><span class="dot g5" title="Forex, vàng, lừa đảo: 5/11"></span>45% <span class="dot g4" title="Đào tạo quản trị: 4/11"></span>36%</td></tr></table>
+<div class="cols c3 mt">
+<p class="read"><b>Tệp 1 sinh viên: ít người nói, gần như một mình SAPP.</b> 33 mẫu (12% thị trường), 5 brand; SAPP 85%. Nội dung: CV, intern, Big4, "CFA có bắt buộc không". QC chuyển đổi nhắm sinh viên chốt qua Messenger 11/14.</p>
+<p class="read"><b>Tệp 2 mới tốt nghiệp, trái ngành: gần như trống.</b> 1 mẫu (<1%).</p>
+<p class="read"><b>Tệp 4a + 4b nhà đầu tư: đông và nhiễu.</b> 76 mẫu (27%), 18 brand; 37% là forex, vàng, page có dấu hiệu lừa đảo. Tệp 3 người đi làm chủ yếu là tài chính cá nhân (AYP, FIDT).</p>
+</div>
+<p class="muted small">280 mẫu = 100%. Tên tệp theo cách chia khách của Tài Chính Số. Tệp 1: caption nhắc sinh viên, thực tập, CV, năm 2–3, Big4, Management Trainee. Tệp 2: nhắc mới tốt nghiệp, trái ngành, tìm việc. Còn lại theo nhãn đối tượng của từng mẫu. 3 dòng xám không phải tệp của Tài Chính Số.</p></div></section><section class="sl " id="a7"><header class="sl-h"><span class="kick">Phần A · Thị trường</span><h2>QC chạy lâu nhất: nhóm chứng chỉ, chốt bằng LDP hoặc form</h2><p class="take">90 mẫu (64% QC đào tạo của nhóm) dẫn về trang đích hoặc form. Mồi hay gặp: học thử, tài liệu, tư vấn lộ trình.</p></header><div class="sl-b"><div class="adg"><article class="adx"><a class="th" href="https://www.facebook.com/ads/library/?id=1498442405305356" target="_blank" rel="noopener" title="Mở QC gốc"><img src="../thumbs/2021468618798765.jpg" alt="Fintech · ĐH Bách khoa HN" loading="lazy"></a><div class="hd"><b>Fintech Bách khoa</b><span class="dy">125 ngày</span><span class="mt">Ảnh đơn · nút "Tìm hiểu thêm"</span><span class="tg">Tư vấn lộ trình miễn phí · AI & công nghệ · Sự nghiệp, Big4, thu nhập</span></div><div class="tx">HỌC FINTECH TẠI ĐH BÁCH KHOA HÀ NỘI - BƯỚC CHUYỂN THÔNG MINH CHO SỰ NGHIỆP CỦA BẠN
+
+📊 Fintech đang tăng trưởng mạnh và nhu cầu nhân lực chưa bao giờ lớn đến vậy:
+- Tại Việt Nam, thanh toán số và ngân hàng số tăng trưởng 2 chữ số mỗi năm
+- Hơn 70% doanh nghiệp tài chính đang đẩy mạnh chuyển đổi số
+- Nhu cầu tuyển dụng nhân sự có kỹ năng Data + Tài chính + Công nghệ ngày càng tăng cao
+👉 Fintech không còn là xu hướng mà đã trở thành tiêu chuẩn mới của ngành tài chính
+
+💼 Sau khóa học, bạn có thể làm gì?
+- Trở thành Data Analyst trong lĩnh vực tài chính – ngân hàng
+- Phát triển sự nghiệp theo hướng Business Analyst / Product Owner trong Fintech, tham gia xây dựng và tối ưu sản phẩm tài chính số
+- Phát triển trong mảng Risk Management, ứng dụng dữ liệu để nhận diện, đánh giá và quản trị rủi ro trong ngân hàng và các tổ chức tài chính
+- Gia nhập ngân hàng số, ví điện tử, hoặc startup Fintech, trong môi trường công nghệ năng động và nhiều cơ hội phát triển
+👉 Hoặc nâng cấp chính công việc hiện tại bằng tư duy dữ liệu và công nghệ – yếu tố cốt lõi của Fintech
+
+🚀 Điểm khác biệt của khóa học Fintech tại ĐH Bách khoa Hà Nội
+✔ ĐỘI NGŨ GIẢNG VIÊN CHẤT LƯỢNG: Giảng dạy bởi đội ngũ giảng viên và chuyên gia từ ĐH Bách khoa Hà Nội và doanh nghiệp có uy tín trong lĩnh vực công nghệ, tài chính, ngân hàng
+✔ CHỨNG NHẬN UY TÍN: Cấp chứng nhận trực tiếp bởi ĐH Bách khoa Hà Nội
+✔ CHƯƠNG TRÌNH HỌC BÀI BẢN: Chương trình học kết hợp giữa tài chính, dữ liệu và công nghệ - không học rời rạc
+✔ THỰC HÀNH VỚI DỰ ÁN THỰC TẾ: Học đi đôi với thực hành, có project thực tế
+
+Chương trình phù hợp cho cả sinh viên và người đi làm, không yêu cầu nền tảng IT chuyên sâu, giúp định hướng rõ lộ trình nghề nghiệp trong Fintech ‼️
+
+📩 Đăng ký ngay hôm nay để nhận tư vấn lộ trình học phù hợp với định hướng của bạn: https://finxdemy.edu.vn/khoa-hoc-khoa-cong-nghe-tai-chinh-fintech-dai-hoc-bach-khoa-ha-noi?utm_source=facebook&amp;utm_medium=social&amp;utm_campaign=fintech2026&amp;utm_content=post9</div><div class="dst web"><a href="https://finxdemy.edu.vn/khoa-hoc-khoa-cong-nghe-tai-chinh-fintech-dai-hoc-bach-khoa-ha-noi?utm_source=facebook&amp;utm_medium=social&amp;utm_campaign=fintech2026&amp;utm_content=post9&amp;fbclid=IwY2xjawRVZRFleHRuA2FlbQIxMABicmlkETFXVmNTNm1YMEgwSmVMaHlCc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHi76jMtSldWwGsn5iyRgEMJtw_qoPjVacZf9Tp8GYSErfKL6tf99aOBOxHvi_aem_yXyFN1zvtOrZm5gqj8U_LQ" target="_blank" rel="noopener"><img src="../landing/bbde14a7af4d.jpg" alt="LDP finxdemy.edu.vn" loading="lazy"></a><div><b>→ Landing có form</b><a href="https://finxdemy.edu.vn/khoa-hoc-khoa-cong-nghe-tai-chinh-fintech-dai-hoc-bach-khoa-ha-noi?utm_source=facebook&amp;utm_medium=social&amp;utm_campaign=fintech2026&amp;utm_content=post9&amp;fbclid=IwY2xjawRVZRFleHRuA2FlbQIxMABicmlkETFXVmNTNm1YMEgwSmVMaHlCc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHi76jMtSldWwGsn5iyRgEMJtw_qoPjVacZf9Tp8GYSErfKL6tf99aOBOxHvi_aem_yXyFN1zvtOrZm5gqj8U_LQ" target="_blank" rel="noopener">finxdemy.edu.vn</a><span>Khóa học Công nghệ Tài chính (Fintech) - Đại học Bách Khoa Hà Nội</span></div></div></article><article class="adx"><a class="th" href="https://www.facebook.com/ads/library/?id=28538481715810378" target="_blank" rel="noopener" title="Mở QC gốc"><img src="../thumbs/1041903078757863.jpg" alt="SAPP Academy" loading="lazy"></a><div class="hd"><b>SAPP</b><span class="dy">66 ngày</span><span class="mt">Video · 173s · nút "Tìm hiểu thêm"</span><span class="tg">Cam kết đầu ra / học lại miễn phí · Sự nghiệp, Big4, thu nhập · Uy tín giảng viên, thành tích học viên</span></div><div class="tx"><b>Tìm hiểu khóa CFA Online tại SAPP Academy</b>SAPP Academy không chỉ giúp bạn PASS CFA mà còn giúp bạn &quot;lãi&quot; cả một sự nghiệp:
+✅ 100% Giảng viên là CFA Charterholders, CFO, chuyên gia đầu ngành.
+✅ Lãi Quan hệ: Networking chất lượng qua các buổi Events, Workshops, Office Tour thực tế...
+✅ Lãi Kinh nghiệm: Học qua Case Study độc quyền, bám sát thực tế doanh nghiệp.
+✅ Cam kết đầu ra bằng Văn bản: Học lại miễn phí nếu không đạt kết quả (áp dụng theo chính sách).
+
+🔥 Đặc quyền CV: Cơ hội tiếp cận các kỳ tuyển dụng từ đối tác lớn (BVSC,...) dành riêng cho học viên SAPP.
+
+👉 Đừng chỉ học, hãy đầu tư đúng chỗ để sinh lời bền vững
+
+&gt;&gt; Tìm hiểu ngay khóa học CFA 3 Levels toàn diện - trọn gói tại SAPP: https://hubs.ly/Q04tQjDn0</div><div class="dst fb"><b>→ Form ngay trên Facebook</b><span>điền SĐT không rời Facebook</span></div></article><article class="adx"><a class="th" href="https://www.facebook.com/ads/library/?id=1671314001268262" target="_blank" rel="noopener" title="Mở QC gốc"><img src="../thumbs/1106331828896597.jpg" alt="FIDT" loading="lazy"></a><div class="hd"><b>FIDT</b><span class="dy">43 ngày</span><span class="mt">Video · 369s · nút "Xem chi tiết"</span><span class="tg">Mục tiêu tài chính cá nhân</span></div><div class="tx"><b>Đăng ký phiên Rà soát sức khoẻ tài chính 1-1</b>BẠN ĐÃ BAO GIỜ NHÌN THẤY TOÀN CẢNH BỨC TRANH TÀI CHÍNH CỦA CHÍNH MÌNH?
+
+Có bao giờ bạn tự hỏi: Với mức thu nhập hiện tại, khi nào mình mới đủ tiền mua nhà, lo cho con học trường quốc tế, hay nghỉ hưu an nhàn?
+
+Nếu chưa có câu trả lời rõ ràng bằng con số, đó là lúc bạn cần một cái nhìn khách quan từ chuyên gia. Dịch vụ Financial Health Check mang đến cho bạn lộ trình 3 bước chuẩn hóa:
+
+Bước 1 – Thu thập &amp; Số hóa dữ liệu: Tổng hợp thu nhập, chi tiêu, tài sản, khoản nợ và mục tiêu tài chính của bạn.
+
+Bước 2 – Phân tích &amp; Đánh giá (Health Check): Chuyên gia tiến hành &quot;chẩn đoán&quot; sức khỏe dòng tiền qua các chỉ tiêu tài chính chuẩn mực.
+
+Bước 3 – Lập báo cáo &amp; Tư vấn 1:1: Trả kết quả, phân tích điểm mạnh/yếu và đề xuất lộ trình tối ưu hóa dòng tiền dành riêng cho bạn.
+
+Chỉ mất vài phút chia sẻ thông tin, đổi lại sự rõ ràng và chủ động cho cả tương lai tài chính.</div><div class="dst web"><a href="https://fidt.vn/financial-health-check/?utm_source=ads&amp;utm_medium=ads&amp;utm_campaign=fhc_leadform&amp;utm_content=fhc-thi-pham" target="_blank" rel="noopener"><img src="../landing/8bccbd5efcb3.jpg" alt="LDP fidt.vn" loading="lazy"></a><div><b>→ Landing có form</b><a href="https://fidt.vn/financial-health-check/?utm_source=ads&amp;utm_medium=ads&amp;utm_campaign=fhc_leadform&amp;utm_content=fhc-thi-pham" target="_blank" rel="noopener">fidt.vn</a><span>Financial Health Check | Rà Soát Sức Khỏe Tài Chính 1-1</span></div></div></article><article class="adx"><a class="th" href="https://www.facebook.com/ads/library/?id=1452365170430852" target="_blank" rel="noopener" title="Mở QC gốc"><img src="../thumbs/1452365170430852.jpg" alt="SAPP Academy" loading="lazy"></a><div class="hd"><b>SAPP</b><span class="dy">38 ngày</span><span class="mt">Ảnh đơn · nút "Tìm hiểu thêm"</span><span class="tg">Tư vấn lộ trình miễn phí</span></div><div class="tx"><b>Nhận tư vấn học phí, lộ trình khóa FP&amp;A</b>🎯 CHỈ TỪ 3 THÁNG - XÂY DỰNG NỀN TẢNG TƯ DUY FP&amp;A CHO NGƯỜI ĐI LÀM
+
+👉 Đăng ký tư vấn khóa FP&amp;A Online: https://hubs.ly/Q04z0qQm0
+
+Phân tích được số liệu chưa đồng nghĩa với làm tốt FP&amp;A. Một người làm FP&amp;A còn cần biết:
+→ Số liệu đang cho thấy xu hướng gì?
+→ Nếu giả định thay đổi, kết quả sẽ thay đổi ra sao?
+→ Phương án nào có tác động tài chính tốt hơn?
+→ Finance nên khuyến nghị gì cho doanh nghiệp?
+
+👉 Khóa học Hoạch định &amp; Phân tích tài chính (FP&amp;A) tại SAPP được thiết kế giúp Anh/Chị xây dựng nền tảng này qua 5 nhóm nội dung trọng tâm:
+
+1️⃣ Hoạch định, ngân sách &amp; dự báo tài chính
+2️⃣ Tài chính doanh nghiệp &amp; cấu trúc vốn
+3️⃣ Quản trị hiệu suất &amp; đo lường tài chính
+4️⃣ Quyết định đầu tư &amp; phân tích dự án
+5️⃣ Phân tích báo cáo tài chính chuyên sâu
+
+⏱️ Chỉ 3 tháng học Online, linh hoạt cho người đi làm, Anh/Chị có thể từng bước phát triển năng lực từ phân tích số liệu → hoạch định → đánh giá phương án → hỗ trợ quyết định.
+
+Khóa học phù hợp với:
+✅ Nhân sự định hướng vai trò FP&amp;A / Hoạch định &amp; Phân tích tài chính
+✅ Chuyên viên phân tích đầu tư
+✅ Quản lý quỹ, quản lý danh mục
+✅ Nhân sự Finance muốn tham gia sâu hơn vào quá trình ra quyết định
+
+👉 Nhận tư vấn khóa FP&amp;A Online &amp; lộ trình miễn phí: https://hubs.ly/Q04z0qQm0
+
+-----
+SAPP ACADEMY - ADVANCE YOUR CAREER
+Đối Tác Đào Tạo Cấp Độ Vàng Của IMA Tại Việt Nam
+🏢 Hà Nội: Tầng 8, Số 54, Lê Thanh Nghị, Phường Bạch Mai, Hà Nội
+🏢 Hồ Chí Minh: Lầu 1, Số 2A, Đường Lương Hữu Khánh, Phường Bến Thành, TP. HCM
+☎ Hotline: 19002225
+🌐 Website: https://hubs.ly/Q04z0qQm0
+🗂 Group Cộng đồng CMA: https://www.facebook.com/groups/congdongcma</div><div class="dst web"><a href="https://sapp.edu.vn/khoa-hoc-hoach-dinh-va-phan-tich-tai-chinh-fpa-program/?utm_campaign=54522261-1026_CMA_Always%20on&amp;utm_source=facebook&amp;utm_medium=paidsocial&amp;utm_content=1026-truc-dien-khoa-fp-a-online-ver-1" target="_blank" rel="noopener"><img src="../landing/b860c5f63db7.jpg" alt="LDP sapp.edu.vn" loading="lazy"></a><div><b>→ Trang thông tin / sản phẩm</b><a href="https://sapp.edu.vn/khoa-hoc-hoach-dinh-va-phan-tich-tai-chinh-fpa-program/?utm_campaign=54522261-1026_CMA_Always%20on&amp;utm_source=facebook&amp;utm_medium=paidsocial&amp;utm_content=1026-truc-dien-khoa-fp-a-online-ver-1" target="_blank" rel="noopener">sapp.edu.vn</a><span>Khoá học Hoạch định và Phân tích Tài chính (FP&amp;A Online)</span></div></div></article><article class="adx"><a class="th" href="https://www.facebook.com/ads/library/?id=1119017894217417" target="_blank" rel="noopener" title="Mở QC gốc"><img src="../thumbs/1937078520299633.jpg" alt="SAPP Academy" loading="lazy"></a><div class="hd"><b>SAPP</b><span class="dy">37 ngày</span><span class="mt">Nhiều ảnh · nút "Tìm hiểu thêm"</span><span class="tg">Học thử / tham dự miễn phí · Uy tín giảng viên, thành tích học viên</span></div><div class="tx">1 link duy nhất:
+👉 https://hubs.ly/Q04rNxPV0
+Học thử MIỄN PHÍ CFA Online Combo 3 Levels trên LMS Pro với 100% giảng viên CFA Charterholder
+👉 Dành cho những ai muốn bắt đầu hành trình chinh phục CFA nhưng chưa biết khóa học nào phù hợp.</div><div class="dst web"><a href="https://sapp.edu.vn/cfaonline-free-trial/?utm_campaign=50090893-0826%20CFA%20Campaign%20ng%C6%B0%E1%BB%9Di%20%C4%91i%20l%C3%A0m&amp;utm_source=facebook&amp;utm_medium=paidsocial&amp;utm_content=hoc-thu-1-link-duy-nhat" target="_blank" rel="noopener"><img src="../landing/7bb3cff5b595.jpg" alt="LDP sapp.edu.vn" loading="lazy"></a><div><b>→ Trang thông tin / sản phẩm</b><a href="https://sapp.edu.vn/cfaonline-free-trial/?utm_campaign=50090893-0826%20CFA%20Campaign%20ng%C6%B0%E1%BB%9Di%20%C4%91i%20l%C3%A0m&amp;utm_source=facebook&amp;utm_medium=paidsocial&amp;utm_content=hoc-thu-1-link-duy-nhat" target="_blank" rel="noopener">sapp.edu.vn</a><span>SAPP CFA Trải nghiệm học thử miễn phí</span></div></div></article><article class="adx"><a class="th" href="https://www.facebook.com/ads/library/?id=1004093228801878" target="_blank" rel="noopener" title="Mở QC gốc"><img src="../thumbs/1359876232887994.jpg" alt="Fintech · ĐH Bách khoa HN" loading="lazy"></a><div class="hd"><b>Fintech Bách khoa</b><span class="dy">20 ngày</span><span class="mt">Ảnh đơn · nút "Đăng ký ngay"</span><span class="tg">Tư vấn lộ trình miễn phí · Ưu đãi học phí / học bổng · Người mới, bắt đầu từ 0 · Phương pháp đầu tư cụ thể</span></div><div class="tx"><b>Nhận lộ trình &amp; Ưu đãi học phí</b>🚀 76 GIỜ HỌC FINTECH ĐỊNH HƯỚNG AI: NẮM BẮT XU HƯỚNG TÀI CHÍNH MỚI NHẤT TRONG KỶ NGUYÊN AI
+
+Khi dữ liệu, AI và Machine Learning ngày càng tham gia sâu vào cách ngành tài chính phân tích, dự báo, quản trị rủi ro và phát triển sản phẩm, năng lực cạnh tranh không còn nằm ở việc học từng mảng kiến thức riêng lẻ.
+
+Điều quan trọng hơn là khả năng kết nối Tài chính – Dữ liệu – AI – Quản trị rủi ro để giải quyết một bài toán thực tế.
+
+Đó cũng là cách Khóa học Công nghệ Tài chính FinTech – do Viện Công nghệ và Kinh tế số, Đại học Bách khoa Hà Nội thiết kế, phối hợp cùng Finxdemy tổ chức – xây dựng lộ trình học tập trong 76 giờ.
+
+🔥 LỘ TRÌNH 5.5 THÁNG BÀI BẢN VÀ THỰC TẾ:
+Module 1: Tổng quan về Fintech: Nền tảng và Quy định
+Module 2: Phân tích và trực quan hóa dữ liệu lớn trong Fintech
+Module 3: Tài chính định lượng và quản trị rủi ro trong Fintech
+Module 4: Tài sản số và công nghệ Blockchain
+Module 5: Ứng dụng trí tuệ nhân tạo và học máy trong Fintech
+
+✨ SAU KHÓA HỌC, HỌC VIÊN KHÔNG CHỈ CÓ KIẾN THỨC MÀ CÒN HƯỚNG TỚI VIỆC XÂY DỰNG NĂNG LỰC:
+✔ Phân tích và khai thác dữ liệu tài chính
+✔ Ứng dụng AI &amp; Machine Learning trong FinTech
+✔ Hiểu và đánh giá các yếu tố tài chính – rủi ro
+✔ Kết nối công nghệ với bài toán và sản phẩm thực tế
+
+🎯 KHÓA HỌC PHÙ HỢP VỚI:
+🔹 Người làm Tài chính muốn bổ sung tư duy dữ liệu và công nghệ
+🔹 Người làm Công nghệ muốn hiểu sâu hơn về nghiệp vụ tài chính
+🔹 Business Analyst, Data Analyst, Product, Risk Analyst định hướng phát triển trong FinTech
+🔹 Sinh viên, người mới tốt nghiệp muốn chuẩn bị năng lực cho thị trường tài chính số
+🔹 Người đang xây dựng hoặc phát triển sản phẩm, dự án FinTech
+
+Với chương trình được giảng dạy trực tiếp bởi đội ngũ giảng viên Đại học Bách khoa Hà Nội, học viên không chỉ cập nhật xu hướng, mà từng bước xây dựng năng lực để hiểu tài chính – phân tích dữ liệu – ứng dụng AI – kiểm soát rủi ro trong cùng một lộ trình.
+
+⚡ Đăng ký ngay: https://finxdemy.edu.vn/khoa-hoc-khoa-cong-nghe-tai-chinh-fintech-dai-hoc-bach-khoa-ha-noi?utm_source=facebook&amp;utm_medium=social&amp;utm_campaign=fintech2026-AI&amp;utm_content=post12</div><div class="dst web"><a href="https://finxdemy.edu.vn/khoa-hoc-khoa-cong-nghe-tai-chinh-fintech-dai-hoc-bach-khoa-ha-noi?utm_source=facebook&amp;utm_medium=social&amp;utm_campaign=fintech2026&amp;utm_content=post12" target="_blank" rel="noopener"><img src="../landing/3ce9a9d7ae6a.jpg" alt="LDP finxdemy.edu.vn" loading="lazy"></a><div><b>→ Landing có form</b><a href="https://finxdemy.edu.vn/khoa-hoc-khoa-cong-nghe-tai-chinh-fintech-dai-hoc-bach-khoa-ha-noi?utm_source=facebook&amp;utm_medium=social&amp;utm_campaign=fintech2026&amp;utm_content=post12" target="_blank" rel="noopener">finxdemy.edu.vn</a><span>Khóa học Công nghệ Tài chính (Fintech) - Đại học Bách Khoa Hà Nội</span></div></div></article></div><p class="muted small adnote">Chọn QC đào tạo chạy lâu nhất (tính tới 08/12), mỗi brand tối đa 2–3 mẫu. Ad Library không lưu kịch bản chat Messenger. Ad Library không công bố chi phí, kết quả: chạy lâu chỉ là tín hiệu QC được giữ lại. Cuộn trong khung để đọc hết nội dung; bấm ảnh mở QC gốc, bấm ảnh trang đích để mở trang.</p></div></section><section class="sl " id="a8"><header class="sl-h"><span class="kick">Phần A · Thị trường</span><h2>QC chạy lâu nhất: nhóm chứng chỉ, chốt qua Messenger</h2><p class="take">42 mẫu (30% QC đào tạo của nhóm) chốt qua Messenger. Bài dài, kể lộ trình học và lộ trình nghề, cuối bài mời nhắn tin.</p></header><div class="sl-b"><div class="adg"><article class="adx"><a class="th" href="https://www.facebook.com/ads/library/?id=2095313731309774" target="_blank" rel="noopener" title="Mở QC gốc"><img src="../thumbs/1073827060428410.jpg" alt="Taca Tax Academy" loading="lazy"></a><div class="hd"><b>Taca</b><span class="dy">335 ngày</span><span class="mt">Ảnh đơn · nút "Gửi tin nhắn"</span><span class="tg">Sự nghiệp, Big4, thu nhập · Uy tín giảng viên, thành tích học viên</span></div><div class="tx"><b>🎯Kiến thức BCTC &amp; Thuế Chuyên Sâu chuẩn Big 4</b>🎯KHÓA HỌC BÁO CÁO TÀI CHÍNH VÀ THUẾ CHUYÊN SÂU
+Sự tích hợp đầy đủ giữa phân tích báo cáo tài chính và am hiểu sâu sắc về thuế để mang lại giá trị cao hơn.
+
+Bạn muốn thấu hiểu các báo cáo tài chính và cách thức hài hoà vấn đề Thuế trong đó?
+
+Thay đổi, tự tin dẫn đầu. Như cách các Chuyên gia đến từ Big4 thực hiện.
+
+Thực tiễn chỉ ra rằng, khi tiếp cận đúng cách trong bối cảnh ghép nối giữa Báo cáo tài chính và Thuế chuyên sâu có thể tạo ra một thách thức mới, một vị thế mới, cao hơn cho những bạn làm kế toán.
+
+Đã đến lúc, những người làm kế toán cần chối bỏ lề thói thâm căn cố đế để đưa ra cách tiếp cận táo bạo hơn. Cách tiếp cận có chút gì đó khác biệt. Cách tiếp cận của một nhóm người định vị mình tách biệt khỏi đám đông để phát triển vượt trội.
+
+Áp lực bên trong ngày càng lớn. Các nhà lãnh đạo doanh nghiệp yêu cầu hiệu quả công việc kế toán ngày càng cao. Gánh nặng bên ngoài. Yêu cầu ngày càng tăng của cơ quan thuế về tính minh bạch và dữ liệu kịp thời trong việc thanh tra kiểm tra.
+
+Công việc lặp đi lặp lại. Sếp cau mày, cán bộ thuế quyền uy. Làm thế nào để trút bỏ, để phát triển cao hơn? Nhóm các chuyên gia kế toán kiểm toán đến từ Big4 họ đã làm gì để thay đổi định kiến, được doanh nghiệp săn đón, cơ quan thuế nép mình.
+
+Khóa học “BÁO CÁO TÀI CHÍNH VÀ THUẾ CHUYÊN S U” tích hợp đầy đủ giữa phân tích báo cáo tài chính và am hiểu sâu sắc về thuế để mang lại giá trị cao hơn.
+
+Tham gia khóa học, Bạn sẽ làm chủ:
+
+1️⃣. Thuế chuyên sâu:    
+   - Cách xác định và giảm thiểu rủi ro về thuế thu nhập trong thanh kiểm tra
+  - Hiểu và đáp ứng các nghĩa vụ tuân thủ về thuế nhà thầu
+  - Hiểu và đáp ứng các nghĩa vụ tuân thủ về thuế giá trị gia tăng và hoá đơn
+  - Hiểu và đáp ứng các nghĩa vụ tuân thủ về thuế thu nhập cá nhân, tiền lương, bảo hiểm, đặc biệt đối với lao động nước ngoài
+ -  Thực hiện các chiến lược thuế trong việc mua bán sáp nhập hoặc hoạt động chuyển giá giữa các khu vực trong và ngoài Việt Nam.
+ -  Cách giải quyết tranh chấp và bất đồng với cơ quan thuế
+ -  Cách quản lý và kiểm soát các vấn đề về thuế và kế toán
+
+2️⃣. BCTC chuyên sâu:
+ -  Cách tạo ra Báo cáo tài chính có giá trị và hấp dẫn hơn cho doanh nghiệp.
+ -  Các mẹo trong việc soát xét báo cáo tài chính   
+ -  Kiến thức giúp bạn đánh giá báo cáo tài chính một cách hiệu quả
+ -  Các thảo luận về cách dẫn giải bảng cân đối kế toán, kết quả kinh doanh, lưu chuyển tiền tệ và thuyết minh một cách đúng đắn
+ -  Các tình huống nghiên cứu mới nhiều giá trị về báo cáo gian lận và cách soát xét
+ -  Làm thế nào để lập một báo cáo soát xét chuẩn chỉnh
+
+CHUYÊN GIA HÀNG ĐẦU ĐẾN TỪ BIG4 TRONG LĨNH VỰC TƯ VẤN THUẾ VÀ KIỂM TOÁN
+
+Với trên 20 năm kinh nghiệm thực tiễn của đội ngũ Chuyên gia giảng dạy đến từ các hãng kiểm toán số 1 thế giới như Deloitte, KPMG, EY, PWC.
+Với kinh nghiệm làm việc với đa dạng khách hàng trong và ngoài nước, Đội ngũ giảng viên tại Taca Academy sẽ chia sẻ lại tất cả cho các học viên.
+
+Hãy kết nối và nhìn ra cơ hội. Hãy nắm lấy để thay đổi! Giống như Nhóm các chuyên gia kế toán kiểm toán đến từ Big4 họ đã làm..
+
+* Website: https://taca.edu.vn/khoa-hoc-thue-chuyen-sau/
+
+* Đăng ký khóa học: https://docs.google.com/forms/d/e/1FAIpQLSeSE8GTYRjArXn2ySEAukwm9C_MpQQrKWBZwwHrC9XqgNodOA/viewform
+
+(Học viên có thể chọn học 1 trong 2 module hoặc cả 2 module)
+
+Liên hệ: 0962511911 - 0946 511 911
+
+Taca cam kết chuyển giao toàn bộ kiến thức chuyên sâu cùng 20 năm kinh nghiệm thực tiễn của đội ngũ Chuyên gia giảng dạy đến từ các hãng kiểm toán số 1 thế giới như KPMG, EY, PWC.
+
+Các bạn sẽ có những buổi học hiệu quả nhất, tuyệt vời nhất. Sau khoá học chúng tôi tin rằng năng lực của bạn sẽ phát triển vượt trội, cơ hội việc làm rộng mở cùng môi trường networking với những người giỏi nhất, suất sắc nhất trong lĩnh vực kế toán kiểm toán.
+
+Hẹn gặp lại anh/ chị trong lớp.
+
+TACA - Kiến tạo sự vượt trội
+
+#Thuếchuyênsâu, #bctc, #báocáotàichính, #thuế, #TACA</div><div class="dst msg"><b>→ Messenger</b><span>mở hộp chat với page</span></div></article><article class="adx"><a class="th" href="https://www.facebook.com/ads/library/?id=1630736304808086" target="_blank" rel="noopener" title="Mở QC gốc"><img src="../thumbs/992940826742085.jpg" alt="FTMS Global" loading="lazy"></a><div class="hd"><b>FTMS</b><span class="dy">232 ngày</span><span class="mt">Ảnh đơn · nút "Gửi tin nhắn"</span><span class="tg">Tư vấn lộ trình miễn phí · Ưu đãi học phí / học bổng · Uy tín giảng viên, thành tích học viên</span></div><div class="tx">🎓 SO SÁNH CÁC HÌNH THỨC HỌC TẠI FTMS GLOBAL
+Linh hoạt hình thức - Trọn vẹn trải nghiệm - Học cùng chuyên gia
+
+Tại FTMS Global, mỗi hình thức học không chỉ là một cách tiếp cận kiến thức, mà còn là cơ hội đồng hành trực tiếp cùng đội ngũ giảng viên – chuyên gia giàu kinh nghiệm thực tiễn, giúp bạn nâng tầm tư duy và năng lực nghề nghiệp theo chuẩn quốc tế.
+Khi có nhiều lựa chọn hình thức học, bạn sẽ chủ động hơn trong việc sắp xếp thời gian, tối ưu khả năng tiếp thu và lựa chọn cách học phù hợp nhất với mục tiêu cá nhân.
+Mỗi hình thức đều có điểm mạnh riêng, và FTMS Global thiết kế linh hoạt để bạn học hiệu quả – bền vững – đúng lộ trình.
+
+🔹 ONLINE | TRỰC TUYẾN
+ ▪️Trải nghiệm lớp học trực tuyến tương tác trực tiếp cùng giảng viên, so với các trung tâm đào tạo khác chỉ học qua video thu sẵn; 
+ ▪️Tương tác, giải đáp chuyên sâu ngay trong buổi học;
+ ▪️ Chủ động học tập mọi lúc, mọi nơi, vẫn đảm bảo chuẩn chất lượng cùng FTMS Global.
+
+🔹 OFFLINE | TRỰC TIẾP
+ ▪️Học tại lớp cùng đội ngũ giảng viên là chuyên gia đầu ngành;
+ ▪️Không gian học tập chuyên nghiệp, tăng cường trao đổi và phản biện thực tế;
+ ▪️Phù hợp với học viên mong muốn kết nối trực tiếp 1:1 với giảng viên.
+
+🔹 HYBRID | ONLINE &amp; OFFLINE
+ ▪️ Kết hợp linh hoạt hai hình thức học, tối ưu trải nghiệm cá nhân;
+ ▪️ Dễ dàng sắp xếp thời gian, cân bằng giữa công việc - học tập - cuộc sống;
+ ▪️ Giải pháp lý tưởng cho người đi làm bận rộn nhưng vẫn muốn theo đuổi lộ trình học bài bản cùng chuyên gia.
+
+🔥 Ưu đãi duy nhất dành cho học viên khi đăng ký trong tháng 1: 
+💰 Tiết kiệm lên đến 33.000.000 VNĐ cho khoá CMA (MUA 1 PART TẶNG THÊM 1 PART)
+
+⏳ Số lượng có hạn - chỉ áp dụng cho 5 học viên đăng ký sớm nhất
+📩 Inbox ngay hôm nay để được tư vấn lộ trình học phù hợp và giữ suất học cùng chuyên gia FTMS Global trước khi ưu đãi khép lại: https://ftmsglobal.edu.vn/ 
+___________
+FTMS Global – Đào tạo chứng chỉ quốc tế về kế toán, kiểm toán, tài chính đầu tiên tại Việt Nam
+🔹 Gần 40 năm phát triển
+🔹 100% giảng viên sở hữu chứng chỉ quốc tế ACCA, CFA, CMA
+🔹 30.000+ học viên đã hoàn thành chương trình đào tạo 
+🌐 Website: www.ftmsglobal.edu.vn 
+📂 Zalo:https://zalo.me/771462204489143205
+ 📧 Email: info@ftmsglobal.edu.vn 
+🏢 Tp. Hồ Chí Minh: Tầng 3, Tòa nhà Deutsches Haus, 33 Lê Duẩn, Phường Sài Gòn, TP. HCM
+📞 Hotline: 093 111 3020
+🏢 Hà Nội: Tầng 4, Tòa Fafim A, 19 Nguyễn Trãi, Phường Khương Đình, Hà Nội 
+📞 Hotline: 038 590 2628</div><div class="dst msg"><b>→ Messenger</b><span>mở hộp chat với page</span></div></article><article class="adx"><a class="th" href="https://www.facebook.com/ads/library/?id=1020361863887227" target="_blank" rel="noopener" title="Mở QC gốc"><img src="../thumbs/926108756904572.jpg" alt="FTMS Global" loading="lazy"></a><div class="hd"><b>FTMS</b><span class="dy">197 ngày</span><span class="mt">Ảnh đơn · nút "Gửi tin nhắn"</span><span class="tg">Người mới, bắt đầu từ 0 · Uy tín giảng viên, thành tích học viên</span></div><div class="tx">LỘ TRÌNH PASS CFA LEVEL 1 NGAY LẦN ĐẦU TIÊN
+300+ HV ÁP DỤNG THÀNH CÔNG HÀNG NĂM
+&gt;&gt;&gt;Chi tiết: https://ftmsglobal.edu.vn/khai-giang-khoa-hoc-cfa-hn 
+
+Bạn đang có kế hoạch thi CFA Level 1 cuối năm 2026, nhưng:
+🔸 Bắt đầu từ đâu khi tài liệu quá nhiều, môn học quá rộng?
+🔸 Tự học nhưng rời rạc, học trước quên sau, không có hệ thống?
+🔸 Dành nhiều thời gian nhưng càng ngày càng thấy càng “đuối”, ôn không trúng trọng tâm?
+
+❗CFA Level 1 không khó, nhưng cần một chiến lược phù hợp, tối ưu, có kiểm soát.
+
+✨FTMS và đội ngũ giảng viên chuyên gia đã xây dựng lộ trình tinh gọn cho hàng nghìn học viên vượt qua CFA Level ngay lần đầu tiên:
+
+💠 Cá nhân hóa theo nền tảng đầu vào
+Bắt đầu với Pre-CFA giúp chuẩn hóa kiến thức và tiếng Anh chuyên ngành, đảm bảo bạn theo kịp chương trình ngay từ đầu
+
+💠 Học có hệ thống – kiểm soát tiến độ rõ ràng
+Chương trình được chia theo từng giai đoạn từ học kiến thức → Review → Mock test → Final Revision, giúp bạn luôn biết mình đang ở đâu trong hành trình
+
+💠  Tối ưu thời gian &amp; hiệu quả ôn tập
+Không học dàn trải, không học dồn vào phút cuối, mọi nội dung đều được FTMS phân bổ hợp lý để bạn hiểu sâu và sẵn sàng trước kỳ thi.
+
+💪6 tháng bám sát lộ trình này, FTMS sẽ luôn đồng hành cùng bạn
+✨Không chỉ tự tin pass CFA Level 1 ngay trong năm 2026 này mà bạn sẽ tự mình mở ra cánh cửa đến với cơ hội gia nhập ngành tài chính toàn cầu
+
+👇 Tham khảo chi tiết lộ trình trong ảnh dưới!
+📩 Xem chi tiết thông tin khóa học tại: https://ftmsglobal.edu.vn/khai-giang-khoa-hoc-cfa-hn
+___________
+🌟 FTMS – Đào tạo CFA từ năm 2007
+20+ năm kinh nghiệm| 3000+ học viên | 100% giảng viên CFA Charterholder
+Hệ sinh thái học tập toàn diện giúp bạn chinh phục CFA một cách bài bản và hiệu quả
+
+1️⃣ Nền tảng vững ngay từ đầu
+Pre-CFA giúp chuẩn hóa kiến thức &amp; tiếng Anh chuyên ngành
+→ tự tin theo kịp chương trình, không bị “đuối” ở giai đoạn đầu
+
+2️⃣ Tài liệu tinh gọn – học đúng trọng tâm
+Lecture Notes cô đọng từ kinh nghiệm giảng dạy thực tế
+→ tiết kiệm 30–50% thời gian nhưng vẫn nắm chắc kiến thức
+
+3️⃣ Lộ trình rõ ràng – kiểm soát tiến độ
+Chia theo từng giai đoạn: học → review → mock → tổng ôn
+→ luôn biết mình đang ở đâu và cần làm gì tiếp theo
+
+4️⃣ Học gắn với thực tế công việc
+Case thực tiễn + phân tích từ giảng viên
+→ không chỉ hiểu lý thuyết mà còn biết cách áp dụng
+
+5️⃣ Giảng viên chuẩn quốc tế, giàu kinh nghiệm
+CFA Charterholder, đang làm tại ngân hàng, quỹ, tập đoàn lớn
+→ nội dung luôn cập nhật, sát với yêu cầu thị trường
+
+6️⃣ Hỗ trợ liên tục – không học một mình
+Giải đáp trong &amp; ngoài giờ, hỗ trợ phương pháp học
+→ hạn chế lỗ hổng kiến thức, duy trì tiến độ ổn định
+
+7️⃣ Môi trường học tập &amp; kết nối
+Học cùng cộng đồng cùng mục tiêu, kết nối chuyên gia
+→ mở rộng network và cơ hội nghề nghiệp
+
+8️⃣ Chính sách học lại linh hoạt
+Hỗ trợ học lại nếu chưa đạt kết quả như kỳ vọng
+→ giúp bạn tiếp tục lộ trình mà không bị gián đoạn
+
+9️⃣ Đồng hành trong toàn bộ quá trình thi
+Hỗ trợ đăng ký, quản lý tài khoản, cập nhật thông tin
+→ bạn có thể tập trung hoàn toàn vào việc học
+
+🔟 Học phí linh hoạt – tối ưu đầu tư dài hạn
+Nhiều phương án &amp; ưu đãi phù hợp với sinh viên, người đi làm
+→ giúp việc học CFA trở nên dễ tiếp cận và bền vững hơn
+___________
+FTMS Global – Đào tạo chứng chỉ quốc tế về kế toán, kiểm toán, tài chính đầu tiên tại Việt Nam
+🔹 Gần 40 năm phát triển
+🔹 100% giảng viên sở hữu chứng chỉ quốc tế ACCA, CFA, CMA
+🔹 30.000+ học viên đã hoàn thành chương trình đào tạo 
+🌐 Website: www.ftmsglobal.edu.vn 
+📂 Zalo:https://zalo.me/771462204489143205
+📧 Email: info@ftmsglobal.edu.vn 
+🏢 Hà Nội: Tầng 4, Tòa Fafim A, 19 Nguyễn Trãi, Phường Khương Đình, Hà Nội 
+📞 Hotline: 038 590 2628
+🏢 Tp. Hồ Chí Minh: Tầng 5, số 21 Phùng Khắc Khoan, Phường Sài Gòn, Thành phố Hồ Chí Minh
+📞 Hotline: 093 111 3020</div><div class="dst msg"><b>→ Messenger</b><span>mở hộp chat với page</span></div></article><article class="adx"><a class="th" href="https://www.facebook.com/ads/library/?id=1670123130755983" target="_blank" rel="noopener" title="Mở QC gốc"><img src="../thumbs/968734088236321.jpg" alt="SAPP Academy" loading="lazy"></a><div class="hd"><b>SAPP</b><span class="dy">146 ngày</span><span class="mt">Ảnh đơn · nút "Gửi tin nhắn"</span><span class="tg">Tư vấn lộ trình miễn phí · Người mới, bắt đầu từ 0 · Uy tín giảng viên, thành tích học viên</span></div><div class="tx">💫 LỘ TRÌNH ĐÀO TẠO CFA TOÀN DIỆN TẠI SAPP - GIẢI PHÁP CHINH PHỤC CFA TỪ CON SỐ 0
+
+Bạn đang có dự định theo đuổi việc học CFA nhưng vẫn “chùn bước” bởi:
+
+❓ Không có nền tảng tài chính hoặc kỹ năng tiếng Anh không đủ? 
+
+Thực tế, có rất nhiều ứng viên vẫn cảm thấy bất an khi muốn tiến sâu vào lĩnh vực Tài chính, nhất là khi không có nền tảng về ngành hoặc gặp khó khăn do “nghèo” vốn tiếng Anh.
+
+👉 Nhưng đừng quá “xì trét” bởi dù không có nền tảng tài chính, nhiều người vẫn thành công với chứng chỉ CFA. Theo khảo sát ứng viên mới nhất của viện CFA, hiện nay có 30% - 40% học viên CFA không phải là “dân” Kinh tế hay có “Finance background”. Điều này cho thấy chương trình CFA có thể dành cho các cá nhân thuộc nhiều nền tảng khác nhau trong bất cứ lĩnh vực nào. 
+
+Vì vậy, việc học thi thành công CFA đòi hỏi các bạn phải có một phương pháp học tập linh hoạt và chiến lược học thi thật hiệu quả, phù hợp với năng lực cá nhân nếu không muốn “kéo dài” thời gian học. ☘️
+
+🌟 Hiểu được điều đó, SAPP Academy đã và đang không ngừng nghiên cứu và phát triển lộ trình học CFA toàn diện độc quyền, tập trung vào giá trị và năng lực của người học để giúp các bạn học viên đạt được đúng mục tiêu của mình với CFA từ con số 0. 
+
+️🎯 Chương trình đào tạo và học liệu tại SAPP được xây dựng theo nguyên tắc thiết kế giáo dục Universal Design for Learning (UDL) dựa trên mô hình tư duy thiết kế ngược (Backward Design) &amp; ADDIE, mang đến môi trường học tập tích cực, chủ động và &quot;cá nhân hóa&quot; cho học viên với những ưu điểm vượt trội:
+
+► GIAI ĐOẠN 1 (Trước_khi_học): Nắm vững nền tảng Tài chính từ CON SỐ O!
+
+✔️ Đánh giá năng lực hiện tại, xây dựng lộ trình học tập cá nhân hóa
+✔️ Nhận kết quả và tư vấn chiến lược học thi ngay sau khi đánh giá
+✔️ Hỗ trợ tư vấn 1-1
+✔️ 30-50h bổ trợ kiến thức nền tảng và Tiếng Anh chuyên ngành 
+✔️ Trang bị kho học liệu CFA đồ sộ cùng các tài liệu bổ trợ khi bắt đầu CFA
+
+► GIAI ĐOẠN 2 (Học_chính_thức): Học tập chuyên sâu, đúng trọng tâm với Blended Learning!
+
+✔️Đa dạng hoạt động học tập, vận dụng được kiến thức vào thực tế với 7 Case Studies
+✔️ Tối ưu hiệu suất ôn thi, học tập chủ động theo phương pháp Blended Learning
+✔️ Đo lường, theo sát tiến độ và kết quả học tập của từng học viên, đưa ra những tư vấn, giải đáp kịp thời
+✔️ 3000+ Slides bài giảng được biên soạn độc quyền cùng 90+ Videos chữa chi tiết các dạng bài tập điển hình,
+✔️ 30+ Tài liệu bổ trợ học thi như Mindmaps CFA, Từ điển, Pre-CFA…
+
+► GIAI ĐOẠN 3 (Ôn_thi): Thi thử Y NHƯ thi thật!
+
+✔️ Kiểm tra kiến thức, năng lực hiện tại sau mỗi buổi học
+✔️ Giải đáp và hỗ trợ các vấn đề chuyên môn 
+✔️ Tổng ôn với giảng viên toàn bộ kiến thức 
+✔️ Làm 2 bài Mock Test mô phỏng đúng kỳ thi thực tế trước khi thi thật
+✔️ Đánh giá kết quả và tư vấn giải pháp dựa trên kết quả thi thử
+
+⚠️ Lộ trình học sẽ kéo dài từ 6-7 tháng tùy thuộc vào sự quyết tâm và kiên trì của bạn xuyên suốt quá trình luyện thi. 
+
+👉 Đăng ký ngay để nhận lộ trình học CFA cá nhân hóa từ SAPP: https://hubs.ly/Q02xJc1b0 
+—-------------------------
+🏡 SAPP Academy - Giải pháp đào tạo CFA toàn diện
+💎 CFA Institute Prep Provider
+Website: https://hubs.ly/Q02xJc1b0
+◼ Hà Nội: 54 Lê Thanh Nghị, Q. Hai Bà Trưng, HN
+◼ Hồ Chí Minh: 2A Lương Hữu Khánh, P. Phạm Ngũ Lão, Q.1, TP.HCM
+☎️ Hotline: (+84) 889 66 22 76</div><div class="dst msg"><b>→ Messenger</b><span>mở hộp chat với page</span></div></article><article class="adx"><a class="th" href="https://www.facebook.com/ads/library/?id=2121617605376704" target="_blank" rel="noopener" title="Mở QC gốc"><img src="../thumbs/760988336761558.jpg" alt="Fintech · ĐH Bách khoa HN" loading="lazy"></a><div class="hd"><b>Fintech Bách khoa</b><span class="dy">124 ngày</span><span class="mt">Ảnh đơn · nút "Gửi tin nhắn"</span><span class="tg">AI & công nghệ · Sự nghiệp, Big4, thu nhập</span></div><div class="tx">LẠC HẬU CÔNG NGHỆ – SỰ NGHIỆP TÀI CHÍNH CỦA BẠN ĐANG BỊ BỎ LẠI?
+
+Bạn đang đối mặt với những thách thức này?
+❓ Nắm vững số liệu tài chính nhưng mơ hồ khi nghe đến Blockchain, AI?
+❓ Quản lý tài chính hiệu quả nhưng vẫn làm việc thủ công?
+❓ Bỏ lỡ cơ hội nghề nghiệp vì thiếu kỹ năng công nghệ?
+
+💡 ĐÃ ĐẾN LÚC BỨT PHÁ!
+Đừng để công nghệ phát triển còn bạn thì đứng yên.
+
+Tham gia Khóa học Fintech – do giảng viên Đại học Bách khoa Hà Nội trực tiếp giảng dạy, mang đến cho bạn:
+
+✅ Chứng nhận uy tín, được các tổ chức tài chính đánh giá cao
+✅ Làm chủ công nghệ mới: Blockchain, AI, Big Data, Machine Learning
+✅ Kết nối thực tập và được định hướng nghề nghiệp tại doanh nghiệp lớn
+✅ Tham gia workshop chuyên sâu, mở rộng mạng lưới chuyên gia FinTech
+
+🚀 Đây là cơ hội để bạn bắt kịp xu hướng và dẫn đầu tương lai ngành tài chính!
+
+👉 Đăng ký ngay hôm nay – Cánh cửa Fintech đang mở rộng chờ bạn bước vào!</div><div class="dst msg"><b>→ Messenger</b><span>mở hộp chat với page</span></div></article><article class="adx"><a class="th" href="https://www.facebook.com/ads/library/?id=1629295905213065" target="_blank" rel="noopener" title="Mở QC gốc"><img src="../thumbs/2145213712695163.jpg" alt="SAPP Academy" loading="lazy"></a><div class="hd"><b>SAPP</b><span class="dy">88 ngày</span><span class="mt">Ảnh đơn · nút "Gửi tin nhắn"</span><span class="tg">Học thử / tham dự miễn phí · Ưu đãi học phí / học bổng · Sự nghiệp, Big4, thu nhập</span></div><div class="tx"><b>Nhận ưu đãi học phí 35% khóa học CFA tại SAPP Academy</b>6-8 THÁNG CHINH PHỤC CFA LEVEL 1 TỪ XÂY NỀN ĐẾN LUYỆN THI: BẮT ĐẦU SỚM, TẠO LỢI THẾ SỚM 
+
+Chưa vững kiến thức nền tảng Tài chính? Chưa quen tiếng Anh chuyên ngành? Vẫn có thể bắt đầu CFA từ sớm.
+
+Thay vì tự xoay xở không biết học gì trước, ôn gì sau, tại SAPP, toàn bộ hành trình CFA Level 1 được thiết kế thành 1 lộ trình trọn gói 4 chặng TRONG 1 KHÓA HỌC: 
+
+☝️ 1 tháng xây nền: Bổ sung nhanh tiếng Anh chuyên ngành cùng kiến thức Kinh tế - Tài chính - Kế toán, giúp sinh viên đủ nền tảng để bắt nhịp CFA Level 1.
+
+✌️ 3-4 tháng học sâu: Chinh phục trọn bộ 10 môn CFA Level 1 theo hướng hiểu bản chất, nắm trọng tâm qua video bài giảng, làm quiz test luyện tập ngay, thay vì học thuộc công thức.
+
+🤟 2 tháng củng cố kiến thức: Video bài giảng Coaching, Practice, Test và Revision giúp hệ thống lại toàn bộ chương trình, kết nối các chủ đề và hạn chế tình trạng “học trước - quên sau”.
+
+🖖 1 tháng tăng tốc về đích: Mock Test trong điều kiện như thi thật, phân tích lỗi sai và tối ưu chiến thuật làm bài để sẵn sàng bước vào kỳ thi CFA Level 1.
+
+Và đặc biệt, lộ trình tại SAPP không chỉ hướng tới thi đỗ, mà được thiết kế để sinh viên HIỂU SÂU - NHỚ LÂU - VẬN DỤNG TỐT, từng bước xây dựng nền tảng chuyên môn cho sự nghiệp Tài chính - Đầu tư.
+
+👉 Đăng ký tư vấn 1:1 lộ trình CFA phù hợp với nền tảng hiện tại và nhận ưu đãi Back to School: https://hubs.ly/Q04wVqJ00
+
+🔥 BACK TO SCHOOL CÙNG ƯU ĐÃI ĐẶC BIỆT:
+▪️ Giảm đến 35% khi đăng ký khóa CFA Face-to-Face/Live Online
+▪️ Giảm đến 25% khi đăng ký khóa CFA Recorded Online
+
+Cùng nhiều quà tặng và cashback hấp dẫn:
+▪️ Tặng Máy tính tài chính khi đăng ký Full Combo 3 Levels CFA Face-to-Face/Live Online
+▪️ Cashback 500.000 VNĐ khi đăng ký Combo 2 Levels Face-to-Face/Live Online hoặc Full Combo 3 Levels CFA Recorded Online
+▪️ Cashback 300.000 VNĐ khi đăng ký Combo 2 Levels bất kỳ
+▪️ Cùng nhiều quà tặng giá trị khác: Mũ bảo hiểm, Áo mưa, Bình nước giữ nhiệt, …
+
+----------------------------
+🔔 Thông tin khai giảng
+📍 Hà Nội - Lê Thanh Nghị + Live Online
+• CFA Level 1: 21/09/2026 (Tối Thứ 2 &amp; Tối Thứ 6)
+
+📍 Hà Nội - Đường Láng + Live Online
+• CFA Level 1: 30/09/2026 (Tối Thứ 4 &amp; Tối Thứ 7)
+
+📍 TP.HCM - Lương Hữu Khánh
+• CFA Level 1: 15/09/2026 (Tối Thứ 3 &amp; Tối Thứ 7)
+
+📍 Recorded Online
+• CFA Level 1: 05/10/2026
+---------------------------
+🏡 SAPP Academy - Giải pháp đào tạo CFA toàn diện
+💎 CFA Institute Prep Provider
+💎 Đơn vị được trao Biểu Trưng &quot;Recognition of Excellence&quot;
+◼ Hà Nội: 54 Lê Thanh Nghị, P. Bạch Mai
+◼ FTU: 1160 Đường Láng, P. Láng
+◼ TP.HCM: 2A Lương Hữu Khánh, P. Bến Thành
+☎️ Hotline: 19002225</div><div class="dst msg"><b>→ Messenger</b><span>mở hộp chat với page</span></div></article></div><p class="muted small adnote">Chọn QC đào tạo chạy lâu nhất (tính tới 08/12), mỗi brand tối đa 2–3 mẫu. Ad Library không lưu kịch bản chat Messenger. Ad Library không công bố chi phí, kết quả: chạy lâu chỉ là tín hiệu QC được giữ lại. Cuộn trong khung để đọc hết nội dung; bấm ảnh mở QC gốc, bấm ảnh trang đích để mở trang.</p></div></section><section class="sl " id="a9"><header class="sl-h"><span class="kick">Phần A · Thị trường</span><h2>QC chạy lâu nhất: 4 nhóm còn lại</h2><p class="take">CTCK kéo bằng khoá 0đ; đào tạo đầu tư dùng LDP hoặc Messenger; quản trị chốt bằng form FB; forex dùng khẩn cấp.</p></header><div class="sl-b"><div class="adg"><article class="adx"><a class="th" href="https://www.facebook.com/ads/library/?id=968004236381882" target="_blank" rel="noopener" title="Mở QC gốc"><img src="../thumbs/3015443902126443.jpg" alt="HDSecurities" loading="lazy"></a><div class="hd"><span class="gl"><span class="dot g2"></span>CTCK</span><b>HDSecurities</b><span class="dy">42 ngày</span><span class="mt">Ảnh đơn · nút "Thích Trang"</span><span class="tg">Người mới, bắt đầu từ 0</span></div><div class="tx"><b>Học Viện HDSecurities</b>🌱 HÀNH TRÌNH ĐẦU TƯ VỮNG VÀNG BẮT ĐẦU TỪ NHỮNG KIẾN THỨC ĐẦU TIÊN!
+
+Nhìn bảng giá thấy toàn những con số nhấp nháy? Nghe nhắc đến cổ phiếu, lệnh giao dịch hay rủi ro mà vẫn chưa thật sự hiểu? Ai cũng có một điểm bắt đầu, và HD Learn sẵn sàng đồng hành cùng bạn! 💚
+
+📚 Giai đoạn 1 – Tân binh trên HD Academy dành cho người mới tìm hiểu chứng khoán hoặc muốn củng cố kiến thức nền tảng trước khi tiến xa hơn:
+
+🌐 Làm quen với thị trường: Hiểu những khái niệm cơ bản và cách thị trường chứng khoán vận hành.
+📊 Đọc hiểu bảng giá: Tìm hiểu ý nghĩa các thông tin, màu sắc và con số trên bảng giá cổ phiếu.
+💻 Tìm hiểu giao dịch: Làm quen với kiến thức và thao tác giao dịch cơ bản.
+🛡️ Nhận diện rủi ro: Xây dựng ý thức quản trị rủi ro ngay từ những bài học đầu tiên.
+
+Không cần vội hiểu hết trong một ngày. Hôm nay đọc hiểu thêm một thông tin trên bảng giá, ngày mai nắm rõ hơn một khái niệm, từng bước nhỏ đều giúp bạn có thêm nền tảng để tiếp tục. ✨
+
+👉 Truy cập https://hdacademy.hdbs.vn/, đăng nhập bằng tài khoản HD Invest, vào HD Learn và chọn Giai đoạn 1 để bắt đầu học miễn phí!
+💬 Khi mới tìm hiểu chứng khoán, điều gì khiến bạn băn khoăn nhất?
+-----------------------------------
+#HDAcademy #HocVienHDSecurities #HDInvest #KienThucDauTu</div><div class="dst fb"><b>→ Form ngay trên Facebook</b><span>điền SĐT không rời Facebook</span></div></article><article class="adx"><a class="th" href="https://www.facebook.com/ads/library/?id=2637040490053397" target="_blank" rel="noopener" title="Mở QC gốc"><img src="../thumbs/1887860155586559.jpg" alt="FireAnt" loading="lazy"></a><div class="hd"><span class="gl"><span class="dot g2"></span>CTCK</span><b>FireAnt</b><span class="dy">12 ngày</span><span class="mt">Video · 122s · nút "Đăng ký"</span><span class="tg"></span></div><div class="tx"><b>Phân tích cổ phiếu bài bản với các khóa học miễn phí từ FireAnt</b>📊 VCB, CTG hay BID – đâu mới là cổ phiếu ngân hàng đáng để xuống tiền? 
+
+P/B thấp chưa chắc đã rẻ. Muốn chọn đúng cổ phiếu, nhà đầu tư cần đánh giá thêm triển vọng kinh doanh, khả năng sinh lời và chất lượng tài sản của ngân hàng.
+
+❓Nhưng làm thế nào để hiểu đúng các chỉ số tài chính và biết cách ứng dụng vào phân tích cổ phiếu?
+
+📚 𝐅𝐢𝐫𝐞𝐀𝐧𝐭 𝐄𝐝𝐮𝐜𝐚𝐭𝐢𝐨𝐧 mang đến các khóa học đầu tư 𝐇𝐎𝐀̀𝐍 𝐓𝐎𝐀̀𝐍 𝐌𝐈𝐄̂̃𝐍 𝐏𝐇𝐈́, với những bài giảng về chỉ số tài chính, phân tích doanh nghiệp và kiến thức chuyên sâu theo từng ngành, giúp bạn từng bước xây dựng nền tảng và chủ động hơn trong các quyết định đầu tư.
+
+Đừng chỉ nhìn vào bảng giá để chọn cổ phiếu. Hãy trang bị kiến thức để hiểu mình đang đầu tư vào điều gì!
+
+👉 Khám phá các khóa học miễn phí tại FireAnt Education ngay hôm nay: https://edu.fireant.vn/r/82f195e3</div><div class="dst web"><a href="https://edu.fireant.vn/canh-bao?from=%2F%3Fcat%3Dfeatured%26ref%3D82f195e3" target="_blank" rel="noopener"><img src="../landing/6ede39c1cc43.jpg" alt="LDP edu.fireant.vn" loading="lazy"></a><div><b>→ Trang thông tin / sản phẩm</b><a href="https://edu.fireant.vn/canh-bao?from=%2F%3Fcat%3Dfeatured%26ref%3D82f195e3" target="_blank" rel="noopener">edu.fireant.vn</a><span>Cảnh báo · FireAnt Education</span></div></div></article><article class="adx"><a class="th" href="https://www.facebook.com/ads/library/?id=8539188972819135" target="_blank" rel="noopener" title="Mở QC gốc"><img src="../thumbs/1533602043781553.jpg" alt="Đặng Trọng Khang" loading="lazy"></a><div class="hd"><span class="gl"><span class="dot g3"></span>Đầu tư CK</span><b>Đặng Trọng Khang</b><span class="dy">1433 ngày</span><span class="mt">Ảnh đơn · nút "Đăng ký"</span><span class="tg">Nỗi sợ thua lỗ, mất tiền · Phương pháp đầu tư cụ thể</span></div><div class="tx"><b>5 NGÀY HỌC ĐẦU TƯ CHỨNG KHOÁN NHÂN QUẢ</b>Có phải mọi người thường nghĩ chắc tôi phải giỏi lắm, đầu tư cổ nào là trúng lớn cổ đó đúng không? 🧐🧐
+ 
+💯 Không…. tôi cũng đã từng THUA LỖ và bị thị trường VẢ SẤP MẶT liên hoàn cước như bao nhà đầu tư chứng khoán khác.
+ 
+Tôi đã từng là gã điên cuồng, hăng hái đầu tư cùng với sự thiếu biết về thị trường chứng khoán nhưng vẫn đâm đầu vào đầu tư,... và rồi thị trường cho tôi ăn cú lừa ngoạn mục.
+ 
+👉 Chính vì thế, tôi hoàn toàn hiểu được cái cảm giác mà các bạn trải qua. Bởi vì trước đây  tôi cũng đã từng thất bại với đầu tư chứng khoán không thua gì các bạn.
+ 
+Từ việc tham gia các hội nhóm để kiếm kèo, đến việc “ngu ngơ” đầu tư allin vào 1 cổ phiếu mà tôi cho là tốt với số tiền mà tôi đi làm và dành dụm được.
+ 
+Sau tất cả những lần thua lỗ và thất bại đó, tôi nhận ra được một điều là:
+“Những thua lỗ SỚM trong đầu tư thật ra là một điều rất tuyệt vời.” và các cụ có câu “ THẤT BẠI LÀ MẸ THÀNH CÔNG “
+ 
+Bởi vì nó cho các bạn một bài học, kinh nghiệm thực tế về khả năng chịu đựng và quản lý thua lỗ một cách điềm tĩnh và hiệu quả hơn.
+ 
+Bản chất của bất kỳ việc đầu tư nào cũng BẮT BUỘC sẽ có LỜI và LỖ.
+ 
+Về lâu về dài, kỹ năng quản lý thua lỗ thậm chí còn quan trọng hơn cả kỹ năng kiếm lời.
+ 
+Nói thì rất dễ làm mới khó?
+ 
+Chính vì vậy, tôi sẽ đóng gói toàn bộ những kỹ năng, kinh nghiệm với hơn 17 năm về đầu tư chứng khoán thành chương trình đào tạo miễn phí trong 5 ngày có tên gọi 5 Ngày Học Tự Do Tài Chính Cùng Chứng Khoán Nhân Quả…
+ 
+…để chia sẻ cho bạn bài học, kinh nghiệm, cách nhìn nhận và đánh giá thị trường, phân bổ nguồn vốn hợp lý, và Đặc Biệt 1 Phương Pháp Đầu Tư Mới từ đó giúp bạn hạn chế tối đa việc đầu tư sai, nhận định và đưa ra quyết định thiếu thiết thực.
+ 
+Và bạn có thể nhận vé ở đây: =&gt; https://www.dangtrongkhang.vn/5day-don-gian
+ 
+(Khóa học hoàn toàn miễn phí, bạn không phải trả bất kỳ chi phí nào)</div><div class="dst web"><a href="https://www.dangtrongkhang.vn/404" target="_blank" rel="noopener"><img src="../landing/d132a9b9e08b.jpg" alt="LDP dangtrongkhang.vn" loading="lazy"></a><div><b>→ Trang đích lỗi</b><a href="https://www.dangtrongkhang.vn/404" target="_blank" rel="noopener">dangtrongkhang.vn</a><span>404</span></div></div></article><article class="adx"><a class="th" href="https://www.facebook.com/ads/library/?id=1837245734083213" target="_blank" rel="noopener" title="Mở QC gốc"><img src="../thumbs/1347871250497987.jpg" alt="Cole.vn · Quant" loading="lazy"></a><div class="hd"><span class="gl"><span class="dot g3"></span>Đầu tư CK</span><b>Cole Quant</b><span class="dy">61 ngày</span><span class="mt">Ảnh đơn · nút "Gửi tin nhắn"</span><span class="tg">Tặng tài liệu / ebook / template · Tư vấn lộ trình miễn phí · Phương pháp đầu tư cụ thể · AI & công nghệ</span></div><div class="tx"><b>Nhận tư vấn miễn phí ngay!</b>🚀 TUYỂN SINH CHUYÊN ĐỀ QUANT TRADING: PHÂN TÍCH ĐỊNH LƯỢNG THỊ TRƯỜNG TÀI CHÍNH VIỆT NAM VỚI QUANTVN – ĐẦU RA TỰ TIN XÂY DỰNG HỆ THỐNG GIAO DỊCH ĐỊNH LƯỢNG CỦA RIÊNG BẠN
+
+🎯 Mục tiêu: Khóa học dành cho những học viên định hướng ứng dụng dữ liệu, lập trình và AI vào đầu tư tài chính, với lộ trình rõ ràng đi từ nền tảng đến hệ thống hoàn chỉnh. Tạo nền tảng kiến thức vững chắc về thu thập dữ liệu, phân tích kỹ thuật – cơ bản, xây dựng chiến lược và Backtesting. Giúp học viên tích lũy kinh nghiệm thực chiến với dữ liệu thị trường thật (cổ phiếu Việt Nam, phái sinh VN30, thị trường quốc tế) và tự tin xây dựng một hệ thống giao dịch tự động đáp ứng tư duy quản trị rủi ro chuẩn Quỹ.
+
+📋 Yêu cầu đầu vào: Không yêu cầu kinh nghiệm Quant Trading trước đó – khóa học dẫn dắt từ nền tảng. Có kiến thức cơ bản về đầu tư/giao dịch tài chính hoặc kỹ năng lập trình (Python) sẽ giúp bạn tiếp thu nhanh hơn, nhưng không bắt buộc.
+
+🖥️ Hình thức và thời gian đào tạo:
+-  Hình thức: Offline tại Cole.vn hoặc Online qua Zoom/MS Teams
+-  Thời lượng: 12 buổi (24 giờ)
+
+🎯 Đầu ra khóa học:
+-  Làm chủ quy trình từ thu thập dữ liệu, xây dựng chiến lược, Backtest đến quản trị rủi ro.
+-  Thành thạo các công cụ: QuantVN, Python, AI Agent (Claude Code).
+-  Tự tin xây dựng và vận hành hệ thống giao dịch định lượng của riêng mình.
+
+⭐ Tại sao bạn nên chọn Cole?
+-  Học trực tiếp cùng chuyên gia Trần Quang Thắng – Quantitative Research &amp; Agentic AI Consultant, 20+ năm kinh nghiệm Software Development, AI, Data Science, từng là Head of AI tại TMA Solutions, Giảng viên thỉnh giảng tại UEH.
+-  Không cần nền tảng lập trình vững vẫn có thể tham gia — khóa học dẫn dắt từ cơ bản.
+-  Được thực hành trực tiếp trên nền tảng QuantVN – môi trường mô phỏng đúng quy trình làm việc của một Quant Trader thực tế.
+-  Lộ trình học tập rõ ràng: Từ thu thập dữ liệu cơ bản, tiến đến phân tích kỹ thuật – cơ bản, xây dựng chiến lược, và đạt đến đỉnh cao là xây dựng AI Agent tự động hóa quy trình Quant.
+-  Kết hợp lý thuyết và thực hành: Thực hành qua dữ liệu thị trường thật, từ phân tích cổ phiếu, xây dựng chiến lược, đến hoàn thiện hệ thống giao dịch hoàn chỉnh.
+-  Xây dựng Portfolio ấn tượng thông qua Capstone Project: Hệ thống giao dịch đa chiến lược cho VN30F1M.
+-  Tặng video record khóa học vĩnh viễn và miễn phí học lại cho đến khi tự tay build được hệ thống giao dịch của riêng mình.
+
+📩 ĐĂNG KÝ NGAY để nhận tư vấn lộ trình học và làm chủ tư duy đầu tư định lượng!
+Hãy nhắn cho Cole.vn để nhận thêm thông tin!</div><div class="dst msg"><b>→ Messenger</b><span>mở hộp chat với page</span></div></article><article class="adx"><a class="th" href="https://www.facebook.com/ads/library/?id=2209626746245594" target="_blank" rel="noopener" title="Mở QC gốc"><img src="../thumbs/2487917574965831.jpg" alt="Học viện Quản lý PACE" loading="lazy"></a><div class="hd"><span class="gl"><span class="dot g4"></span>Quản trị</span><b>PACE</b><span class="dy">174 ngày</span><span class="mt">Ảnh đơn · nút "Đăng ký"</span><span class="tg"></span></div><div class="tx"><b>Khóa Học &quot;Triển Khai OKR &amp; KPI&quot; | Đào Tạo Live Online | Liên Hệ Tư Vấn Ngay</b>Tại sao có nhiều doanh nghiệp đặt mục tiêu cao, chiến lược bài bản nhưng kết quả đạt được lại không tương xứng?
+
+➡️➡️ Nguyên nhân chủ yếu là do năng lực thực thi và hệ thống đo lường kết quả chưa được triển khai hiệu quả. Một chiến lược tốt cần một hệ thống quản lý mục tiêu và đo lường hiệu suất mạnh mẽ để biến ý tưởng thành hiện thực.
+
+🔑🔑 Đó là lý do chương trình đào tạo “Triển khai OKR và KPI” ra đời với mục tiêu:
+- Nhận biết được bản chất của OKR và KPI trong mối quan hệ với Quản lý hiệu quả hoạt động
+- Trình bày được mô hình xây dựng và vận hành hệ thống OKR và KPI
+- Vận hành Hệ thống OKR và KPI
+- Sử dụng hệ thống OKR &amp; KPI để quản lý hiệu quả công việc của nhân viên, bộ phận và tổ chức
+
+🛎️ Tìm hiểu nội dung đào tạo chương trình tại https://www.pace.edu.vn/chuong-trinh/trien-khai-okr-kpi</div><div class="dst fb"><b>→ Form ngay trên Facebook</b><span>điền SĐT không rời Facebook</span></div></article><article class="adx"><a class="th" href="https://www.facebook.com/ads/library/?id=1041056468897418" target="_blank" rel="noopener" title="Mở QC gốc"><img src="../thumbs/37968210892822593.jpg" alt="Gia Cát Lợi" loading="lazy"></a><div class="hd"><span class="gl"><span class="dot g5"></span>Forex, vàng</span><b>Gia Cát Lợi</b><span class="dy">111 ngày</span><span class="mt">Dynamic (DCO) · 84s · nút "Đăng ký ngay"</span><span class="tg">Học thử / tham dự miễn phí · Giới hạn suất / hạn chót</span></div><div class="tx"><b>Chỉ còn 19 vé miễn phí</b>Tham gia ngay Thực chiến đầu tư hàng hoá. 
+Trong chương trình này, chúng tôi sẽ chia sẻ cho các bạn 
+- Các khái niệm, các kiến thức liên quan đến đầu tư trên thị trường tài chính.
+- Thị trường phái sinh hàng hóa là kênh đầu tư hợp pháp cho phép nhà đầu tư kiếm lợi nhuận từ sự chênh lệch giá của các loại nông sản, kim loại và nguyên liệu công nghiệp liên thông trực tiếp với các sàn giao dịch quốc tế. 
+Chiến lược quản trị rủi ro tối ưu để bảo vệ dòng vốn.
+- Trực tiếp giao dịch thật trên thị trường
+Đây là chương trình online nên bạn chỉ cần ngồi tại nhà, bật máy tính lên và làm việc cùng với chúng tôi 3 ngày liên tục. 
+Vé tham dự hoàn toàn Miễn Phí cho 50 anh chị đăng ký sớm nhất.
+ Hãy ấn vào nút bên dưới video này để đăng ký lớp học ngay bây giờ. 
+Hẹn gặp lại các anh chị trong chương trình tuyệt vời này!</div><div class="dst web"><a href="https://giacatloi.vn/thuc-chien-21-ngay-cung-giao-dich-phai-sinh-hang-hoa/?leadsource=Q-Hoc-G3&amp;utm_source=0VN" target="_blank" rel="noopener"><img src="../landing/58a9abf8604d.jpg" alt="LDP giacatloi.vn" loading="lazy"></a><div><b>→ Landing có form</b><a href="https://giacatloi.vn/thuc-chien-21-ngay-cung-giao-dich-phai-sinh-hang-hoa/?leadsource=Q-Hoc-G3&amp;utm_source=0VN" target="_blank" rel="noopener">giacatloi.vn</a><span>Bí mật đầu tư hàng hoá - Gia Cát Lợi</span></div></div></article></div><p class="muted small adnote">Chọn QC đào tạo chạy lâu nhất (tính tới 08/12), mỗi brand tối đa 2–3 mẫu. Ad Library không lưu kịch bản chat Messenger. Ad Library không công bố chi phí, kết quả: chạy lâu chỉ là tín hiệu QC được giữ lại. Cuộn trong khung để đọc hết nội dung; bấm ảnh mở QC gốc, bấm ảnh trang đích để mở trang.</p></div></section><section class="sl " id="a10"><header class="sl-h"><span class="kick">Phần A · Thị trường</span><h2>Thang giá theo nhóm và brand (triệu đồng)</h2><p class="take">Hai tầng: 0đ làm mồi, và khoá trả phí từ 6 triệu. Khoảng 1–5 triệu gần như trống.</p></header><div class="sl-b"><div class="cols c2"><div class="pl2"><div class="pr axis"><span></span><span class="pt-t"><em style="left:0.0%">0tr</em><em style="left:16.7%">10tr</em><em style="left:33.3%">20tr</em><em style="left:50.0%">30tr</em><em style="left:66.7%">40tr</em><em style="left:83.3%">50tr</em><em style="left:100.0%">60tr</em></span><span></span></div><div class="pr ghd g1"><span><span class="dot g1"></span>Chứng chỉ, nghề tài chính</span><span></span><span></span></div><div class="pr br g1"><span><b>SAPP</b> <span class="muted small">· CFA: chưa kiểm chứng</span></span><span class="pt-t"><span class="span" style="left:0.00%;width:83.33%"></span></span><span class="v muted">0–50tr</span></div><div class="pr sub g1" title="SAPP · Học thử ACCA online: 0tr"><span>Học thử ACCA online</span><span class="pt-t"><span class="pt" style="left:0.00%"></span></span><span class="v">0tr</span></div><div class="pr sub g1" title="SAPP · CFA: 20–50tr"><span>CFA</span><span class="pt-t"><span class="rg" style="left:33.33%;width:50.00%"></span></span><span class="v">20–50tr</span></div><div class="pr g1" title="Audit Care (ACV) · Khoá thuế: 0,33tr"><span><b>Audit Care (ACV)</b> · Khoá thuế</span><span class="pt-t"><span class="pt" style="left:0.55%"></span></span><span class="v">0,33tr</span></div><div class="pr br g1"><span><b>FIDT</b></span><span class="pt-t"><span class="span" style="left:1.67%;width:40.00%"></span></span><span class="v muted">1–25tr</span></div><div class="pr sub g1" title="FIDT · Financial Health Check (tư vấn): 1tr"><span>Financial Health Check (tư vấn)</span><span class="pt-t"><span class="pt" style="left:1.67%"></span></span><span class="v">1tr</span></div><div class="pr sub g1" title="FIDT · CFP, 25 buổi: 25tr"><span>CFP, 25 buổi</span><span class="pt-t"><span class="pt" style="left:41.67%"></span></span><span class="v">25tr</span></div><div class="pr g1" title="FTMS · CMA: 36,3tr"><span><b>FTMS</b> · CMA <span class="muted small">· giá gốc 66tr</span></span><span class="pt-t"><span class="pt" style="left:60.50%"></span></span><span class="v">36,3tr</span></div><div class="pr ghd g2"><span><span class="dot g2"></span>CTCK dùng đào tạo</span><span></span><span></span></div><div class="pr g2" title="FireAnt · Khoá đầu tư: 0tr"><span><b>FireAnt</b> · Khoá đầu tư</span><span class="pt-t"><span class="pt" style="left:0.00%"></span></span><span class="v">0tr</span></div></div><div class="pl2"><div class="pr axis"><span></span><span class="pt-t"><em style="left:0.0%">0tr</em><em style="left:16.7%">10tr</em><em style="left:33.3%">20tr</em><em style="left:50.0%">30tr</em><em style="left:66.7%">40tr</em><em style="left:83.3%">50tr</em><em style="left:100.0%">60tr</em></span><span></span></div><div class="pr ghd g3"><span><span class="dot g3"></span>Đào tạo đầu tư CK</span><span></span><span></span></div><div class="pr br g3"><span><b>Fibonacci</b> <span class="muted small">· khảo sát, không có QC trong mẫu</span></span><span class="pt-t"><span class="span" style="left:10.33%;width:64.67%"></span></span><span class="v muted">6,2–45tr</span></div><div class="pr sub g3" title="Fibonacci · Phân tích cơ bản: 6,2tr"><span>Phân tích cơ bản</span><span class="pt-t"><span class="pt" style="left:10.33%"></span></span><span class="v">6,2tr</span></div><div class="pr sub g3" title="Fibonacci · Phân tích kỹ thuật AZ: 6,8tr"><span>Phân tích kỹ thuật AZ</span><span class="pt-t"><span class="pt" style="left:11.33%"></span></span><span class="v">6,8tr</span></div><div class="pr sub g3" title="Fibonacci · Trade coin: 8,6tr"><span>Trade coin</span><span class="pt-t"><span class="pt" style="left:14.33%"></span></span><span class="v">8,6tr</span></div><div class="pr sub g3" title="Fibonacci · Bí quyết vàng PTKT: 9,86tr"><span>Bí quyết vàng PTKT</span><span class="pt-t"><span class="pt" style="left:16.43%"></span></span><span class="v">9,86tr</span></div><div class="pr sub g3" title="Fibonacci · Forex liên thị trường: 45tr"><span>Forex liên thị trường</span><span class="pt-t"><span class="pt" style="left:75.00%"></span></span><span class="v">45tr</span></div><div class="pr br g3"><span><b>Da Vinci</b></span><span class="pt-t"><span class="span" style="left:20.00%;width:80.00%"></span></span><span class="v muted">12–60tr</span></div><div class="pr sub g3" title="Da Vinci · Xu hướng 1: 12tr"><span>Xu hướng 1</span><span class="pt-t"><span class="pt" style="left:20.00%"></span></span><span class="v">12tr</span></div><div class="pr sub g3" title="Da Vinci · Xu hướng 2: 17tr"><span>Xu hướng 2</span><span class="pt-t"><span class="pt" style="left:28.33%"></span></span><span class="v">17tr</span></div><div class="pr sub g3" title="Da Vinci · Sóng 1: 30tr"><span>Sóng 1</span><span class="pt-t"><span class="pt" style="left:50.00%"></span></span><span class="v">30tr</span></div><div class="pr sub g3" title="Da Vinci · Sóng 2 / Chu kỳ: 60tr"><span>Sóng 2 / Chu kỳ</span><span class="pt-t"><span class="pt" style="left:100.00%"></span></span><span class="v">60tr</span></div><div class="pr g3" title="PTI, Tesef · Học offline kèm 1-1: 20–30tr"><span><b>PTI, Tesef</b> · Học offline kèm 1-1 <span class="muted small">· khảo sát</span></span><span class="pt-t"><span class="rg" style="left:33.33%;width:16.67%"></span></span><span class="v">20–30tr</span></div><div class="pr ghd g4"><span><span class="dot g4"></span>Đào tạo quản trị</span><span></span><span></span></div><div class="pr g4" title="HBR · Workshop nhân sự 2 ngày: 12,5tr"><span><b>HBR</b> · Workshop nhân sự 2 ngày</span><span class="pt-t"><span class="pt" style="left:20.83%"></span></span><span class="v">12,5tr</span></div><div class="pr br g4"><span><b>PACE</b></span><span class="pt-t"><span class="span" style="left:30.83%;width:60.83%"></span></span><span class="v muted">18,5–55tr</span></div><div class="pr sub g4" title="PACE · Giám đốc marketing, 26 buổi: 18,5tr"><span>Giám đốc marketing, 26 buổi</span><span class="pt-t"><span class="pt" style="left:30.83%"></span></span><span class="v">18,5tr</span></div><div class="pr sub g4" title="PACE · Digital marketing quốc tế: 55tr"><span>Digital marketing quốc tế</span><span class="pt-t"><span class="pt" style="left:91.67%"></span></span><span class="v">55tr</span></div><div class="pr ghd g5"><span><span class="dot g5"></span>Forex, vàng, lừa đảo</span><span></span><span></span></div><div class="pr g5" title="ATFX · Khoá giao dịch: 0tr"><span><b>ATFX</b> · Khoá giao dịch <span class="muted small">· "không mất học phí"</span></span><span class="pt-t"><span class="pt" style="left:0.00%"></span></span><span class="v">0tr</span></div></div></div>
+<p class="read">Thị trường có 2 tầng: <b>0đ làm mồi</b> (học thử, khoá CTCK, webinar forex) và <b>khoá trả phí từ 6 triệu trở lên</b>. Khoá chứng chỉ 20–50 triệu, chưa gồm lệ phí thi (CFA Level 1 năm 2026: 1.140–1.490 USD). Khoá đầu tư CK có giá công bố rẻ nhất là 6,2 triệu. Rất ít brand ghi giá trong QC.</p></div></section><section class="sl " id="a11"><header class="sl-h"><span class="kick">Phần A · Thị trường</span><h2>Thị trường nói gì: 7 điểm</h2><p class="take">Thị trường là của khoá chứng chỉ; sinh viên, người mới tốt nghiệp ít được nói tới; khoảng giá 1–5 triệu trống.</p></header><div class="sl-b"><ol class="recap">
+<li><b>Nhóm chứng chỉ chiếm 55% thị trường, SAPP 37%.</b> Họ bán con đường nghề (Big4, tài chính doanh nghiệp) bằng chứng chỉ quốc tế dài, đắt. <a href="#a2">A2</a> <a href="#a3">A3</a></li>
+<li><b>Người mua được kéo bằng mồi miễn phí.</b> 56% mẫu nhóm chứng chỉ có tư vấn lộ trình, học thử hoặc tài liệu trước khi bán. <a href="#a4">A4</a></li>
+<li><b>Thông điệp đi theo tệp.</b> Với người đi làm, sinh viên: sự nghiệp, thu nhập (39%). Với nhà đầu tư: phương pháp (64%) và uy tín người dạy. <a href="#a4">A4</a></li>
+<li><b>Chốt chủ yếu bằng LDP có form, Messenger đứng thứ hai.</b> Nhóm chứng chỉ chạy đủ 3 tầng phễu; đầu tư CK, quản trị, forex dồn vào chuyển đổi. <a href="#a5">A5</a></li>
+<li><b>Sinh viên và người mới tốt nghiệp ít được nói tới</b> (12% mẫu, gần như chỉ SAPP). Nhà đầu tư thì đông (27%) và lẫn forex, lừa đảo. <a href="#a6">A6</a></li>
+<li><b>Giá chia 2 tầng: 0đ làm mồi và khoá từ 6 triệu trở lên.</b> Khoảng 1–5 triệu gần như trống. <a href="#a10">A10</a></li>
+<li><b>Chưa thấy khoá nào dạy nghề cụ thể trong CTCK</b> (chuyên viên phân tích, tư vấn) do người đang làm nghề dạy. Đúng trong 47 page đã theo dõi; chưa xét chương trình thực tập miễn phí của CTCK lớn. <a href="#a3">A3</a></li>
+</ol></div></section><section class="sl " id="b1"><header class="sl-h"><span class="kick">Phần B · Phân tích, đề xuất</span><h2>SWOT của Thực Tập Số</h2><p class="take">Mạnh: đúng nghề CTCK, rẻ, ngắn. Yếu: chưa có học viên, chưa có mồi miễn phí. Cơ hội: tệp sinh viên ít cạnh tranh.</p></header><div class="sl-b"><div class="cols c32">
+<div><div class="swot"><div class="sw S"><h3><span class="swl">S</span>Điểm mạnh <span class="muted small">· bên trong</span></h3><ul><li>Dạy <b>đúng nghề trong CTCK</b> (phân tích, tư vấn), người đang làm nghề dạy. Thị trường chưa thấy khoá như vậy. <a class="vs" href="#a11">A11.7</a></li><li><b>Rẻ và ngắn</b>: 1,5 triệu, 2–3 tháng, học online ngay; nằm đúng khoảng giá 1–5 triệu đang trống. <a class="vs" href="#a10">A10</a></li><li>Học xong có <b>sản phẩm đưa vào CV</b>: báo cáo phân tích tự viết, giao dịch demo.</li><li>Thương hiệu CTCK thật, khác KOL và forex. <a class="vs" href="#a6">A6</a></li></ul></div><div class="sw W"><h3><span class="swl">W</span>Điểm yếu <span class="muted small">· bên trong</span></h3><ul><li><b>Chưa có học viên</b>, chưa có đánh giá: không dùng được góc "thành tích học viên". <a class="vs" href="#a4">A4</a></li><li>Chỉ có chứng nhận hoàn thành chương trình, không phải chứng chỉ quốc tế. <a class="vs" href="#a3">A3</a></li><li><b>Chưa có mồi miễn phí</b>, trong khi 56% mẫu nhóm chứng chỉ có mồi. <a class="vs" href="#a4">A4</a></li><li>Không khai giảng, ưu đãi không hạn: thiếu lý do mua ngay.</li><li>LDP còn lỗi: phần đánh giá trống, lẫn tên thương hiệu.</li></ul></div><div class="sw O"><h3><span class="swl">O</span>Cơ hội <span class="muted small">· bên ngoài</span></h3><ul><li><b>Tệp sinh viên ít cạnh tranh</b>: 12% mẫu, 85% là SAPP. Tệp mới tốt nghiệp gần như trống. <a class="vs" href="#a6">A6</a></li><li>Góc <b>sự nghiệp</b> đã chạy được với tệp này (39% mẫu chứng chỉ), nhưng chỉ mới nói Big4, kế kiểm. <a class="vs" href="#a4">A4</a></li><li>Mùa tuyển thực tập hè (tháng 3–5): lý do mua ngay thật, không cần hạn giả.</li><li>CTCK đang dùng đào tạo để kéo mở tài khoản: hướng đi sau TTS. <a class="vs" href="#a2">A2</a></li></ul></div><div class="sw T"><h3><span class="swl">T</span>Thách thức <span class="muted small">· bên ngoài</span></h3><ul><li><b>SAPP lớn</b> (37% thị trường, 73% mẫu mới 14 ngày) và đã nói tới "CV phòng phân tích". <a class="vs" href="#a3">A3</a></li><li>CTCK lớn có chương trình thực tập miễn phí (chưa kiểm tra).</li><li>Giá rẻ dễ bị nghi "có thật không". <a class="vs" href="#a10">A10</a></li><li>QC "học đầu tư" lẫn forex, lừa đảo (37% tệp nhà đầu tư): người xem cảnh giác. <a class="vs" href="#a6">A6</a></li><li>Sinh viên ít tiền; mùa thi và Tết làm chậm.</li></ul></div></div><p class="muted small">Nhãn A… = slide bằng chứng ở phần thị trường.</p></div>
+<div><h3>Từ SWOT ra hướng làm</h3>
+<div class="tows"><div class="tw"><b class="twk">S+O</b><span class="twt">Tấn công</span><p>Chạy tệp 1, 2 bằng góc <b>nghề trong CTCK</b> và giá 1,5 triệu. <a href="#b2">→ B2</a></p></div><div class="tw"><b class="twk">W+O</b><span class="twt">Bù điểm yếu</span><p>Thêm <b>mồi miễn phí</b> (trắc nghiệm, học thử 1 bài); dùng <b>mùa thực tập</b> làm lý do mua ngay. <a href="#b3">→ B3</a></p></div><div class="tw"><b class="twk">S+T</b><span class="twt">Né đối đầu</span><p>Nói là <b>bổ trợ</b> cho CFA/ACCA, không thay thế. Nêu rõ thương hiệu CTCK. <a href="#b3">→ B3</a></p></div><div class="tw"><b class="twk">W+T</b><span class="twt">Phòng thủ</span><p>Không hạn giả, không hứa việc làm hay lợi nhuận. Mời 5–10 học viên đầu để có đánh giá thật. <a href="#c7">→ C7</a></p></div></div>
+</div></div></div></section><section class="sl " id="b2"><header class="sl-h"><span class="kick">Phần B · Phân tích, đề xuất</span><h2>Đề xuất tệp khách hàng</h2><p class="take">Chạy tệp 1 sinh viên và tệp 2 mới tốt nghiệp: đúng sản phẩm, ít cạnh tranh (12% mẫu QC). Tệp 3, 4 để sau.</p></header><div class="sl-b"><div class="cols c32">
+<div><table class="aud tep"><tr><th>Tệp</th><th>Nhu cầu</th><th class="num">Cạnh tranh trên QC</th><th>Hợp với TTS</th><th>Đề xuất</th></tr><tr class="now"><td><b>Tệp 1 · Sinh viên năm 2–4 khối kinh tế</b><br><span class="muted small">19–23 tuổi</span></td><td class="small">Sắp ra trường, CV trống; chưa biết chọn Phân tích hay Tư vấn</td><td class="num"><b>33</b> mẫu<br><span class="muted">12%</span></td><td class="small">Cao: đúng người TTS dạy</td><td><span class="tagrel direct">Chạy ngay</span><br><span class="muted small">SWOT: S1 S3 · O1 O3</span></td></tr><tr class="now"><td><b>Tệp 2 · Mới tốt nghiệp, trái ngành</b><br><span class="muted small">22–27 tuổi</span></td><td class="small">Tìm việc ngành chứng khoán nhưng thiếu kinh nghiệm</td><td class="num"><b>1</b> mẫu<br><span class="muted"><1%</span></td><td class="small">Cao</td><td><span class="tagrel direct">Chạy ngay</span><br><span class="muted small">SWOT: S1 S2 · O1</span></td></tr><tr class="later"><td><b>Tệp 3 · Người đi làm</b><br><span class="muted small">25–40 tuổi</span></td><td class="small">Cần kỹ năng Excel, tài chính cá nhân</td><td class="num"><b>28</b> mẫu<br><span class="muted">10%</span></td><td class="small">Thấp với TTS; hợp khoá Excel</td><td><span class="tagrel ">Giai đoạn 2 (Excel), nghiên cứu thêm</span></td></tr><tr class="later"><td><b>Tệp 4a · Người mới đầu tư (F0)</b><br><span class="muted small">22–40 tuổi</span></td><td class="small">Muốn biết bắt đầu đầu tư thế nào</td><td class="num"><b>22</b> mẫu<br><span class="muted">8%</span></td><td class="small">Thấp: TTS là khoá nghề, không phải khoá đầu tư</td><td><span class="tagrel ">Giai đoạn 3, cần khoá riêng</span><br><span class="muted small">SWOT: T4</span></td></tr><tr class="later"><td><b>Tệp 4b · Nhà đầu tư đang giao dịch</b><br><span class="muted small">25–50 tuổi</span></td><td class="small">Muốn có phương pháp, bớt thua lỗ</td><td class="num"><b>54</b> mẫu<br><span class="muted">19%</span></td><td class="small">Thấp</td><td><span class="tagrel ">Giai đoạn 3, cần khoá riêng</span><br><span class="muted small">SWOT: T4</span></td></tr></table></div>
+<div class="why-box"><h3>Vì sao chọn tệp 1 và 2</h3>
+<ol class="tight">
+<li><b>Đúng sản phẩm.</b> TTS là khoá vào nghề: người cần là sinh viên sắp ra trường và người mới tìm việc. (S1, S3)</li>
+<li><b>Ít cạnh tranh.</b> Hai tệp cộng lại 12% mẫu QC, gần như chỉ SAPP, và SAPP bán chứng chỉ 20–50 triệu. (O1)</li>
+<li><b>Vừa túi tiền.</b> 1,5 triệu nằm trong khoảng giá đang trống. (S2)</li>
+<li><b>Có lý do mua ngay thật.</b> Mùa tuyển thực tập hè. (O3)</li>
+</ol>
+<h3>Vì sao chưa chạy tệp 3, 4</h3>
+<p class="small">Tệp 4 đông (27%) và lẫn forex (37%), TCS chưa có khoá cho nhà đầu tư. Tệp 3 hợp với khoá Excel hơn TTS, cần nghiên cứu riêng.</p>
+<h3>Dựng tệp trên Ads Manager</h3>
+<p class="small">Gộp tệp 1 + 2 trong tuần 1–2 để đủ dữ liệu cho Meta học; tách từ tuần 3 nếu đủ ngân sách. Advantage+ audience, sở thích gợi ý: chứng khoán, CFA, tài chính, ngân hàng, tuyển dụng. Remarketing 30 ngày: xem ≥ 50% video, vào LDP chưa gửi form.</p>
+</div></div></div></section><section class="sl " id="b3"><header class="sl-h"><span class="kick">Phần B · Phân tích, đề xuất</span><h2>Đề xuất nội dung triển khai</h2><p class="take">6 góc thử ở vòng 1, mồi trắc nghiệm và học thử, 2 đích đến. Không hạn giả, không hứa việc làm.</p></header><div class="sl-b"><div class="cols c2">
+<div><h3>6 góc thử ở vòng 1 (tuần 1–2)</h3><table class="compact goc"><tr><th>Mã</th><th>Góc</th><th>Thị trường đang làm</th><th>SWOT</th><th>Tệp</th></tr><tr><td><b>G1</b></td><td>Số liệu: sinh viên tài chính khó tìm việc</td><td class="small">Sự nghiệp, thu nhập: 39% mẫu chứng chỉ</td><td class="small">O2</td><td class="small">Tệp 1</td></tr><tr><td><b>G2</b></td><td>Không biết bắt đầu từ đâu, học được cả ở tỉnh</td><td class="small">Người mới: 41% đầu tư CK, 16% chứng chỉ</td><td class="small">S2</td><td class="small">Tệp 1</td></tr><tr><td><b>G3</b></td><td>Học từ người đang làm nghề</td><td class="small">Uy tín người dạy: 46% đầu tư CK</td><td class="small">S1 S4</td><td class="small">Tệp 1 + 2</td></tr><tr><td><b>G4</b></td><td>Thêm một dòng kinh nghiệm thực tế vào CV</td><td class="small">SAPP nói "CV", "intern" với sinh viên</td><td class="small">S3 O2</td><td class="small">Tệp 1</td></tr><tr><td><b>G5</b></td><td>Nhà phân tích hay Nhà tư vấn</td><td class="small">Chưa thấy mẫu nào</td><td class="small">S1</td><td class="small">Tệp 2</td></tr><tr><td><b>G6</b></td><td>Kiến thức đại học đã đủ chưa</td><td class="small">SAPP: "CFA có bắt buộc không?"</td><td class="small">T1 → bổ trợ</td><td class="small">Tệp 1</td></tr></table>
+<p class="small">Vòng 1 thử góc; vòng 2 thử hook của 2 góc thắng; vòng 3 thử định dạng. Mỗi vòng chỉ đổi 1 biến. Asset lấy từ bộ xlsx TTS.</p>
+<h3>Không làm</h3>
+<ul class="tight small"><li>Hạn giả, "chỉ còn N suất" (forex dùng cho 21% mẫu). Không hứa việc làm.</li>
+<li>Không gọi là "chứng chỉ": gọi là "chứng nhận hoàn thành chương trình".</li></ul></div>
+<div><h3>Mồi, đích đến, định dạng</h3>
+<table class="compact"><tr><th></th><th>Thị trường</th><th>Thực Tập Số làm</th></tr>
+<tr><th>Mồi</th><td class="small">Chứng chỉ: tư vấn lộ trình 29%, học thử 21%, tài liệu 11%</td>
+<td>Trắc nghiệm "hợp Nhà phân tích hay Nhà tư vấn" trên LDP; học thử 1 bài; tài khoản demo 2 tỷ ảo. (W3)</td></tr>
+<tr><th>Đích đến</th><td class="small">LDP có form 44%, Messenger 28% (chứng chỉ)</td>
+<td>Thử 2 đường: LDP có form (CSKH gọi) và trang khoá học (tự thanh toán). Hỏi đáp dày ở cả hai. (C2)</td></tr>
+<tr><th>Định dạng</th><td class="small">Chứng chỉ: video 28%, trung vị 92 giây</td>
+<td>Video dọc 60–90 giây cắt từ Sale kit; ảnh đơn và chuỗi ảnh để thử ở vòng 3.</td></tr>
+<tr><th>Lý do mua ngay</th><td class="small">Hạn chót, giới hạn suất</td><td>Mùa thực tập hè; ưu đãi không thời hạn (nhóm bạn cùng trường, combo 2 lộ trình). (O3)</td></tr>
+<tr><th>Tệp ấm</th><td class="small">Chứng chỉ có nội dung cân nhắc (44%)</td><td>Mentor trả lời câu hỏi, xem bên trong nền tảng, gỡ lý do trì hoãn. Câu chuyện học viên để sau. (W1)</td></tr>
+</table>
+<p class="small">Chi tiết: <a href="noi-dung-chuyen-doi.md">noi-dung-chuyen-doi.md</a> · <a href="ke-hoach-facebook-ads.md">ke-hoach-facebook-ads.md</a> mục 3</p></div>
+</div></div></section><section class="sl " id="c1"><header class="sl-h"><span class="kick">Phần C · Kế hoạch, ngân sách</span><h2>Lộ trình Tài Chính Số và hạ tầng dùng chung</h2><p class="take">Chạy TTS trước; Excel và tệp F0 mở khi đủ điều kiện. Hạ tầng đo lường dựng 1 lần cho cả TCS.</p></header><div class="sl-b"><div class="phase">
+<div class="box now"><span class="tagrel direct">đang làm</span><h3>Giai đoạn 1 · Thực Tập Số</h3><p>Nhà phân tích, Nhà tư vấn · 1,5tr<br>Tệp 1 sinh viên, tệp 2 mới tốt nghiệp</p><p class="muted small">Mở rộng khi: CAC ≤ 750k ổn định 2 tuần.</p></div>
+<div class="box"><h3>Giai đoạn 2 · Excel 500k</h3><p>Tệp 3: dân văn phòng, nhân sự, ngân hàng</p><p class="muted small">Mở khi: nghiên cứu tệp xong. Giá 500k thì CAC hoà vốn thấp hơn nhiều, phải tính lại C3.</p></div>
+<div class="box"><h3>Giai đoạn 3 · Khoá mới, tệp F0</h3><p>Ngân hàng, kế toán, quản lý quỹ; tệp 4</p><p class="muted small">Mở khi: có sản phẩm và có giá trị tài khoản thật.</p></div>
+</div>
+<h3>Hạ tầng dùng chung (dựng 1 lần cho cả TCS)</h3>
+<table class="compact">
+<tr><th>Đích đến</th><td>LDP có form ở màn đầu và cuối, hỏi đáp (giá, lịch, mentor, chứng nhận, hoàn tiền), trang cảm ơn riêng. Trang khoá học có nút mua, thanh toán online (đã có).</td></tr>
+<tr><th>Đo lường</th><td>Pixel + Conversions API qua GTM, chung <code>event_id</code>. Sự kiện: ViewContent · <b>Lead</b> (gửi form LDP) · <b>InitiateCheckout</b> (bấm mua) · <b>Purchase</b> kèm giá trị đơn (đã có trên trang khoá học).</td></tr>
+<tr><th>CRM</th><td>Lead LDP và đơn mua về 1 bảng. Trạng thái: Mới → Đã liên hệ → Đủ chuẩn → Gửi link thanh toán → Đã thanh toán / Mất. Cột sản phẩm, UTM, đường (LDP / trang khoá học), mở TK DSC.</td></tr>
+<tr><th>Đặt tên</th><td><code>TCS_[SP]_[Tệp]_[Đích]_[Góc]_[Định dạng]_[Hook]_[Ngày]</code>, ví dụ <code>TCS_TTS_AB_LDP_G1_Vid_HA_1612</code>. Dùng luôn cho UTM.</td></tr>
+<tr><th>Báo cáo tuần</th><td>Theo QC và theo đường: chi tiêu → lượt vào → lead hoặc bấm mua → học viên → CAC.</td></tr>
+</table></div></section><section class="sl " id="c2"><header class="sl-h"><span class="kick">Phần C · Kế hoạch, ngân sách</span><h2>Thực Tập Số: thử song song LDP và trang khoá học</h2><p class="take">Cùng bộ QC, 2 đích đến. Sau 2 tuần dồn tiền cho đường có CAC thấp hơn.</p></header><div class="sl-b"><div class="cols c2">
+<div>
+<h3>Đường ①: về LDP, CSKH gọi chốt</h3><div class="flow"><div class="st"><b>10tr</b><span>quảng cáo</span></div><div class="ar">÷ 4.000đ</div><div class="st"><b>2.500</b><span>lượt vào LDP</span></div><div class="ar">× 5%</div><div class="st"><b>125</b><span>lead · CPL 80k</span></div><div class="ar">× 8%</div><div class="st end"><b>10</b><span>học viên · CAC 1tr</span></div></div>
+<p class="small">+ Giữ được SĐT người chưa mua, CSKH tư vấn được. − Tốn giờ CSKH, chậm hơn, phụ thuộc tốc độ gọi.</p>
+<h3>Đường ②: về trang khoá học, tự thanh toán</h3><div class="flow"><div class="st"><b>10tr</b><span>quảng cáo</span></div><div class="ar">÷ 4.000đ</div><div class="st"><b>2.500</b><span>lượt vào trang khoá học</span></div><div class="ar">× 0,4%</div><div class="st end"><b>10</b><span>học viên · CAC 1tr</span></div></div>
+<p class="small">+ Không tốn giờ CSKH, đo thẳng doanh thu từng QC. − Mất người chưa mua (chỉ còn remarketing); Meta khó tối ưu cho lượt mua vì ít.</p>
+<p class="muted small">Kịch bản cơ sở, giả định. Hai đường cho cùng CAC ≈ 1tr, nên chỉ chạy thật mới biết đường nào rẻ hơn.</p>
+</div>
+<div>
+<h3>Cấu trúc chiến dịch</h3>
+<table class="compact">
+<tr><th>Tuần 1–2<br><span class="muted">thử</span></th><td><b>CD1 Prospecting</b> · tệp 1+2 gộp, 19–27 tuổi, cùng bộ QC 6 góc<br>
+· Nhóm <b>LDP</b>: tối ưu Lead · 600k/ngày<br>
+· Nhóm <b>Trang khoá học</b>: tối ưu InitiateCheckout (lượt mua quá ít để Meta học) · 600k/ngày<br>
+<b>CD2 Remarketing</b> · đã vào LDP/trang, xem video ≥ 50%, chưa mua · về trang khoá học · 200k/ngày</td></tr>
+<tr><th>Tuần 3–4<br><span class="muted">dồn</span></th><td>Dồn tiền cho đường có CAC thấp hơn. Tách nhóm tệp 1 (19–23) và tệp 2 (22–27) nếu đủ ngân sách. Vòng 2 thử hook, vòng 3 thử định dạng.</td></tr>
+</table>
+<p class="muted small">Vì sao mỗi nhóm ≥ 600k/ngày: Meta cần ~50 sự kiện/tuần mỗi nhóm để học. CPL cơ sở 80k × 50 ÷ 7 ≈ 571k/ngày. Tối ưu cho lượt mua thì cần ~50 lượt mua/tuần ≈ 37,5 triệu/tuần mỗi nhóm: quá sức, nên tối ưu cho bước bấm mua.</p>
+<h3>Nội dung</h3>
+<ul class="tight small">
+<li><b>Tệp lạnh</b>: asset cắt từ video Sale kit TTS, vòng 1 thử 6 góc. Nút "Đăng ký" (LDP) hoặc "Mua ngay" (trang khoá học).</li>
+<li><b>Tệp ấm</b>: mentor trả lời câu hỏi, xem bên trong nền tảng, gỡ lý do trì hoãn, mùa thực tập.</li>
+<li><b>Sửa trước khi chạy</b>: "chứng chỉ" → "chứng nhận hoàn thành chương trình"; bỏ câu gần hứa việc làm; kiểm nguồn số liệu.</li>
+</ul>
+<p class="small">Chi tiết: <a href="ke-hoach-facebook-ads.md">ke-hoach-facebook-ads.md</a> · <a href="noi-dung-chuyen-doi.md">noi-dung-chuyen-doi.md</a></p>
+</div></div></div></section><section class="sl " id="c3"><header class="sl-h"><span class="kick">Phần C · Kế hoạch, ngân sách</span><h2>Bước 1 · Mỗi học viên được tốn bao nhiêu tiền QC</h2><p class="take">Hoà vốn 1,475tr/học viên cho cả 2 đường (chưa tính lương CSKH, mentor). Mục tiêu 750k.</p></header><div class="sl-b"><div class="cols c2 bigc">
+<div><h3>Một học viên mang về bao nhiêu (cả 2 đường như nhau)</h3><div class="wf big"><div class="hb-row tot" title="Học phí: 1.500.000đ"><span class="hb-l">Học phí</span><span class="hb-t"><i style="left:0.00%;width:100.00%"></i></span><span class="hb-v">1.500.000đ</span></div><div class="hb-row cost" title="− Phí thanh toán: -25.000đ"><span class="hb-l">− Phí thanh toán</span><span class="hb-t"><i style="left:98.33%;width:1.67%"></i></span><span class="hb-v">-25.000đ</span></div><div class="hb-row sub" title="= Hoà vốn: tối đa cho QC: 1.475.000đ"><span class="hb-l">= Hoà vốn: tối đa cho QC</span><span class="hb-t"><i style="left:0.00%;width:98.33%"></i></span><span class="hb-v">1.475.000đ</span></div><div class="hb-row ads" title="− QC (mục tiêu): -750.000đ"><span class="hb-l">− QC (mục tiêu)</span><span class="hb-t"><i style="left:48.33%;width:50.00%"></i></span><span class="hb-v">-750.000đ</span></div><div class="hb-row win" title="= Còn lại mỗi học viên: 725.000đ"><span class="hb-l">= Còn lại mỗi học viên</span><span class="hb-t"><i style="left:0.00%;width:48.33%"></i></span><span class="hb-v">+725.000đ</span></div></div>
+<table class="compact why big">
+<tr><th>Phí thanh toán 25k</th><td>Cổng thanh toán, ví thường thu 1–2%; lấy ≈ 1,7%. <span class="tag try">giả định</span></td></tr>
+<tr><th>Mục tiêu 750k</th><td>= 50% học phí. Phần còn lại 725k/học viên để trả chi phí nhân sự, sản xuất, VAT.</td></tr>
+<tr><th>Chưa tính</th><td><b>CSKH</b> (nhận lead, xử lý) và <b>mentor chấm bài</b> là nhân viên công ty, lương cố định, chưa có số. Không có hoa hồng sale. Nếu học phí đã gồm VAT 10% thì hoà vốn giảm ≈ 136k.</td></tr>
+</table></div>
+<div><h3>CAC rơi vào đâu thì làm gì</h3>
+<div class="pathcol"><h4><span class="pth">①</span>Về LDP, CSKH gọi chốt</h4><div class="cz"><div class="cz-bar"><span class="cz-z good" style="left:0.00%;width:37.50%">✓ Tăng</span><span class="cz-z warn" style="left:37.50%;width:36.25%">! Giữ</span><span class="cz-z bad" style="left:73.75%;width:26.25%">✕ Lỗ, dừng</span></div><div class="cz-ticks"><em style="left:0">0</em><em style="left:37.50%">750k</em><em style="left:73.75%">1,475tr</em><em style="left:100%">2tr</em></div><div class="cz-marks"><span class="cz-m" style="left:15.62%" title="Tốt: CAC 312k"><b>Tốt 312k</b></span><span class="cz-m" style="left:50.00%" title="Cơ sở: CAC 1tr"><b>Cơ sở 1tr</b></span><span class="cz-m" style="left:100.00%" title="Xấu: CAC 3,333tr"><b>Xấu 3,333tr →</b></span></div></div></div>
+<div class="pathcol"><h4><span class="pth">②</span>Về trang khoá học, tự mua</h4><div class="cz"><div class="cz-bar"><span class="cz-z good" style="left:0.00%;width:37.50%">✓ Tăng</span><span class="cz-z warn" style="left:37.50%;width:36.25%">! Giữ</span><span class="cz-z bad" style="left:73.75%;width:26.25%">✕ Lỗ, dừng</span></div><div class="cz-ticks"><em style="left:0">0</em><em style="left:37.50%">750k</em><em style="left:73.75%">1,475tr</em><em style="left:100%">2tr</em></div><div class="cz-marks"><span class="cz-m" style="left:18.75%" title="Tốt: CAC 375k"><b>Tốt 375k</b></span><span class="cz-m" style="left:50.00%" title="Cơ sở: CAC 1tr"><b>Cơ sở 1tr</b></span><span class="cz-m" style="left:100.00%" title="Xấu: CAC 2tr"><b>Xấu 2tr</b></span></div></div></div>
+<p class="read">Hai đường có cùng mức hoà vốn 1,475tr, vì không có hoa hồng sale. Khác nhau chỉ ở CAC: đường ① tốn thêm giờ CSKH, đổi lại giữ được SĐT người chưa mua.</p></div>
+</div></div></section><section class="sl " id="c4"><header class="sl-h"><span class="kick">Phần C · Kế hoạch, ngân sách</span><h2>Bước 2 · CAC thật phụ thuộc vào vài tỉ lệ</h2><p class="take">Kịch bản cơ sở cả hai đường ≈ 1tr/học viên: có lãi nhưng mỏng. Để về mục tiêu 750k: CPL 80k cần chốt ≥ 10,7%, hoặc trang khoá học bán được ≥ 0,53%.</p></header><div class="sl-b"><div class="formula"><span><b>CAC ①</b> = CPC ÷ tỉ lệ để lại thông tin trên LDP ÷ tỉ lệ chốt</span><span><b>CAC ②</b> = CPC ÷ tỉ lệ mua trên trang khoá học</span></div>
+<h3>3 kịch bản (lãi/lỗ mỗi học viên)</h3><table class="compact sc"><tr><th>Kịch bản</th><th class="num">CPC</th><th class="num">LDP: để lại TT</th><th class="num">CPL</th><th class="num">Chốt</th><th class="num">CAC ①</th><th class="num">Lãi ①</th><th class="num">Trang: mua</th><th class="num">CAC ②</th><th class="num">Lãi ②</th></tr><tr><td><b>Xấu</b></td><td class="num">5.000đ</td><td class="num">3%</td><td class="num">167k</td><td class="num">5%</td><td class="num"><b>3,333tr</b></td><td class="num neg">✕ −1,858tr</td><td class="num">0,25%</td><td class="num"><b>2tr</b></td><td class="num neg">✕ −525k</td></tr><tr><td><b>Cơ sở</b></td><td class="num">4.000đ</td><td class="num">5%</td><td class="num">80k</td><td class="num">8%</td><td class="num"><b>1tr</b></td><td class="num pos">+475k</td><td class="num">0,4%</td><td class="num"><b>1tr</b></td><td class="num pos">+475k</td></tr><tr><td><b>Tốt</b></td><td class="num">3.000đ</td><td class="num">8%</td><td class="num">38k</td><td class="num">12%</td><td class="num"><b>312k</b></td><td class="num pos">+1,163tr</td><td class="num">0,8%</td><td class="num"><b>375k</b></td><td class="num pos">+1,1tr</td></tr></table><p class="read">Lãi ở đây = học phí − phí thanh toán − CAC, chưa trừ lương CSKH, mentor. Hai đường cùng mức hoà vốn, nên đường nào CAC thấp hơn thì lãi hơn.</p>
+<div class="cols c2 bigc">
+<div><h3>① Lãi/lỗ mỗi học viên theo CPL và tỉ lệ chốt</h3><table class="heat"><tr><th>CPL ↓ chốt →</th><th class="num">5%</th><th class="num">8%</th><th class="num">10%</th><th class="num">12%</th><th class="num">15%</th></tr><tr><th>40k</th><td class="num" style="background:rgba(var(--pos-rgb),0.49)" title="CAC 800k">+675k</td><td class="num" style="background:rgba(var(--pos-rgb),0.63)" title="CAC 500k">+975k</td><td class="num" style="background:rgba(var(--pos-rgb),0.63)" title="CAC 400k">+1,075tr</td><td class="num" style="background:rgba(var(--pos-rgb),0.63)" title="CAC 333k">+1,142tr</td><td class="num" style="background:rgba(var(--pos-rgb),0.63)" title="CAC 267k">+1,208tr</td></tr><tr><th>60k</th><td class="num" style="background:rgba(var(--pos-rgb),0.25)" title="CAC 1,2tr">+275k</td><td class="num" style="background:rgba(var(--pos-rgb),0.52)" title="CAC 750k">+725k</td><td class="num" style="background:rgba(var(--pos-rgb),0.61)" title="CAC 600k">+875k</td><td class="num" style="background:rgba(var(--pos-rgb),0.63)" title="CAC 500k">+975k</td><td class="num" style="background:rgba(var(--pos-rgb),0.63)" title="CAC 400k">+1,075tr</td></tr><tr><th>80k</th><td class="num" style="background:rgba(var(--neg-rgb),0.16)" title="CAC 1,6tr">✕ −125k</td><td class="num base" style="background:rgba(var(--pos-rgb),0.37)" title="CAC 1tr">+475k</td><td class="num" style="background:rgba(var(--pos-rgb),0.49)" title="CAC 800k">+675k</td><td class="num" style="background:rgba(var(--pos-rgb),0.57)" title="CAC 667k">+808k</td><td class="num" style="background:rgba(var(--pos-rgb),0.63)" title="CAC 533k">+942k</td></tr><tr><th>100k</th><td class="num" style="background:rgba(var(--neg-rgb),0.40)" title="CAC 2tr">✕ −525k</td><td class="num" style="background:rgba(var(--pos-rgb),0.22)" title="CAC 1,25tr">+225k</td><td class="num" style="background:rgba(var(--pos-rgb),0.37)" title="CAC 1tr">+475k</td><td class="num" style="background:rgba(var(--pos-rgb),0.47)" title="CAC 833k">+642k</td><td class="num" style="background:rgba(var(--pos-rgb),0.57)" title="CAC 667k">+808k</td></tr><tr><th>120k</th><td class="num" style="background:rgba(var(--neg-rgb),0.63)" title="CAC 2,4tr">✕ −925k</td><td class="num" style="background:rgba(var(--neg-rgb),0.10)" title="CAC 1,5tr">✕ −25k</td><td class="num" style="background:rgba(var(--pos-rgb),0.25)" title="CAC 1,2tr">+275k</td><td class="num" style="background:rgba(var(--pos-rgb),0.37)" title="CAC 1tr">+475k</td><td class="num" style="background:rgba(var(--pos-rgb),0.49)" title="CAC 800k">+675k</td></tr><tr><th>160k</th><td class="num" style="background:rgba(var(--neg-rgb),0.63)" title="CAC 3,2tr">✕ −1,725tr</td><td class="num" style="background:rgba(var(--neg-rgb),0.40)" title="CAC 2tr">✕ −525k</td><td class="num" style="background:rgba(var(--neg-rgb),0.16)" title="CAC 1,6tr">✕ −125k</td><td class="num" style="background:rgba(var(--pos-rgb),0.17)" title="CAC 1,333tr">+142k</td><td class="num" style="background:rgba(var(--pos-rgb),0.33)" title="CAC 1,067tr">+408k</td></tr></table>
+<p class="read">CPL càng cao thì CSKH phải chốt càng giỏi. Ô viền đậm = kịch bản cơ sở.</p></div>
+<div><h3>② Lãi/lỗ mỗi học viên theo tỉ lệ mua (CPC 4.000đ)</h3><table class="heat"><tr><th>Tỉ lệ mua →</th><th class="num">0,2%</th><th class="num">0,3%</th><th class="num">0,4%</th><th class="num">0,5%</th><th class="num">0,6%</th><th class="num">0,8%</th><th class="num">1,0%</th></tr><tr><th>CAC</th><td class="num">2tr</td><td class="num">1,333tr</td><td class="num">1tr</td><td class="num">800k</td><td class="num">667k</td><td class="num">500k</td><td class="num">400k</td></tr><tr><th>Lãi/lỗ</th><td class="num" style="background:rgba(var(--neg-rgb),0.40)" title="CAC 2tr">✕ −525k</td><td class="num" style="background:rgba(var(--pos-rgb),0.17)" title="CAC 1,333tr">+142k</td><td class="num base" style="background:rgba(var(--pos-rgb),0.37)" title="CAC 1tr">+475k</td><td class="num" style="background:rgba(var(--pos-rgb),0.49)" title="CAC 800k">+675k</td><td class="num" style="background:rgba(var(--pos-rgb),0.57)" title="CAC 667k">+808k</td><td class="num" style="background:rgba(var(--pos-rgb),0.63)" title="CAC 500k">+975k</td><td class="num" style="background:rgba(var(--pos-rgb),0.63)" title="CAC 400k">+1,075tr</td></tr></table>
+<p class="read">Hoà vốn cần 0,27% (≈ 3 người mua / 1.000 lượt vào). Đạt mục tiêu cần 0,53% (≈ 5–6 / 1.000).</p>
+<p class="muted small">Ô viền đậm = kịch bản cơ sở. Tỉ lệ LDP: trang đích ngoài thường 1,5–4% (<a href="https://foundrycro.com/blog/facebook-ads-benchmarks-by-industry-2026/">Foundry CRO</a>), nên 5% đã cần LDP tốt. CPC và tỉ lệ mua chưa có nguồn, thay bằng số thật sau 3–7 ngày.</p></div>
+</div></div></section><section class="sl " id="c5"><header class="sl-h"><span class="kick">Phần C · Kế hoạch, ngân sách</span><h2>Bước 3 · Ba phương án ngân sách 4 tuần (16/12–12/01)</h2><p class="take">A ≈ 19,6tr · B ≈ 47,6tr (đề xuất) · C ≈ 68,6tr. Chỉ B, C so được 2 đường.</p></header><div class="sl-b"><div class="opts"><div class="opt"><h3>A · Tối thiểu</h3><span class="big">≈ 19,6 triệu</span>
+<span class="wk"><i style="flex:700000">tuần 1–2 · 9,8tr</i><i style="flex:700000" class="w34">tuần 3–4 · 9,8tr</i></span>
+<table class="compact"><tr><th>Mỗi ngày</th><td>700k/ngày suốt 4 tuần</td></tr><tr><th>Cấu trúc</th><td>1 nhóm lạnh (tệp 1+2) về LDP + remarketing. Thử 3–4 góc.</td></tr>
+<tr><th>Học viên</th><td>6 – 63 <span class="muted">(cơ sở 20)</span></td></tr>
+<tr><th>Cần để hoà vốn</th><td>≤ 13 học viên · mục tiêu 26</td></tr>
+<tr><th>Trả lời được</th><td>CAC của đường LDP, góc nào tốt.</td></tr><tr><th>Rủi ro</th><td>Không so được LDP với trang khoá học, không tách tệp.</td></tr></table></div><div class="opt rec"><h3>B · Đề xuất <span class="tagrel direct">đề xuất</span></h3><span class="big">≈ 47,6 triệu</span>
+<span class="wk"><i style="flex:1400000">tuần 1–2 · 19,6tr</i><i style="flex:2000000" class="w34">tuần 3–4 · 28tr</i></span>
+<table class="compact"><tr><th>Mỗi ngày</th><td>1,4tr/ngày tuần 1–2 · 2tr/ngày tuần 3–4</td></tr><tr><th>Cấu trúc</th><td>Tuần 1–2: cùng bộ QC, 1 nhóm về LDP, 1 nhóm về trang khoá học (600k mỗi nhóm) + remarketing 200k. Tuần 3–4: dồn cho đường thắng, tách tệp 1 và 2.</td></tr>
+<tr><th>Học viên</th><td>22 – 147 <span class="muted">(cơ sở 48)</span></td></tr>
+<tr><th>Cần để hoà vốn</th><td>≤ 32 học viên · mục tiêu 63</td></tr>
+<tr><th>Trả lời được</th><td>Đường nào rẻ hơn, góc nào thắng, CAC thật. Đủ số để xin ngân sách sau Tết.</td></tr><tr><th>Rủi ro</th><td>Kịch bản xấu vẫn lỗ; mốc 29/12 chặn lỗ.</td></tr></table></div><div class="opt"><h3>C · Mở rộng</h3><span class="big">≈ 68,6 triệu</span>
+<span class="wk"><i style="flex:1400000">tuần 1–2 · 19,6tr</i><i style="flex:3500000" class="w34">tuần 3–4 · 49tr</i></span>
+<table class="compact"><tr><th>Mỗi ngày</th><td>1,4tr/ngày tuần 1–2 · 3,5tr/ngày tuần 3–4</td></tr><tr><th>Cấu trúc</th><td>Như B; tuần 3–4 tăng mạnh cho đường và góc thắng.</td></tr>
+<tr><th>Học viên</th><td>32 – 214 <span class="muted">(cơ sở 69)</span></td></tr>
+<tr><th>Cần để hoà vốn</th><td>≤ 47 học viên · mục tiêu 91</td></tr>
+<tr><th>Trả lời được</th><td>Như B, và biết CAC có giữ được khi tăng chi.</td></tr><tr><th>Rủi ro</th><td>Phần tăng chỉ mở khi CAC ≤ 750k. CSKH và trang phải chịu được lượng khách gấp đôi.</td></tr></table></div></div>
+<p class="muted small">Học viên tính theo 3 kịch bản ở C4. Phương án B, C: tuần 1–2 chia đôi cho 2 đường, tuần 3–4 dồn cho đường lãi hơn. "Cần để hoà vốn" chưa tính lương CSKH, mentor. Chưa gồm chi phí sản xuất, CRM.</p></div></section><section class="sl " id="c6a"><header class="sl-h"><span class="kick">Phần C · Kế hoạch, ngân sách</span><h2>Bước 4 · Lãi/lỗ tính thế nào, chặn lỗ ra sao</h2><p class="take">Lãi/lỗ = học viên × 1,475tr − tiền QC. Chặn lỗ: 29/12 thấy CAC > 1,475tr thì không chi tiếp tuần 3–4, nên B lỗ tối đa ≈ 8tr.</p></header><div class="sl-b"><div class="cols c2 calcw">
+<div><h3>Cách tính: 3 phép chia, nhân, trừ</h3>
+<ol class="tight steps"><li><b>Học viên</b> = tiền QC ÷ CAC. CAC lấy từ kịch bản ở <a href="#c4">C4</a>.</li>
+<li><b>Thu về</b> = học viên × 1,475tr (học phí 1,5tr trừ phí thanh toán 25k).</li>
+<li><b>Lãi/lỗ</b> = thu về − tiền QC. Chưa trừ lương CSKH, mentor.</li></ol>
+<h3>Ví dụ: phương án B (47,6tr), kịch bản cơ sở</h3>
+<table class="calc"><tr><th>Giai đoạn</th><th>Đường</th><th class="r">① Tiền QC</th><th class="r">② CAC</th><th class="r">③ Học viên<br><small>= ① ÷ ②</small></th><th class="r">④ Thu về<br><small>= ③ × 1,475tr</small></th><th class="r">⑤ Lãi/lỗ<br><small>= ④ − ①</small></th></tr><tr><td>Tuần 1–2</td><td>LDP + CSKH</td><td class="r">9,8tr</td><td class="r">1tr</td><td class="r">9,8</td><td class="r">14,5tr</td><td class="r pos">+4,7tr</td></tr><tr><td>Tuần 1–2</td><td>Trang khoá học</td><td class="r">9,8tr</td><td class="r">1tr</td><td class="r">9,8</td><td class="r">14,5tr</td><td class="r pos">+4,7tr</td></tr><tr><td>Tuần 3–4</td><td>LDP + CSKH</td><td class="r">28tr</td><td class="r">1tr</td><td class="r">28,0</td><td class="r">41,3tr</td><td class="r pos">+13,3tr</td></tr><tr class="tot"><td colspan="2">Cộng 4 tuần</td><td class="r">47,6tr</td><td></td><td class="r">47,6</td><td class="r">70,2tr</td><td class="r pos">+22,6tr</td></tr></table>
+<p class="read">Tuần 1–2 chia đôi tiền cho 2 đường để so CAC. Tuần 3–4 dồn 28tr cho đường rẻ hơn. Ở kịch bản cơ sở hai đường bằng nhau (1tr), nên chọn đường nào cũng ra cùng kết quả. Học viên có số lẻ vì là số trung bình.</p></div>
+<div><h3>Cách chặn lỗ: kịch bản xấu</h3>
+<p>CAC xấu: LDP 3,333tr, trang khoá học 2tr. Cả hai đều <b>cao hơn hoà vốn 1,475tr</b>, nên mỗi học viên đều lỗ.</p>
+<table class="calc"><tr><th>Giai đoạn</th><th>Đường</th><th class="r">① Tiền QC</th><th class="r">② CAC</th><th class="r">③ Học viên<br><small>= ① ÷ ②</small></th><th class="r">④ Thu về<br><small>= ③ × 1,475tr</small></th><th class="r">⑤ Lãi/lỗ<br><small>= ④ − ①</small></th></tr><tr><td>Tuần 1–2</td><td>LDP + CSKH</td><td class="r">9,8tr</td><td class="r">3,333tr</td><td class="r">2,9</td><td class="r">4,3tr</td><td class="r neg">−5,5tr</td></tr><tr><td>Tuần 1–2</td><td>Trang khoá học</td><td class="r">9,8tr</td><td class="r">2tr</td><td class="r">4,9</td><td class="r">7,2tr</td><td class="r neg">−2,6tr</td></tr><tr class="tot"><td colspan="2">Dừng ở 29/12</td><td class="r">19,6tr</td><td></td><td class="r">7,8</td><td class="r">11,6tr</td><td class="r neg">−8tr</td></tr></table>
+<div class="stopcmp">
+<div class="sc-a"><b>Dừng đúng 29/12</b><span class="big neg">−8tr</span><small>Chỉ mất phần đã chi 2 tuần đầu. Không chi 28tr còn lại.</small></div>
+<div class="sc-b"><b>Không dừng, chạy hết 4 tuần</b><span class="big neg">−15,4tr</span><small>Chi thêm 28tr cho đường đỡ tệ hơn (Trang khoá học), lỗ thêm 7,4tr.</small></div></div>
+<p class="read"><b>Chặn lỗ là:</b> ngày 29/12 đọc CAC thật của 2 tuần đầu. Nếu CAC cao hơn 1,475tr thì không chi tiếp 28tr của tuần 3–4. Phải sửa LDP, trang, nội dung trước rồi mới chạy lại. Vì vậy lỗ tối đa của B ≈ 8tr, không phải cả 47,6tr.</p></div></div></div></section><section class="sl " id="c6"><header class="sl-h"><span class="kick">Phần C · Kế hoạch, ngân sách</span><h2>Bước 5 · Lãi/lỗ cả 3 phương án, mốc 29/12</h2><p class="take">Kịch bản xấu mà dừng đúng 29/12 thì B lỗ tối đa ≈ 8tr. Kịch bản cơ sở B lãi ≈ 22,6tr.</p></header><div class="sl-b"><div class="cols c6l">
+<div><h3>Lãi/lỗ sau 4 tuần (triệu đồng, sau QC, chưa trừ lương CSKH, mentor)</h3><div class="pl"><div class="pl-row pl-axis"><span></span><span class="pl-t"><em style="left:3.2%">-50</em><em style="left:19.4%">0</em><em style="left:35.5%">+50</em><em style="left:51.6%">+100</em><em style="left:67.7%">+150</em><em style="left:83.9%">+200</em><em style="left:100.0%">+250</em></span><span></span></div><div class="pl-grp"><b>A · Tối thiểu</b> <span class="muted">· 19,6 triệu</span></div><div class="pl-row "><span>Xấu</span><span class="pl-t"><i class="z" style="left:19.4%"></i><i class="neg" style="left:15.83%;width:3.52%"></i></span><span class="hb-v">✕ −10,9tr</span></div><div class="pl-row "><span>Cơ sở</span><span class="pl-t"><i class="z" style="left:19.4%"></i><i class="pos" style="left:19.35%;width:3.00%"></i></span><span class="hb-v">+9,3tr</span></div><div class="pl-row "><span>Tốt</span><span class="pl-t"><i class="z" style="left:19.4%"></i><i class="pos" style="left:19.35%;width:23.52%"></i></span><span class="hb-v">+72,9tr</span></div><div class="pl-row stop"><span>Xấu, dừng đúng 29/12</span><span class="pl-t"><i class="z" style="left:19.4%"></i><i class="neg" style="left:17.59%;width:1.76%"></i></span><span class="hb-v">✕ −5,5tr</span></div><div class="pl-grp"><b>B · Đề xuất</b> <span class="muted">· 47,6 triệu</span></div><div class="pl-row "><span>Xấu</span><span class="pl-t"><i class="z" style="left:19.4%"></i><i class="neg" style="left:14.39%;width:4.96%"></i></span><span class="hb-v">✕ −15,4tr</span></div><div class="pl-row "><span>Cơ sở</span><span class="pl-t"><i class="z" style="left:19.4%"></i><i class="pos" style="left:19.35%;width:7.29%"></i></span><span class="hb-v">+22,6tr</span></div><div class="pl-row "><span>Tốt</span><span class="pl-t"><i class="z" style="left:19.4%"></i><i class="pos" style="left:19.35%;width:54.63%"></i></span><span class="hb-v">+169,4tr</span></div><div class="pl-row stop"><span>Xấu, dừng đúng 29/12</span><span class="pl-t"><i class="z" style="left:19.4%"></i><i class="neg" style="left:16.76%;width:2.59%"></i></span><span class="hb-v">✕ −8tr</span></div><div class="pl-grp"><b>C · Mở rộng</b> <span class="muted">· 68,6 triệu</span></div><div class="pl-row "><span>Xấu</span><span class="pl-t"><i class="z" style="left:19.4%"></i><i class="neg" style="left:12.61%;width:6.74%"></i></span><span class="hb-v">✕ −20,9tr</span></div><div class="pl-row "><span>Cơ sở</span><span class="pl-t"><i class="z" style="left:19.4%"></i><i class="pos" style="left:19.35%;width:10.51%"></i></span><span class="hb-v">+32,6tr</span></div><div class="pl-row "><span>Tốt</span><span class="pl-t"><i class="z" style="left:19.4%"></i><i class="pos" style="left:19.35%;width:79.83%"></i></span><span class="hb-v">+247,5tr</span></div><div class="pl-row stop"><span>Xấu, dừng đúng 29/12</span><span class="pl-t"><i class="z" style="left:19.4%"></i><i class="neg" style="left:16.76%;width:2.59%"></i></span><span class="hb-v">✕ −8tr</span></div></div>
+<p class="read">Dòng "dừng đúng 29/12": B và C chi giống nhau 2 tuần đầu nên lỗ tối đa như nhau (≈ 8tr). C chỉ chi thêm khi đã có lãi.</p></div>
+<div>
+<div class="box decide"><h3>Mốc quyết định 29/12</h3>
+<p>Đọc CAC thật 2 tuần đầu, theo từng đường:</p>
+<ul class="tight"><li><b class="ok">✓ ≤ 750k</b>: tăng (B → C), dồn cho đường và góc thắng.</li>
+<li><b class="wa">! 750k – hoà vốn</b> (1,475tr): giữ mức, sửa LDP, trang, nội dung.</li>
+<li><b class="ba">✕ Trên hoà vốn</b>: không tăng, giảm về mức A, sửa trước khi chạy tiếp.</li></ul></div>
+<h3>KPI theo dõi hằng ngày</h3>
+<table class="compact">
+<tr><th>CPC</th><td>≤ 4.000đ · trên 6.000đ đổi hook, ảnh</td></tr>
+<tr><th>① Tỉ lệ để lại TT</th><td>≥ 5% · dưới 3% sửa LDP trước khi tăng tiền</td></tr>
+<tr><th>① CPL / chốt</th><td>≤ 80k / ≥ 8% · CSKH gọi trong 15 phút</td></tr>
+<tr><th>② Tỉ lệ mua</th><td>≥ 0,4% · dưới 0,25% sau 2.000 lượt vào thì sửa trang</td></tr>
+<tr><th>Tắt QC</th><td>Tiêu 2 lần CPL mục tiêu chưa có lead, hoặc 1,5tr chưa có lượt mua</td></tr>
+</table></div></div></div></section><section class="sl " id="c7"><header class="sl-h"><span class="kick">Phần C · Kế hoạch, ngân sách</span><h2>Việc cần duyệt và lịch</h2><p class="take">Sếp chọn phương án trước 12/12; LDP và sự kiện đo xong trước 15/12; chạy 16/12.</p></header><div class="sl-b"><div class="cols c2">
+<div><h3>Cần quyết trước khi chạy 16/12</h3>
+<table class="compact"><tr><th>Việc</th><th>Ai</th><th>Hạn</th></tr>
+<tr><td>Chọn phương án A, B hoặc C</td><td>Sếp</td><td>12/12</td></tr>
+<tr><td>Xác nhận phí thanh toán, VAT; ước giờ CSKH, mentor mỗi học viên nếu cần tính đủ (C3)</td><td>Kế toán</td><td>12/12</td></tr>
+<tr><td>Duyệt giá gạch (tối đa giảm 50%), cách gọi "chứng nhận hoàn thành chương trình", chức danh giảng viên, nguồn số liệu</td><td>Pháp chế</td><td>13/12</td></tr>
+<tr><td>LDP: form màn đầu, hỏi đáp, trang cảm ơn, sửa lỗi. Trang khoá học: kiểm sự kiện InitiateCheckout, Purchase kèm giá trị</td><td>Kỹ thuật</td><td>15/12</td></tr>
+<tr><td>Mời 5–10 học viên đầu để sớm có đánh giá thật</td><td>Sếp</td><td>15/12</td></tr>
+<tr><td>Gọi lead trong 15 phút giờ hành chính</td><td>CSKH</td><td>15/12</td></tr>
+</table>
+<h3>Giới hạn</h3>
+<ul class="tight small muted"><li>Dữ liệu đối thủ không có chi phí, kết quả. "Khoảng trống" chỉ đúng trong 47 page đã theo dõi.</li>
+<li>CPC, các tỉ lệ, phí thanh toán là giả định; chưa tính lương CSKH, mentor; khoá chưa có học viên.</li>
+<li>Bộ đếm "đã đăng ký" trên LDP chỉ để hiển thị. Giá trị tài khoản DSC chưa tính.</li></ul>
+</div>
+<div><h3>Lịch</h3>
+<ol class="tl">
+<li><b class="when">09–15/12 · Chuẩn bị</b>LDP, sự kiện đo, CRM, sửa asset; duyệt pháp chế, kế toán, ngân sách.</li>
+<li><b class="when">16–29/12 · Thử 2 đường</b>6 góc × (LDP, trang khoá học). Bật remarketing khi tệp ấm ≥ 1.000 người. <b>29/12: mốc quyết định.</b></li>
+<li><b class="when">30/12–12/01 · Dồn, tối ưu</b>Dồn cho đường thắng, tách tệp 1, 2; thử hook, định dạng. Tổng kết CAC thật.</li>
+<li><b class="when">Giữa 01 – Tết (06/02/2027) · Giảm</b>Mùa thi, nghỉ Tết (giả thuyết). Chỉ giữ remarketing.</li>
+<li><b class="when">Sau Tết – 04/2027 · Chạy lại</b>Ngân sách theo CAC thật, đẩy mùa thực tập hè, đưa đánh giá học viên đầu vào QC.</li>
+<li><b class="when">Khi nghiên cứu tệp 3 xong · Giai đoạn 2</b>Excel trên cùng hạ tầng, tính lại bài toán giá cho 500k.</li>
+</ol></div></div></div></section></main><script>
+(()=>{const links=[...document.querySelectorAll('.nav a')];const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.remove('on'));const a=map.get(e.target.id);if(a){a.classList.add('on');a.scrollIntoView({block:'nearest'});}}})},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('.sl').forEach(s=>io.observe(s));
+document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA'].includes(document.activeElement.tagName)||document.activeElement.isContentEditable)return;const ss=[...document.querySelectorAll('.sl')];const y=window.scrollY+10;let i=ss.findIndex(s=>s.offsetTop>y);if(i<0)i=ss.length;
+if(e.key==='ArrowRight'||e.key==='j'){const n=ss[i];if(n){n.scrollIntoView();e.preventDefault();}}
+if(e.key==='ArrowLeft'||e.key==='k'){const p=ss[Math.max(i-2,0)];if(p){p.scrollIntoView();e.preventDefault();}}});})();
+</script><script>
+(()=>{const m=document.querySelector('main'),b=document.getElementById('ed'),sv=document.getElementById('sv');
+b.onclick=()=>{const on=m.isContentEditable;m.contentEditable=on?'false':'true';document.body.classList.toggle('editing',!on);b.textContent=on?'✎ Sửa nội dung':'✓ Xong sửa';};
+async function save(){m.contentEditable='false';document.body.classList.remove('editing');b.textContent='✎ Sửa nội dung';
+const html='<!doctype html>
+'+document.documentElement.outerHTML;const name=decodeURIComponent(location.pathname.split('/').pop()||'ke-hoach-tai-chinh-so.html');
+if(window.showSaveFilePicker){try{const h=await showSaveFilePicker({suggestedName:name,types:[{description:'HTML',accept:{'text/html':['.html']}}]});const w=await h.createWritable();await w.write(html);await w.close();return;}catch(e){if(e.name==='AbortError')return;}}
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=name;a.click();}
+sv.onclick=save;document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();save();}});})();
+</script></body></html>
