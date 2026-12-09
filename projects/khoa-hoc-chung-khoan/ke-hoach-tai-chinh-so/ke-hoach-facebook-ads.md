@@ -31,7 +31,7 @@ Quy ước đọc file:
 | Kênh chốt | **Thu lead chỉ qua landing page (LDP)**: người xem gửi form trên LDP, lead đổ về CRM, sale gọi chốt. Không dùng lead form Facebook và Messenger. **Thêm đường ② chạy thẳng về trang khoá học** (đã có nút mua, thanh toán online, Pixel Purchase) để test song song với LDP trong 2 tuần đầu; 29/12 dồn tiền cho đường có CAC thấp hơn. |
 | Nội dung | Tệp lạnh dùng bộ asset từ video gốc (file xlsx). Tệp đã tương tác dùng nội dung 2, 3, 6B (xem bên trong nền tảng), 7 (gỡ lý do trì hoãn), 8. |
 | Đo lường | Pixel và Conversions API qua GTM. UTM theo từng quảng cáo. CRM ghi trạng thái lead tới bước thanh toán, rồi gửi ngược về Meta. |
-| Ngân sách thử | **Chưa chốt, chờ sếp duyệt.** 3 phương án cho 4 tuần: A tối thiểu ≈ 19,6 triệu (chỉ LDP), B đề xuất ≈ 47,6 triệu, C mở rộng ≈ 68,6 triệu (B và C test 2 đường). Chưa gồm sản xuất. Chi tiết ở mục 7.3 và trang `ke-hoach-tai-chinh-so.html`. |
+| Ngân sách thử | **Chưa chốt, chờ sếp duyệt.** 3 phương án cho 4 tuần: A tối thiểu ≈ 19,6 triệu (chỉ LDP), B đề xuất ≈ 47,6 triệu, C mở rộng ≈ 68,6 triệu (B và C test 2 đường). Chưa gồm sản xuất. Chi tiết ở mục 7.3 và trang `index.html` (trang kế hoạch Tài Chính Số). |
 | Mốc | 09–15/12: chuẩn bị. 16/12–12/01: chạy thử rồi mở rộng. Tạm giảm quanh kỳ thi và Tết. Chạy lại sau Tết, hướng tới mùa thực tập hè. |
 
 ---
@@ -230,7 +230,7 @@ Lấy từ danh sách trong `index.html`, chỉ giữ các việc ảnh hưởng
 
 ## 7. Chi phí và KPI
 
-Bản trực quan (thác nước, dải CAC, bảng nhiệt, biểu đồ lãi/lỗ) ở phần B của `ke-hoach-tai-chinh-so.html`. Mọi số dưới đây tính bằng script, không gõ tay.
+Bản trực quan (thác nước, dải CAC, bảng nhiệt, biểu đồ lãi/lỗ) ở phần B của `index.html` (trang kế hoạch Tài Chính Số). Mọi số dưới đây tính bằng script, không gõ tay.
 
 ### 7.1 Một học viên 1,5 triệu đi đâu (giả định, kế toán cần xác nhận)
 
