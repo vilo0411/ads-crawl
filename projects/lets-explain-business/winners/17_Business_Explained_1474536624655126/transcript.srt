@@ -1,0 +1,32 @@
+1
+00:00:00,000 --> 00:00:04,880
+ Everyone always asks how consultants manage to solve even the most complex problems.
+
+2
+00:00:05,520 --> 00:00:07,220
+ And honestly, this is the secret.
+
+3
+00:00:07,800 --> 00:00:11,500
+ This guide breaks down everything, from the six-step problem-solving process
+
+4
+00:00:11,500 --> 00:00:15,440
+ and the MECE framework, to Agile and Scrum methods,
+
+5
+00:00:15,820 --> 00:00:18,760
+ and even how to find the root cause behind the client challenges.
+
+6
+00:00:19,120 --> 00:00:24,040
+ It's the kind of structure that saves hours of confusion and helps you deliver clear solutions fast.
+
+7
+00:00:24,400 --> 00:00:27,420
+ Once you start using it, you'll wonder how you either worked without it.
+
+8
+00:00:27,420 --> 00:00:28,820
+ Get yours now.
+

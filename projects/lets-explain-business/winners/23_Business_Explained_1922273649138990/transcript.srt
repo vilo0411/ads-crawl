@@ -1,0 +1,72 @@
+1
+00:00:00,000 --> 00:00:02,000
+ This problem is too complicated.
+
+2
+00:00:02,000 --> 00:00:03,000
+ Complicated?
+
+3
+00:00:03,000 --> 00:00:05,000
+ Only if you're guessing.
+
+4
+00:00:05,000 --> 00:00:08,000
+ SCQA breaks it clean in seconds.
+
+5
+00:00:08,000 --> 00:00:10,000
+ We're overwhelmed with options.
+
+6
+00:00:10,000 --> 00:00:12,000
+ MeC turns chaos into categories.
+
+7
+00:00:12,000 --> 00:00:15,000
+ Suddenly, everything starts making sense.
+
+8
+00:00:15,000 --> 00:00:17,000
+ We can't decide what to do first.
+
+9
+00:00:17,000 --> 00:00:19,000
+ That's why ICE scoring exists.
+
+10
+00:00:19,000 --> 00:00:22,000
+ It filters noise and prioritizes impact.
+
+11
+00:00:22,000 --> 00:00:24,000
+ Let's just hope this works.
+
+12
+00:00:24,000 --> 00:00:26,000
+ Hope is not a strategy.
+
+13
+00:00:26,000 --> 00:00:29,000
+ The risk matrix shows you exactly where the danger is.
+
+14
+00:00:29,000 --> 00:00:30,000
+ This is consulting.
+
+15
+00:00:30,000 --> 00:00:31,000
+ No guessing.
+
+16
+00:00:31,000 --> 00:00:32,000
+ No fluff.
+
+17
+00:00:32,000 --> 00:00:35,000
+ Just frameworks that diagnose the real problem.
+
+18
+00:00:35,000 --> 00:00:37,000
+ And make the solution obvious.
+

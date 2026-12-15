@@ -1,0 +1,146 @@
+{
+ "summary": [
+  "<b>Reach dồn vào rất ít mẫu:</b> 2/180 mẫu chiếm 65% reach EU + Anh, 3 mẫu đầu 71%. Cả ba là <b>video quay tay lật cuốn sách in</b> Consulting Management Explained, dọc 9:16, 28–39 giây, chạy từ 19–21/11. 117/180 mẫu có reach dưới 100: đang test.",
+  "<b>Thông điệp thắng là “cho xem sản phẩm”:</b> 22% số mẫu nhưng 61% reach và 9/20 mẫu top. Nhóm “Giá & lý do mua ngay” chiếm 40% số mẫu (72 mẫu) nhưng chỉ 15% reach.",
+  "<b>Format:</b> video chiếm 84% reach với 47% số mẫu. Chất liệu “quay tay sản phẩm” chiếm 79% reach; poster minh hoạ và ảnh người cầm sách (44 mẫu) chỉ 2,2%.",
+  "<b>Đối tượng:</b> mọi QC ở EU (203/203) nhắm rộng Worldwide, 18–65+, mọi giới. Người thực sự xem do Meta tự tìm: <b>75% nam, 58% ở tuổi 35–54</b>; nhóm lớn nhất là nam 35–44 (23%). Anh chiếm 24% reach.",
+  "<b>Phễu:</b> 65% QC (142/219) dẫn vào quiz 7 câu không hỏi email → điểm “Consulting Readiness” 27–36/100 → offer 3 bậc $39 / $79 / $99.",
+  "<b>Đang chuyển hướng:</b> từ 09/12, 44 mẫu mới bỏ giảm giá trên hình, quay về sách $39, thử góc sự nghiệp, chống “sách AI”, video AI. Chưa mẫu mới nào lên được như 3 mẫu đầu (cao nhất 218 reach/ngày so với 3.534 của #1)."
+ ],
+ "win_method": "“Thắng” = được Meta phân phối nhiều, đo bằng <b>reach EU + Anh cộng dồn</b> (cộng các QC cùng mẫu). Reach cộng dồn có lợi cho mẫu chạy lâu, nên mỗi thẻ ghi thêm reach/ngày. Không có chi tiêu hay chuyển đổi, nên “thắng” chưa chắc là có lãi; nhưng Meta chỉ tiếp tục phân phối mạnh mẫu nào đang mang về kết quả tốt theo mục tiêu tối ưu của chiến dịch.",
+ "fresh_intro": "Các mẫu chạy ≤ 10 ngày (giai đoạn 3–4). Reach/ngày = reach ÷ số ngày chạy. Số còn nhỏ và dao động, nên xem lại sau 1–2 tuần.",
+ "why_win": [
+  "<b>Cho thấy sản phẩm thật trong 2 giây đầu:</b> cả 3 mẫu đầu mở bằng bìa sách in hoặc một trang có sơ đồ lớn, rồi lật liên tục mỗi khoảng 3 giây qua một framework (6-Step Process, MECE, SCQA, SWOT, PESTLE, Porter, Ansoff, BCG). Sản phẩm bán là PDF nhưng QC luôn quay sách in, tay cầm bút dạ quang và giấy note.",
+  "<b>Không cần bật tiếng:</b> mẫu #1 (88.355 reach) và #3 (12.119) chỉ có nhạc nền và vài dòng chữ (“Know your position. Stay ahead.”, “Turn chaos into control.”), nên xem được ở mọi nước và mọi ngôn ngữ.",
+  "<b>Mẫu #2 (38.406 reach) giữ phần hình lật sách nhưng thêm lời thoại nỗi đau:</b> “You ever sit in a meeting and just hope your logic holds up?” → “That's not a knowledge problem, that's a system problem” → tên sách → “Stop guessing, start solving.” Kịch bản 9 câu, 34 giây.",
+  "<b>Caption dài, tiêu đề ngắn:</b> caption chép mục lục 35 chương, tiêu đề chỉ ghi “Instant PDF Download”, CTA Shop now. Giá $39 không xuất hiện trên QC mà để trang đích nói.",
+  "<b>Trong nhóm offer, ảnh “hộp sách + giá gạch” và thư thương hiệu làm tốt nhất:</b> #4 (5.620 reach, “All 70 Products for $99 (Was $659)”) và thư “We're so sorry… our finance team is not happy” (#6, 3.814). Thư thương hiệu có reach/mẫu 960, xếp thứ 3 trong các kiểu thể hiện.",
+  "<b>Ít nhân bản:</b> mẫu #1 chỉ có 2 QC, mẫu #2 chỉ 1 QC. Họ không nhân nhiều bản để scale mà để Meta dồn phân phối vào mẫu tốt (suy luận, chưa kiểm chứng)."
+ ],
+ "pillar_intro": "Mỗi mẫu được gán đúng 1 tuyến (không trùng), và mọi mẫu đều có tuyến (không sót): 180/180. Cấp 1 chia theo <b>câu hỏi người xem đang tự hỏi</b> mà QC trả lời: “Sản phẩm là gì?” → “Nó liên quan gì đến tôi?” → “Có đáng tin không?” → “Sao phải mua ngay?” → “Tôi làm gì tiếp?”. Cấp 2 là cách cụ thể để trả lời câu đó.",
+ "pillars": {
+  "Cho xem sản phẩm": "Quay tay lật sách in, dừng ở trang framework có minh hoạ màu, đôi khi dán giấy note ghi nỗi đau (“Competitors are everywhere”). Phần lớn chỉ có nhạc. Tuyến chủ lực từ ngày đầu, 39 mẫu nhưng 61% reach và 9/20 mẫu top.",
+  "Sự nghiệp & địa vị": "Cảm giác trong họp và với sếp: “You're a senior for a reason… why do you feel you lack something?”, “They aren't smarter than you. They just have the playbook”. Có mẫu #2 (38.406 reach); 26 mẫu còn lại chỉ có 1.351 reach, phần lớn là mẫu mới giai đoạn 4.",
+  "Bài toán kinh doanh (mini-case)": "Kể tình huống rồi gọi tên framework: “Everyone blamed legal. Legal was not the problem” → process mapping; “They almost spent $500,000 fixing the wrong problem” → 80/20. Nội dung hay nhưng 16 mẫu chỉ 0,9% reach.",
+  "Khách hàng thật": "Phỏng vấn Zoom với khách thật (Peter, business analyst; Christian, 25 năm làm sourcing), ảnh trích review. 14 mẫu, 2,6% reach, 2 mẫu lọt top 20.",
+  "Người viết, không phải AI": "Trả lời bình luận “written by ChatGPT”: “It's not AI slop”, “We'd be stupid to sell AI books to professionals”. 6 mẫu, mới.",
+  "Tầm vóc tư tưởng (vĩ nhân)": "Newton “standing on the shoulders of giants”, mê cung, cuộn chỉ rối. 4 mẫu mới, gần như chưa có reach.",
+  "Giảm giá / gói": "Ảnh 3D hộp sách “All Products Special”, $659 → $196 → $99, đổi trang trí theo mùa. Nhiều mẫu nhất (45 mẫu, 69 QC) nhưng 10% reach, 25 reach/mẫu/ngày: các ảnh na ná nhau.",
+  "Thư thương hiệu + đếm ngược": "Ảnh chữ giọng thân mật: “We're so sorry… we went way too far with our Black Friday”, “We have 9 hours left”. 7 mẫu nhưng 960 reach/mẫu, gấp đôi ảnh giảm giá.",
+  "Đáng tiền: so sánh chi phí, hoàn tiền": "Netflix, ly cà phê, phòng gym, MBA, “Consultants charge $5,000 for this napkin”. 20 mẫu nhưng chỉ 1,3% reach.",
+  "Mời làm quiz": "Ảnh in câu hỏi quiz và nút “Start the quiz”. 2 mẫu mới."
+ },
+ "style": [
+  "Quay tay sản phẩm: 50 mẫu, 79% reach, 127 reach/mẫu/ngày. Hiệu quả nhất về mọi mặt.",
+  "Sau đó là dựng AI / hoạt hình (37/ngày, hầu hết mới 3–5 ngày), thiết kế toàn chữ (31) và ảnh render + giá (29).",
+  "Poster minh hoạ (31 mẫu) và ảnh người cầm sách (13 mẫu) tốn công sản xuất nhưng chỉ 7–9 reach/mẫu/ngày.",
+  "Trên bảng tuyến × chất liệu: “Cho xem sản phẩm × Quay tay” là ô mạnh và đủ mẫu nhất (35 mẫu, 135 reach/mẫu/ngày). Tuyến Sự nghiệp: bản quay tay (mẫu #2, 1 mẫu) đạt 1.536/ngày, còn 26 bản dạng AI/poster/chữ/ảnh chỉ 0–34/ngày. Gợi ý chất liệu quay tay quan trọng hơn thông điệp, nhưng mới dựa trên 1 mẫu: nên thử, chưa kiểm chứng."
+ ],
+ "phase": [
+  "Giai đoạn 1 (19–26/11): bán sách lẻ Consulting Management Explained và bộ Everything Explained 43 ebook ($149). Đây là giai đoạn sinh ra 3 mẫu thắng.",
+  "Giai đoạn 2 (27/11–03/12): Black Friday rồi Cyber Monday, toàn bộ chuyển sang gói 70 sản phẩm $99. Xuất hiện thư xin lỗi, đếm ngược “ends in 9 hours”, so sánh chi phí. 54 mẫu nhưng reach/mẫu/ngày chỉ 24.",
+  "Giai đoạn 3 (04–08/12): Holiday Sale, 32 mẫu chủ yếu là ảnh sale trang trí Noel, 9 reach/mẫu/ngày, thấp nhất.",
+  "Giai đoạn 4 (09–11/12): 44 mẫu không còn giảm giá trên hình, quay về sách $39 và đẩy trang quiz; thử nhiều kiểu mới (video AI, poster, tweet). Đạt 17 reach/mẫu/ngày, đã cao hơn giai đoạn 3.",
+  "Theo sản phẩm: sách $39 chiếm 78% reach với 1.615 reach/mẫu, gói $99/$149 chiếm 22% với 572 reach/mẫu. Sách lẻ là “cửa vào”, gói lớn được bán ở bước sau trên trang offer."
+ ],
+ "video": [
+  "Hook theo 4 kiểu: (1) câu hỏi nỗi đau trong họp, “You ever sit in a meeting and just hope your logic holds up?”; (2) câu nói quen tai ở công sở, “This problem is too complicated”, “We already tried everything”; (3) câu chuyện khách hàng, “How can I go in and be credible about areas I don't have much experience in?”; (4) đảo ngược/khiêu khích, “Are the people you report to really smarter than you?”.",
+  "Kịch bản lặp lại: nỗi đau 1–2 câu → “không phải thiếu kiến thức mà thiếu hệ thống” → consultant giỏi làm thế nào (gọi tên framework) → tên sách → CTA ngắn. Dài 30–60 giây.",
+  "Video chỉ có nhạc nền vẫn là video đạt reach cao nhất (#1, #3). Lời thoại có giúp ở #2, nhưng không có video lời thoại nào khác vượt 3.000 reach."
+ ],
+ "persona": [
+  "Câu 1 của quiz tự chia 5 nhóm: muốn vào nghề consulting · đi làm muốn thăng tiến · chủ doanh nghiệp · quản lý team/phòng ban · tìm hiểu. Câu 2 hỏi động cơ, gồm cả “Respect at work”.",
+  "Copy nhắm chủ yếu vào <b>người đã đi làm lâu, lên senior/quản lý nhưng chưa được dạy tư duy có cấu trúc</b>: “You've been a manager for years and still can't answer one question from your CEO”, “I'd been faking it for 6 years”, “20 years in the same firm”. Khớp với dữ liệu reach: 35–54 tuổi chiếm 58%, nam 35–54 riêng đã 43%.",
+  "Nỗi đau được nhắc nhiều: bị sếp hoặc CEO hỏi vặn trong họp, slide dài không ai đọc, thua người “nói 3 câu là xong”, sợ AI thay thế (review của Layla), muốn được nể.",
+  "Thứ khách đang so sánh trong đầu: MBA (“$100,000–150,000”), khoá học online bỏ dở, sách kinh doanh đọc không hết, hỏi ChatGPT. Câu 3 và câu 7 của quiz hỏi đúng những lựa chọn này, và tuyến “so sánh chi phí” cùng “không phải AI” trả lời chúng.",
+  "Tỉ lệ 75% nam không đến từ thiết lập nhắm (mọi QC để giới “All”), mà do Meta tối ưu theo người phản hồi và nhân vật trong QC phần lớn là nam trung niên (suy luận, chưa kiểm chứng)."
+ ],
+ "flow": [
+  [
+   "Facebook Ads",
+   "219 QC, nhắm Worldwide 18–65+ mọi giới; FB, IG, Audience Network, Threads; dọc 9:16"
+  ],
+  [
+   "Quiz 7 câu (142 QC)",
+   "Không hỏi email. Đầu trang “-85%” + đồng hồ đếm ngược; mỗi câu nhắc “N more questions to the sale”; màn chen giữa: 80.000+ người mua, 190 nước, tỉ lệ hoàn tiền <0,4%"
+  ],
+  [
+   "Kết quả cá nhân hoá",
+   "Điểm Consulting Readiness 27–36/100 so với mức 85+ của consultant giỏi, câu chẩn đoán theo đáp án, 3 framework “bạn chưa dùng”"
+  ],
+  [
+   "Trang offer 3 bậc",
+   "$39 sách lẻ · $79 5 sách · $99 cả 70 sản phẩm (gạch $659 / $196, “lowest price ever”)"
+  ],
+  [
+   "Mua thẳng (77 QC)",
+   "Trang sản phẩm: đếm ngược khoảng 1 giờ, 4,93 sao, hoàn tiền 30 ngày, trả 1 lần"
+  ]
+ ],
+ "funnel": [
+  "Quiz đứng trước trang offer làm 2 việc: cá nhân hoá (“your perfect match”) và tạo khoảng trống (điểm thấp so với 85+) làm lý do mua. Không hỏi email nên không mất người ở bước này. Không có số chuyển đổi để kiểm chứng.",
+  "Bậc giá: $39 là mồi, $99 cho 70 sản phẩm làm bậc trên trông “lời” hơn (thêm $60 được thêm 69 sản phẩm).",
+  "Đồng hồ đếm ngược và chữ “final hours / ends in 9 hours” xuất hiện trên QC, quiz và trang shop suốt từ 27/11 đến 14/12. Có vẻ đây là đếm ngược lặp lại, chưa kiểm chứng."
+ ],
+ "limits": [
+  "Reach chỉ có ở EU + Anh (148.521 + 46.307), do luật minh bạch của EU/Anh. Meta không công bố reach ở Mỹ, Úc, Canada…, nên thứ hạng ở các thị trường đó có thể khác. Bảng tuổi × giới chỉ có cho các QC top (88% tổng reach).",
+  "Reach là số cộng dồn nên có lợi cho QC chạy lâu; reach/ngày giúp so sánh, nhưng mẫu dưới 5 ngày còn dao động.",
+  "Chỉ thấy QC đang chạy ngày 14/12. Không có chi tiêu, CTR hay chuyển đổi: “thắng” = được phân phối nhiều, không đồng nghĩa có lãi.",
+  "14/219 QC không có reach (quá mới hoặc không phân phối ở EU/Anh).",
+  "Nhãn tuyến nội dung và chất liệu do người phân tích gán tay theo quy tắc ghi ở trên; tỉ lệ tuổi/giới là của người được tiếp cận (do thuật toán và creative quyết định), không phải thiết lập nhắm."
+ ],
+ "reach_source": [
+  "<b>Nguồn:</b> Meta Ad Library, mục “See ad details” của từng QC → “European Union transparency” và “UK transparency”. Do luật DSA (EU) và quy định của Anh, Meta phải công bố cho mọi QC phân phối ở EU/Anh: <b>số người tiếp cận</b> (reach), bảng reach theo quốc gia × tuổi × giới, và thiết lập nhắm (tuổi, giới, vị trí). Script <code>fb_ad_details.py</code> bấm vào từng QC trên Ad Library và đọc các số này.",
+  "<b>Vì sao chỉ có EU + Anh:</b> ở các thị trường khác (Mỹ, Canada, Úc, Việt Nam…) Meta không công bố reach hay chi tiêu cho QC thương mại; chỉ QC chính trị/xã hội mới có. Business Explained chạy QC toàn cầu (vị trí nhắm “Worldwide”), nên reach EU + Anh là <b>một mẫu thị trường</b>, không phải tổng reach. Ta dùng nó để so sánh các mẫu với nhau: cùng thước đo, cùng thị trường.",
+  "<b>Có khớp với toàn cầu không:</b> Ad Library mặc định sắp QC theo lượt hiển thị trên toàn cầu. Mẫu #1 và #2 theo reach EU+Anh cũng đứng thẻ thứ 2 và thứ 1 trên Ad Library, nên thứ hạng EU+Anh nhìn chung khớp với toàn cầu ở nhóm đầu. Với DSC (chỉ chạy ở Việt Nam) thì không có số reach này, chỉ có thứ tự thẻ và số ngày chạy."
+ ],
+ "l1_def": {
+  "1 · Sản phẩm": "Trả lời “nó là gì”: cho xem tận mắt bên trong sản phẩm.",
+  "2 · Vấn đề của người xem": "Trả lời “liên quan gì đến tôi”: mở bằng tình huống/nỗi đau của người xem, sách là lời giải.",
+  "3 · Bằng chứng đáng tin": "Trả lời “có đáng tin không”: người khác xác nhận, hoặc gỡ nghi ngờ về nguồn gốc.",
+  "4 · Giá & lý do mua ngay": "Trả lời “sao mua bây giờ”: giá, gói, so sánh, hạn chót.",
+  "5 · Mời tương tác": "Trả lời “làm gì tiếp”: mời làm quiz thay vì mua."
+ },
+ "l2_def": {
+  "Cho xem sản phẩm": "lật sách/trang framework là nội dung chính; có thể có nhãn giá nhỏ ở góc.",
+  "Sự nghiệp & địa vị": "cảm xúc ở công sở: họp, sếp, thăng tiến, được nể.",
+  "Bài toán kinh doanh (mini-case)": "kể một vụ việc doanh nghiệp rồi gọi tên framework giải nó.",
+  "Khách hàng thật": "phỏng vấn, trích review, lời khách.",
+  "Người viết, không phải AI": "gỡ nghi ngờ “sách do ChatGPT viết”.",
+  "Tầm vóc tư tưởng (vĩ nhân)": "mượn hình ảnh người nổi tiếng/ẩn dụ để định vị thương hiệu.",
+  "Giảm giá / gói": "giá gạch, gói 70 sản phẩm, sale theo mùa là thông điệp lớn nhất.",
+  "Thư thương hiệu + đếm ngược": "lá thư/nhắn tin từ team, giọng thân mật, báo sắp hết hạn.",
+  "Đáng tiền: so sánh chi phí, hoàn tiền": "đặt giá cạnh Netflix, cà phê, MBA, consultant; nhấn hoàn tiền.",
+  "Mời làm quiz": "đăng câu hỏi quiz, CTA “Start the quiz”."
+ },
+ "targeting": "Cả 203 QC phân phối ở EU đều để nhắm rộng nhất có thể (Worldwide, 18–65+, mọi giới). Tức là họ không chọn đối tượng; Meta tự tìm người phản hồi dựa trên creative. Vì vậy tháp tuổi × giới bên dưới là <b>ai thực sự xem</b>, phản ánh creative đang “gọi” ai.",
+ "learn": [
+  "<b>Để sản phẩm tự nói:</b> 1 video quay tay lật sản phẩm thật, không cần lời, chạy được ở mọi nước, đạt 88.355 reach EU+Anh. Nên thử: quay tay sản phẩm của mình (sách, tài liệu, giao diện) 30 giây, nhịp đổi cảnh ~3 giây.",
+  "<b>Thêm 1 câu nỗi đau lên phần hình thắng:</b> mẫu #2 giữ chất liệu lật sách, thêm giọng nói hỏi “You ever sit in a meeting…”. Nên thử: biến thể có lời của mẫu đang thắng, thay vì làm mẫu mới hoàn toàn.",
+  "<b>Ít mẫu giảm giá, nhiều mẫu nội dung:</b> 72 mẫu giá/khuyến mãi chỉ đạt 15% reach. Khi sale, thư thương hiệu giọng người (960 reach/mẫu) hơn ảnh giá (433).",
+  "<b>Nhắm rộng, để creative chọn người:</b> họ không target, creative “consultant, họp, sếp” tự kéo về nam 35–54. Nên thử: nhắm rộng + creative gọi đúng chân dung, so với target sở thích.",
+  "<b>Quiz trước khi bán:</b> 65% QC dẫn vào quiz cá nhân hoá, không hỏi email, kết quả chấm điểm thấp → bán theo khoảng trống. Nên thử với sản phẩm có nhiều gói.",
+  "<b>Bậc giá mồi:</b> $39 một cuốn → $99 cả 70 sản phẩm làm bậc trên trông rất lời."
+ ],
+ "tldr": [
+  "<b>Đánh rộng là chính:</b> 120/180 mẫu (67%) không gọi tên TA nào, mang về 78% reach và 18/20 mẫu top. Angle thắng: <b>cho xem bên trong sách</b> (30 mẫu, 118.081 reach, 163 reach/mẫu/ngày).",
+  "<b>Gọi đúng TA chỉ thắng 1 chỗ:</b> NV văn phòng × “bị hỏi vặn trong họp” (mẫu #2, 38.406 reach). Quản lý, chủ doanh nghiệp, người muốn làm consultant: 39 mẫu cộng lại chưa tới 2% reach.",
+  "<b>Gọi TA nào thì Meta cũng đưa tới cùng một nhóm người:</b> 71–85% nam, 58–66% ở tuổi 35–54. Giảm giá chỉ là đòn phụ: 72 mẫu giá, 15% reach."
+ ],
+ "ta_take": {
+  "TA1": "Angle nỗi đau thắng, angle khát vọng chưa chạy: “bị hỏi vặn trong họp” có mẫu #2 (38.406 reach); 13 mẫu “bạn cũng có thể là người giỏi nhất phòng” mới chạy 3–10 ngày, được 392 reach.",
+  "TA2": "Mới thử, chưa ra kết quả: 10 mẫu, 400 reach. “Lên senior vẫn thấy thiếu”, “đổi việc thành người mới” đều dưới 10 reach/mẫu/ngày.",
+  "TA3": "Yếu: 16 mẫu cho sách Growth (tăng trưởng, mini-case doanh nghiệp) chạy tới 23 ngày, chỉ 837 reach, không mẫu nào vào top 50.",
+  "TA4": "Chỉ angle bằng chứng chạy được: khách hàng Peter (business analyst muốn tư vấn cho khối chính phủ) có 1.624 reach, 1 mẫu top 20. Các mẫu “tư duy như consultant” yếu.",
+  "TA0": "Nhóm chủ lực. Lật xem bên trong sách thắng tuyệt đối (9 mẫu top 20). Trong nhóm giá: thư thương hiệu (55 reach/mẫu/ngày) hơn ảnh giảm giá (25) và “rẻ hơn X” (14)."
+ },
+ "angle_def": {
+  "A1 · Nỗi đau / tình huống": "“Chuyện này liên quan gì đến tôi?”: mở bằng tình huống khó người xem gặp.",
+  "A2 · Khát vọng / kết quả": "“Tôi sẽ thành ai?”: hình ảnh người giỏi, được nể sau khi học.",
+  "A3 · Bằng chứng": "“Có đáng tin không?”: khách hàng thật, gỡ nghi ngờ sách AI.",
+  "A4 · Cho xem sản phẩm": "“Nó là gì?”: cho xem tận mắt bên trong sách.",
+  "A5 · Giá / đáng tiền / hạn chót": "“Sao mua ngay?”: giá, so sánh chi phí, quà, đếm ngược."
+ },
+ "age_take": "Mọi QC đều để 18–65+, nhưng người xem thực tế là <b>nam 35–54</b> (riêng nhóm này 43%). Đổi angle hay format gần như không đổi tuổi: tỉ lệ 18–34 chỉ dao động 17–31%. Letter và Native mockup kéo người trẻ hơn một chút (28–30%); Testimonial kéo nhóm lớn tuổi hơn (18–34 chỉ 19%).",
+ "fmt_take": "<b>Demo</b> là format chủ lực: 49 mẫu, 78% reach, 129 reach/mẫu/ngày, gấp khoảng 2,3 lần format đứng thứ hai (<b>Letter</b>, 55). Offer-First Banner có nhiều mẫu thứ hai (43) nhưng chỉ đạt 25/ngày. Illustration/Lifestyle và Spokesperson (34 mẫu) gần như không chạy (8–9/ngày). So với benchmark của runneth (Offer-First Banner, Demo, Testimonial có hit rate cao nhất; Letter được tiêu tiền nhiều hơn tỉ lệ số mẫu): Demo và Letter khớp, còn Offer banner ở đây yếu hơn."
+}

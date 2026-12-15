@@ -1,0 +1,40 @@
+1
+00:00:00,000 --> 00:00:03,740
+ There is one thing top consultants never believe, ever.
+
+2
+00:00:04,220 --> 00:00:07,080
+ When someone says, we already tried everything.
+
+3
+00:00:07,620 --> 00:00:08,920
+ Really? Everything?
+
+4
+00:00:09,480 --> 00:00:12,520
+ Because the moment you put their problem under a real framework,
+
+5
+00:00:12,860 --> 00:00:14,380
+ things get exposed fast.
+
+6
+00:00:15,080 --> 00:00:19,020
+ Missy shows gaps, SCQA reveals bad storytelling,
+
+7
+00:00:19,580 --> 00:00:21,820
+ the six-step process finds the root issue,
+
+8
+00:00:22,280 --> 00:00:24,820
+ and the ICE score cuts shiny distractions.
+
+9
+00:00:25,400 --> 00:00:26,340
+ That's consulting.
+
+10
+00:00:26,520 --> 00:00:30,460
+ Not guessing, not hoping, just making the problem confess.
+

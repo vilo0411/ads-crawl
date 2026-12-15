@@ -1,0 +1,288 @@
+1
+00:00:00,000 --> 00:00:04,400
+ I was sitting across from our CEO when I realized I'd been faking it for 6 years.
+
+2
+00:00:04,780 --> 00:00:08,220
+ Not because I'm bad at my job, because nobody ever gave me the training.
+
+3
+00:00:08,740 --> 00:00:11,220
+ And before you ask, no, I don't have an MBA.
+
+4
+00:00:12,040 --> 00:00:14,700
+ Monday Ops Review. Thru put down 8 points.
+
+5
+00:00:15,240 --> 00:00:16,260
+ He looked right at me.
+
+6
+00:00:16,660 --> 00:00:17,780
+ So, what's your hypothesis?
+
+7
+00:00:18,480 --> 00:00:20,100
+ I said, we're looking into it.
+
+8
+00:00:20,520 --> 00:00:21,540
+ Looking into it how?
+
+9
+00:00:22,000 --> 00:00:22,800
+ And I froze.
+
+10
+00:00:23,320 --> 00:00:25,200
+ Drove home rehearsing what I should have said.
+
+11
+00:00:25,500 --> 00:00:29,160
+ 20 years in operations and one question made me feel like a rookie.
+
+12
+00:00:29,660 --> 00:00:30,580
+ And I'm not the only one.
+
+13
+00:00:30,920 --> 00:00:35,520
+ Almost every week, one of my supervisors closes my door and says some version of the same thing.
+
+14
+00:00:35,920 --> 00:00:37,620
+ Man, I'm in way over my head.
+
+15
+00:00:38,040 --> 00:00:40,780
+ They bump me up and nobody told me what the job actually is.
+
+16
+00:00:41,100 --> 00:00:42,920
+ I'm winging it every single day.
+
+17
+00:00:43,340 --> 00:00:44,600
+ I don't even know where to start.
+
+18
+00:00:45,100 --> 00:00:47,860
+ One guy just looked at me and said, I'm on thin ice here.
+
+19
+00:00:48,100 --> 00:00:49,900
+ One more bad review and they're going to can me.
+
+20
+00:00:50,220 --> 00:00:50,860
+ What do I do?
+
+21
+00:00:51,220 --> 00:00:51,960
+ And I get it.
+
+22
+00:00:51,960 --> 00:00:53,560
+ That was me, a year ago.
+
+23
+00:00:54,000 --> 00:00:54,960
+ I tried everything.
+
+24
+00:00:55,740 --> 00:00:58,720
+ Podcasts, online courses, a shelf of books I never finished.
+
+25
+00:00:59,100 --> 00:01:01,700
+ Lots of theory, zero so what for Monday morning.
+
+26
+00:01:02,160 --> 00:01:04,860
+ Then I found the all-product special from Business Explained.
+
+27
+00:01:05,320 --> 00:01:07,400
+ 70 books, checklists, and tools.
+
+28
+00:01:07,660 --> 00:01:09,020
+ And not the kind that sit on a shelf.
+
+29
+00:01:09,400 --> 00:01:13,220
+ It's the stuff consultants actually use, written for people who run things.
+
+30
+00:01:13,560 --> 00:01:15,620
+ I started with Consulting Management Explained.
+
+31
+00:01:15,840 --> 00:01:18,540
+ And it turns out, what my CEO asked for has a name.
+
+32
+00:01:18,900 --> 00:01:20,180
+ It's called an issue tree.
+
+33
+00:01:20,620 --> 00:01:24,040
+ Throughput's down, so you ask, is it people, process, or equipment?
+
+34
+00:01:24,440 --> 00:01:27,240
+ You go after the most likely one first and park the rest.
+
+35
+00:01:27,680 --> 00:01:30,000
+ Problem was, I couldn't even tell which one was broken.
+
+36
+00:01:30,440 --> 00:01:34,020
+ We had 40 numbers in every review, and all of them were looking backwards.
+
+37
+00:01:34,500 --> 00:01:36,960
+ By the time one went red, the damage was already done.
+
+38
+00:01:37,380 --> 00:01:41,380
+ The KPI Mastery Blueprint helped me get that down to the five that actually matter.
+
+39
+00:01:41,740 --> 00:01:43,480
+ Then, somebody still has to make the call.
+
+40
+00:01:43,800 --> 00:01:46,160
+ And in our place, it went to whoever argued the loudest.
+
+41
+00:01:46,540 --> 00:01:48,980
+ Decision Models gave us a simple weighted scorecard.
+
+42
+00:01:49,180 --> 00:01:51,320
+ So now, the numbers settled, not the volume.
+
+43
+00:01:51,720 --> 00:01:54,200
+ And then, I realized the real bottleneck was me.
+
+44
+00:01:54,640 --> 00:01:56,460
+ Every problem ended up on my desk.
+
+45
+00:01:56,800 --> 00:01:57,960
+ I wasn't managing anymore.
+
+46
+00:01:58,140 --> 00:01:59,360
+ I was just putting out fires.
+
+47
+00:01:59,860 --> 00:02:04,040
+ Executive Coaching Explained taught me to coach my guys instead of fixing everything myself.
+
+48
+00:02:04,480 --> 00:02:07,540
+ And now, my shift leads walk in with an answer, not just a problem.
+
+49
+00:02:07,920 --> 00:02:09,400
+ It even helped my brother-in-law, Mike.
+
+50
+00:02:09,740 --> 00:02:13,260
+ He's got an HVAC shop, and he was pricing every job on gut.
+
+51
+00:02:13,620 --> 00:02:16,540
+ Busiest year he ever had, and almost nothing left at the end.
+
+52
+00:02:16,800 --> 00:02:19,160
+ We sat down one Saturday with the pricing checklist.
+
+53
+00:02:19,560 --> 00:02:22,000
+ And for the first time, he knew his floor price.
+
+54
+00:02:22,420 --> 00:02:23,760
+ And that's five out of 70.
+
+55
+00:02:24,020 --> 00:02:27,140
+ Just got promoted, running a team, running your own shop.
+
+56
+00:02:27,460 --> 00:02:28,420
+ There's one in there for you.
+
+57
+00:02:28,860 --> 00:02:33,620
+ So now, when one of my supervisors says, I don't know where to start, I just tell him which one to open.
+
+58
+00:02:34,080 --> 00:02:38,020
+ And before you say you've bought business books before and never used them, so had I.
+
+59
+00:02:38,400 --> 00:02:39,680
+ These are PDFs.
+
+60
+00:02:40,040 --> 00:02:42,320
+ I open the one I need five minutes before a meeting.
+
+61
+00:02:42,800 --> 00:02:46,340
+ Last month, same room, same CEO, same kind of question.
+
+62
+00:02:46,800 --> 00:02:49,860
+ Five minutes before, I open the issue tree chapter on my tablet.
+
+63
+00:02:50,300 --> 00:02:51,700
+ This time, I went to the whiteboard.
+
+64
+00:02:51,840 --> 00:02:53,780
+ Three branches, one hypothesis.
+
+65
+00:02:54,020 --> 00:02:56,980
+ The guys who look sharp in that room aren't smarter than you.
+
+66
+00:02:57,320 --> 00:02:58,680
+ They just got the system first.
+
+67
+00:02:59,120 --> 00:03:00,960
+ Right now, it's their Black Friday deal.
+
+68
+00:03:01,280 --> 00:03:04,120
+ All 70 for $99 instead of $6.59.
+
+69
+00:03:04,540 --> 00:03:06,600
+ One payment, and 30 days to try it.
+
+70
+00:03:06,860 --> 00:03:09,060
+ If it's not for you, they refund every cent.
+
+71
+00:03:09,440 --> 00:03:09,860
+ Links below.
+
+72
+00:03:10,240 --> 00:03:11,400
+ Grab it before the deal's gone.
+

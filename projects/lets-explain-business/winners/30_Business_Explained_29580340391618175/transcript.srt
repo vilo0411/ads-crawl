@@ -1,0 +1,36 @@
+1
+00:00:00,000 --> 00:00:02,480
+ Do you ever notice how consultants see the world differently?
+
+2
+00:00:02,480 --> 00:00:05,520
+ Where most people see a mess of tasks, we see patterns.
+
+3
+00:00:05,520 --> 00:00:09,200
+ Where teams get overwhelmed, we break everything into steps.
+
+4
+00:00:09,200 --> 00:00:12,080
+ Where decisions feel chaotic, we map out the logic.
+
+5
+00:00:12,080 --> 00:00:14,800
+ And when a project hits a wall, we don't panic.
+
+6
+00:00:14,800 --> 00:00:18,160
+ We grab the right framework, the right model, the right question
+
+7
+00:00:18,160 --> 00:00:20,640
+ and suddenly everything makes sense again.
+
+8
+00:00:20,640 --> 00:00:24,320
+ If your brain works like this, you're already thinking like a consultant.
+
+9
+00:00:24,320 --> 00:00:26,640
+ You just need tools.
+

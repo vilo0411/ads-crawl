@@ -1,0 +1,36 @@
+1
+00:00:00,000 --> 00:00:03,840
+ You ever sit in a meeting and just hope your logic holds up?
+
+2
+00:00:04,140 --> 00:00:07,780
+ You did the research, you made the slides, it sounds right.
+
+3
+00:00:08,100 --> 00:00:12,240
+ Then one question hits and everything starts falling apart.
+
+4
+00:00:12,540 --> 00:00:14,460
+ Because deep down, you're guessing.
+
+5
+00:00:15,040 --> 00:00:18,480
+ That's not a knowledge problem, that's a system problem.
+
+6
+00:00:18,860 --> 00:00:25,300
+ Top consultants don't guess, they define the problem, break it down, analyze it, prioritize it.
+
+7
+00:00:25,300 --> 00:00:27,640
+ Same problems, different approach.
+
+8
+00:00:28,020 --> 00:00:30,380
+ This is Consulting Management Explained.
+
+9
+00:00:30,680 --> 00:00:32,700
+ Stop guessing, start solving.
+

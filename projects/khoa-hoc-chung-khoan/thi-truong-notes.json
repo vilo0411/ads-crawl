@@ -1,0 +1,203 @@
+{
+ "lead": "Thị trường QC Facebook Ads cho khoá học chứng khoán và tài chính tại Việt Nam, so 2 lần cào Meta Ad Library: <b>22/11</b> và <b>15/12/2026</b>. Phân tích từ trên xuống: thị trường chia thành 5 cụm → mỗi cụm nhắm ai, nói gì, làm creative gì, chốt thế nào → đi sâu vào cụm chính (đào tạo chứng khoán + CTCK), nơi DSC cạnh tranh → việc DSC nên làm.",
+ "stages": {
+  "tong": [
+   "Tổng quan",
+   ""
+  ],
+  "doituong": [
+   "Đối tượng",
+   "Cụm CK nhắm nhà đầu tư đang chơi; chứng chỉ nhắm người làm kế toán"
+  ],
+  "quymo": [
+   "Quy mô & nhịp",
+   "Chứng chỉ chiếm 56% mẫu; cụm CK chỉ 55 mẫu"
+  ],
+  "thongdiep": [
+   "Thông điệp",
+   "Cụm CK nói phương pháp; chứng chỉ nói sự nghiệp"
+  ],
+  "creative": [
+   "Creative",
+   "Ảnh lộ trình bền; poster sự kiện sống ngắn"
+  ],
+  "pheu": [
+   "Phễu",
+   "70% mẫu là BOFU; cụm CK 90% BOFU, CTCK 71% MOFU"
+  ],
+  "cumchinh": [
+   "Cụm chính",
+   "9 brand, mỗi bên 1 kiểu; chưa ai làm testimonial"
+  ],
+  "apdung": [
+   "Áp dụng",
+   "Khoá tân thủ miễn phí + lộ trình rõ"
+  ],
+  "chot": [
+   "Chốt & trang đích",
+   "Đa số về landing; Messenger giữ mẫu lâu hơn"
+  ]
+ },
+ "q": {
+  "q0": {
+   "stage": "tong",
+   "q": "Thị trường chia thành những cụm nào, mỗi cụm bán gì cho ai?",
+   "related": [
+    "q1",
+    "q3",
+    "q10"
+   ],
+   "concl": "5 cụm, khác nhau rõ về khách hàng. <b>Chứng chỉ & nghề tài chính</b> lớn nhất (188 mẫu, 57%), gần như là SAPP (139 mẫu). <b>Đào tạo đầu tư CK</b> chỉ 50 mẫu từ 7 brand, AYP chiếm 40%. <b>CTCK dùng đào tạo</b> mới có FireAnt và HDSecurities (7 mẫu). Forex / vàng và quản trị là cụm tham chiếu.",
+   "apply": "DSC cạnh tranh trong 2 cụm nhỏ nhất (57 mẫu cộng lại), nơi chưa có brand nào áp đảo. Không cần so quy mô với SAPP."
+  },
+  "q1": {
+   "stage": "doituong",
+   "q": "Mỗi cụm nhắm ai?",
+   "related": [
+    "q10",
+    "q11"
+   ],
+   "concl": "<b>Đào tạo đầu tư CK</b> nói với <b>nhà đầu tư đang giao dịch</b> (58% mẫu), người mới (38%) và người muốn quản lý tiền cá nhân (30%). <b>CTCK</b> nhắm nhà đầu tư đang giao dịch (71%) và người mới (29%). <b>Chứng chỉ</b> nhắm người làm kế toán – tài chính (80%) và sinh viên (24%). <b>Quản trị</b> nhắm quản lý / chủ doanh nghiệp (80%). Cụm CK chia đều học online và học tại lớp; quản trị gần như chỉ học tại lớp.",
+   "apply": "Người mới chỉ xuất hiện trong 38% mẫu cụm CK. Khoá tân thủ của DSC nói thẳng với người mới là nhóm còn ít người gọi tên (nên thử)."
+  },
+  "q2": {
+   "stage": "pheu",
+   "q": "Mỗi cụm dồn mẫu vào tầng phễu nào (TOFU / MOFU / BOFU)?",
+   "related": [
+    "q4",
+    "q6",
+    "q10"
+   ],
+   "concl": "Toàn thị trường, <b>70% mẫu là BOFU</b> (kêu đăng ký / tư vấn / nói giá), 20% MOFU, chỉ 10% TOFU. <b>Cụm đào tạo CK dồn 90% vào BOFU</b>, gần như không có mẫu nuôi (MOFU 8%, TOFU 2%); quản trị cũng vậy (92%). Ngược lại, <b>CTCK (FireAnt) 71% là MOFU</b>: mời học miễn phí trước rồi mới bán. Chứng chỉ chia đều nhất: BOFU 60%, MOFU 28%, TOFU 12% (SAPP dùng tài liệu miễn phí và bài viết để nuôi). Mẫu TOFU được giữ lâu hơn: trung vị 21 ngày, so với 11 ngày ở BOFU.",
+   "apply": "Cụm CK đang bán thẳng cho người lạ. DSC có thể khác biệt bằng phễu 2 bước: MOFU = khoá tân thủ / livestream miễn phí, BOFU = mời mở tài khoản sau buổi học; thêm 1–2 mẫu TOFU kiến thức ngắn để nuôi tệp xem video (nên thử)."
+  },
+  "q3": {
+   "stage": "quymo",
+   "q": "Cụm nào chạy nhiều, cụm nào giữ mẫu lâu, cụm nào thay mẫu nhanh?",
+   "related": [
+    "q6",
+    "q10"
+   ],
+   "concl": "Toàn thị trường, <b>69% mẫu ngày 22/11 đã tắt sau 23 ngày</b>. <b>Cụm CK thay mẫu nhanh nhất</b>: trung vị 5 ngày, 66% mẫu mới chạy ≤ 7 ngày, 57/79 mẫu cũ đã tắt. Forex / vàng giữ mẫu lâu nhất (trung vị 29 ngày, 46% ≥ 30 ngày). Chứng chỉ và quản trị ở giữa (trung vị 12–15 ngày).",
+   "apply": "Cụm CK đang ở giai đoạn thử nhiều, chưa tìm ra mẫu thắng. DSC nên chuẩn bị 6–8 mẫu cho đợt đầu và xem lại sau 7 ngày."
+  },
+  "q4": {
+   "stage": "thongdiep",
+   "q": "Mỗi cụm nói gì?",
+   "related": [
+    "q5",
+    "q11"
+   ],
+   "concl": "<b>Cụm CK</b> nói về <b>phương pháp đầu tư cụ thể</b> (64%), uy tín giảng viên (48%) và AI (46%). <b>Chứng chỉ</b> nói về sự nghiệp / thu nhập (38%) và AI (35%). CTCK nói về người mới và phương pháp. Ở cả cụm CK + CTCK, “thoát phụ thuộc phím hàng” chỉ có 4 mẫu, “nỗi sợ thua lỗ” 8 mẫu. Xét tầng phễu: ở cụm chính, gần như mọi thông điệp đều nằm ở BOFU (75–92%); chỉ “thoát phụ thuộc phím hàng” có một nửa ở MOFU. Toàn thị trường, “thời điểm thị trường” và “người mới” là 2 thông điệp hay dùng để nuôi (MOFU 38% và 28%).",
+   "apply": "“Tự ra quyết định, không phụ thuộc phím hàng” là góc ít người dùng và hợp với vai trò CTCK (nên thử). Tránh đua góc AI: đã đông, và hứa “AI đặt lệnh thay” có rủi ro tuân thủ."
+  },
+  "q5": {
+   "stage": "thongdiep",
+   "q": "Mỗi cụm mồi khách bằng ưu đãi gì?",
+   "related": [
+    "q4",
+    "q8"
+   ],
+   "concl": "<b>CTCK</b> mồi rõ nhất: 71% mẫu là <b>học miễn phí</b>. <b>Cụm CK</b> ít nêu ưu đãi: chỉ 14% có học thử, 14% có tư vấn lộ trình. <b>Chứng chỉ</b> mồi bằng tư vấn lộ trình (28%) và học thử (26%). Forex / vàng là cụm duy nhất dùng hạn chót (21%) và giảm học phí (12%) đáng kể.",
+   "apply": "Học miễn phí là chuẩn của CTCK, nên khoá tân thủ miễn phí của DSC không lép vế. Điểm khác biệt nằm ở thông điệp và ở bước sau buổi học."
+  },
+  "q6": {
+   "stage": "creative",
+   "q": "Mỗi cụm dùng creative gì, loại nào được giữ chạy lâu?",
+   "related": [
+    "q7",
+    "q11"
+   ],
+   "concl": "Mỗi cụm có một kiểu chủ đạo: <b>cụm CK</b> dùng ảnh trích dẫn (Curriculum Static 24%) và ảnh trích dẫn (Quote Static 22%, gần như chỉ AYP); <b>chứng chỉ</b> dùng poster khai giảng, Talking Head, ảnh lộ trình; <b>quản trị</b> dùng Program Banner (65%). Xét độ bền toàn thị trường: <b>ảnh lộ trình (Curriculum Static) 42% chạy ≥ 30 ngày</b>, Offer Static 43%; poster sự kiện chỉ 4%, Quote Static 0%. Xét tầng phễu: ảnh lộ trình gần như toàn BOFU (98%); <b>Lead Magnet Mockup là loại duy nhất thiên về TOFU/MOFU</b> (91%); Offer Static và poster sự kiện chia giữa MOFU và BOFU.",
+   "apply": "Làm 1 bộ ảnh lộ trình khoá tân thủ để chạy dài; poster buổi livestream dùng theo đợt, chỉ đổi ngày giờ."
+  },
+  "q7": {
+   "stage": "creative",
+   "q": "Mẫu nào đang chạy lâu nhất trong từng cụm?",
+   "related": [
+    "q6",
+    "q3"
+   ],
+   "concl": "Mẫu sống lâu nhất ở hầu hết các cụm là ảnh đơn giản nói rõ học gì, mấy buổi, học thế nào: “5 ngày học đầu tư chứng khoán” (1.441 ngày), ảnh lộ trình của Cole.vn, FTMS, Taca, Fintech Bách khoa. Ở Forex / vàng là video cảnh minh hoạ + “chỉ còn 19 vé miễn phí” (Gia Cát Lợi, 118 ngày).",
+   "apply": "DSC nên bắt đầu từ ảnh lộ trình rõ ràng trước khi đầu tư video dựng công phu."
+  },
+  "q8": {
+   "stage": "chot",
+   "q": "Mỗi cụm chốt khách bằng cách nào?",
+   "related": [
+    "q9",
+    "q5"
+   ],
+   "concl": "Landing có form là cách chốt chính của cụm CK (60%), CTCK (71%) và chứng chỉ (44%). <b>Quản trị chốt bằng form ngay trên Facebook</b> (68%). Messenger chiếm 36% cụm CK (Cole.vn, Da Vinci). Toàn thị trường, mẫu dẫn về Messenger có 38% chạy ≥ 30 ngày, landing chỉ 11%.",
+   "apply": "Mẫu Messenger được giữ lâu hơn, nhưng chưa phải bằng chứng hiệu quả. Nên test song song form Facebook ngắn và Messenger có kịch bản tự động."
+  },
+  "q9": {
+   "stage": "chot",
+   "q": "Sau cú bấm, trang đích của từng cụm ra sao?",
+   "related": [
+    "q8"
+   ],
+   "concl": "Đã đọc trang đích của mọi link đang chạy (đếm theo website). Cụm CK: 5/6 website có form và Meta Pixel. CTCK (FireAnt) dẫn về trang khoá học, không có form đăng ký trên trang. Chứng chỉ và quản trị trộn landing, bài viết và trang Facebook; SAPP dùng bài viết để nuôi trước khi mời đăng ký.",
+   "apply": "Trang đăng ký của DSC cần form ngắn và gắn Meta Pixel + Conversions API từ ngày đầu để đo đăng ký học."
+  },
+  "q10": {
+   "stage": "cumchinh",
+   "q": "Trong cụm chính, mỗi brand làm gì?",
+   "related": [
+    "q1",
+    "q11",
+    "q13"
+   ],
+   "concl": "9 brand, mỗi bên một công thức. <b>AYP</b> (20 mẫu): ảnh trích dẫn người thật, nhắm người muốn quản lý tiền, về landing, mẫu đang chạy có trung vị 2–3 ngày. <b>Cole.vn</b> (12): ảnh lộ trình Quant, nhắm nhà đầu tư đang giao dịch, chốt Messenger, <b>9/12 mẫu chạy ≥ 30 ngày, brand duy nhất giữ mẫu</b>. <b>Nguyễn Ngọc Nghĩa</b> (10): cảnh hội thảo đông người, AI trading. <b>FireAnt</b> (6): “học chứng khoán hoàn toàn miễn phí”, về landing, phần lớn là MOFU. Các brand cụm CK còn lại gần như toàn BOFU.",
+   "apply": "Brand gần DSC nhất là FireAnt (CTCK, học miễn phí). Cách giữ mẫu đáng học là của Cole.vn: ảnh lộ trình + Messenger."
+  },
+  "q11": {
+   "stage": "cumchinh",
+   "q": "Trong cụm chính, ô đối tượng × creative nào còn trống?",
+   "related": [
+    "q1",
+    "q6",
+    "q12"
+   ],
+   "concl": "Cụm chính chưa có <b>mẫu học viên kể lại (Student Testimonial) hay khoe kết quả (Proof / Results) nào</b>. Người mới được nói tới qua poster sự kiện, ảnh trích dẫn, cảnh hội thảo; chưa có ai dùng Talking Head chuyên gia giảng cho người mới, trừ 1 mẫu FireAnt.",
+   "apply": "Ô nên thử: Talking Head chuyên gia DSC nói với người mới, và học viên tân thủ kể “trước đây hỏi phím hàng, giờ tự đọc được cổ phiếu”. Tránh khoe lãi."
+  },
+  "q12": {
+   "stage": "apdung",
+   "q": "DSC nên vào thị trường bằng đối tượng, thông điệp, creative và phễu nào?",
+   "related": [
+    "q1",
+    "q4",
+    "q11",
+    "q13"
+   ],
+   "concl": "Dữ liệu chỉ cho thấy đối thủ giữ mẫu nào lâu, không cho thấy chi phí. Các đề xuất là hướng thử, cần đo bằng tài khoản QC của DSC.",
+   "apply": "Đợt 1: 6–8 mẫu, chia đều ngân sách, đo chi phí mỗi đăng ký học và tỉ lệ mở tài khoản sau 14 ngày."
+  },
+  "q13": {
+   "stage": "apdung",
+   "q": "Nên theo dõi brand nào định kỳ?",
+   "related": [
+    "q10",
+    "q3"
+   ],
+   "concl": "Cào lại 2–4 tuần/lần. Mẫu sống ≥ 30 ngày là mẫu đối thủ chọn giữ, đáng học trước.",
+   "apply": "Ưu tiên 3 brand gần DSC nhất: FireAnt, HDSecurities, Cole.vn."
+  }
+ },
+ "limits": [
+  "Meta Ad Library ở Việt Nam chỉ hiện QC đang chạy. “Độ bền” là số ngày QC còn sống đã chạy (thiên lệch về mẫu sống sót); “mẫu đã tắt” là mẫu có ngày 22/11 nhưng không còn ngày 15/12.",
+  "Không có chi phí, lượt hiển thị hay kết quả. Chạy lâu được dùng làm tín hiệu thay thế cho hiệu quả.",
+  "Đếm theo mẫu (collation_id); một mẫu có thể nhân nhiều QC. Mẫu đổi ID khi brand tạo lại QC, nên một phần “mẫu tắt + mẫu mới” là thay bản.",
+  "Đối tượng mục tiêu suy từ câu chữ QC (QC gọi ai, nói nỗi đau của ai). Ad Library Việt Nam không công bố tuổi, giới, vị trí nhắm thật.",
+  "Tầng phễu (TOFU / MOFU / BOFU) suy từ việc QC yêu cầu người xem làm: nút, trang đích, ưu đãi trong chữ. Ad Library không cho biết mục tiêu chiến dịch thật.",
+  "Creative type gán tay theo ảnh thumbnail (690 mẫu). Thông điệp và ưu đãi gán tự động theo chữ, có thể sót câu viết lạ.",
+  "Chỉ tính QC nói về đào tạo; bỏ QC sàn / mở tài khoản và mẫu lạc đề của brand đào tạo. Page “Chuyên gia chứng khoán: NCB” có dấu hiệu lừa đảo, không đưa vào số liệu.",
+  "Lượt cào 15/12 chạy trên máy cục bộ, không bị giới hạn 30 QC/page như lượt 08/12. Đặng Trọng Khang, AutoTrade và một số page trả về 0 QC; đã kiểm tra lại trên Ad Library.",
+  "Trang đích: đọc lại 15/12 cho mọi link đang chạy (thêm 78 link).",
+  "LITADO: 8 mẫu khoá “Facebook Marketing AI” cho chủ shop bị loại vì lạc đề, chỉ giữ 2 mẫu Money Master.",
+  "AYP: 5 mẫu bị loại vì trang đích (đọc lại 15/12) là khoá không phải đầu tư: hướng nghiệp Career Navigation, kỹ năng mềm Awaken Your Power, quản lý đội nhóm The Underground Leader."
+ ],
+ "q12_body": "<table><tr><th>Lớp</th><th>Đề xuất</th><th>Bằng chứng</th><th>Mức tin cậy</th></tr><tr><td>Đối tượng</td><td>Người mới / F0 muốn tự đầu tư, chưa có phương pháp</td><td>Chỉ 38% mẫu cụm CK nói với người mới; CTCK FireAnt cũng nhắm nhóm này</td><td>Nên thử</td></tr><tr><td>Phễu</td><td>2 bước: MOFU = khoá tân thủ / livestream miễn phí; BOFU = mời mở tài khoản sau buổi học; thêm 1–2 mẫu TOFU kiến thức</td><td>Cụm CK 90% BOFU; CTCK FireAnt 71% MOFU; mẫu TOFU trung vị 21 ngày so với 11 ngày ở BOFU</td><td>Nên thử</td></tr><tr><td>Mồi</td><td>Khoá tân thủ livestream miễn phí, không bắt mở tài khoản trước</td><td>71% mẫu cụm CTCK mồi bằng học miễn phí (FireAnt)</td><td>Trung bình</td></tr><tr><td>Thông điệp</td><td>“Tự ra quyết định, không phụ thuộc phím hàng”; phụ: người mới bắt đầu từ 0</td><td>Chỉ 5 mẫu nhóm chính dùng góc phím hàng; người mới có 26 mẫu</td><td>Nên thử</td></tr><tr><td>Creative chạy dài</td><td>Ảnh lộ trình khoá tân thủ (Curriculum Static)</td><td>42% mẫu loại này chạy ≥ 30 ngày; Cole.vn 9/12 mẫu ≥ 30 ngày</td><td>Trung bình</td></tr><tr><td>Creative theo đợt</td><td>Poster buổi livestream (Event Poster), chỉ đổi ngày giờ</td><td>48 mẫu, chỉ 4% ≥ 30 ngày: dùng theo đợt</td><td>Trung bình</td></tr><tr><td>Creative khác biệt</td><td>Talking Head chuyên gia DSC + 1–2 mẫu học viên kể lại</td><td>Cụm chính chưa có mẫu testimonial nào; FTMS có 3 mẫu, trung vị 78 ngày</td><td>Nên thử</td></tr><tr><td>Chốt</td><td>Test song song form Facebook ngắn và Messenger tự động</td><td>Messenger 38% mẫu ≥ 30 ngày, landing 11%</td><td>Nên thử</td></tr><tr><td>Tránh</td><td>Hứa lợi nhuận, “AI đặt lệnh thay”, khoe lãi học viên, neo giá ảo</td><td>Rủi ro tuân thủ với CTCK</td><td>—</td></tr></table>",
+ "q13_body": "<table><tr><th>Brand</th><th>Vì sao theo dõi</th></tr><tr><td><b>FireAnt</b></td><td>CTCK mồi bằng “học chứng khoán hoàn toàn miễn phí”, 6 mẫu, giống mô hình DSC nhất</td></tr><tr><td><b>HDSecurities</b></td><td>CTCK có học viện riêng (HD Academy); đã co từ 4 xuống 1 mẫu</td></tr><tr><td><b>Cole.vn · Quant</b></td><td>Brand nhóm chính duy nhất giữ mẫu: 9/12 mẫu ≥ 30 ngày, ảnh lộ trình + Messenger</td></tr><tr><td><b>AYP · Nguyễn Hữu Trí</b></td><td>Nhiều mẫu nhất nhóm chính (25), thay mẫu liên tục; xem mẫu nào được giữ</td></tr><tr><td><b>SAPP Academy</b></td><td>42% mẫu toàn thị trường; bộ máy tài liệu miễn phí + tư vấn lộ trình để học cách nuôi lead</td></tr><tr><td><b>FTMS Global</b></td><td>Mẫu sống lâu nhất (tới 239 ngày) và có testimonial học viên; vừa cắt từ 59 xuống 22 mẫu</td></tr></table>"
+}

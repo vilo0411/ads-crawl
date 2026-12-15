@@ -1,0 +1,15 @@
+{
+  "_note": "Business Explained (EN, bán ebook PDF). Thứ tự = độ ưu tiên khi chọn chủ đề chính.",
+  "Mục lục / liệt kê nội dung sách": "table of contents|part \\d|chapter|\\b\\d{2,3}\\+? (frameworks|templates|tools|models|chapters|pages|lessons)",
+  "Template / checklist / toolkit": "template|checklist|toolkit|cheat ?sheet|swipe file|worksheet|playbook|blueprint",
+  "Giá / giảm giá / bundle": "\\$\\d|\\d+ ?% off|discount|sale|bundle|limited time|only today|was \\$|save \\d|black friday|cyber monday|christmas|holiday",
+  "Quiz / lead magnet": "quiz|assessment|free (guide|pdf|download|ebook)|readiness",
+  "Framework MBA / consulting": "mba|consult|mckinsey|bcg|bain|harvard|framework|mece|swot|porter|okr|kpi",
+  "Kỹ năng sự nghiệp / thăng tiến": "career|promotion|manager|leader|leadership|salary|interview|resume|job",
+  "Khởi nghiệp / kinh doanh riêng": "entrepreneur|startup|side hustle|small business|founder|own business|solopreneur",
+  "Tài chính / đầu tư": "finance|financial|invest|accounting|valuation|cash ?flow|balance sheet|excel",
+  "Marketing / bán hàng": "marketing|sales|copywriting|branding|funnel|customer|persuasion|negotiat",
+  "AI / ChatGPT": "\\bai\\b|chatgpt|prompt|artificial intelligence|automation",
+  "Social proof": "\\d{2,3},?\\d{3}\\+? (professionals|readers|students|customers|copies)|bestsell|reviews?|rated|trusted by",
+  "Instant download / tiện": "instant (pdf )?download|download (your|now|today)|read (it )?in|minutes|one weekend|digital"
+}

@@ -1,0 +1,129 @@
+{
+  "lead": "Business Explained (fanpage letsexplainbusiness) bán ebook kinh doanh tiếng Anh, giá $39–$99, qua website riêng. Báo cáo dựng lại toàn bộ hệ thống Facebook Ads của họ theo từng bước phễu: <b>ai xem → nói gì → bằng creative nào → dẫn về đâu → bán bằng offer nào → vận hành ra sao</b>. Mỗi mục là 1 câu hỏi, có chart/bảng, kết luận và việc nên làm cho cuốn sách của bạn.",
+
+  "stages": {
+    "tong": ["Tổng quan", "Phễu đầy đủ trong 1 sơ đồ"],
+    "doituong": ["Đối tượng", "Nhắm rộng; Meta tự tìm ra nam 35–54"],
+    "thongdiep": ["Thông điệp", "Product-led: 61% reach"],
+    "creative": ["Creative", "Product Demo: 79% reach, sống lâu nhất"],
+    "dich": ["Đích đến", "Product Page trước, Quiz sau"],
+    "offer": ["Offer", "$39 → $79 → $99 + upsell ngay ở checkout"],
+    "vanhanh": ["Vận hành", "Tung nhiều, 50% bị tắt trong 3 ngày"],
+    "apdung": ["Áp dụng", "Làm gì cho sách của bạn"]
+  },
+
+  "q": {
+    "q0": {
+      "stage": "tong",
+      "q": "Business Explained bán sách bằng Facebook Ads như thế nào?",
+      "concl": "Có 3 đường vào, cùng kết thúc ở một trang checkout duy nhất có upsell. <b>Đường chính là QC → trang 1 cuốn sách</b>: chiếm 56% reach hiện tại với chỉ 38/219 QC, và chạy liên tục 19 tháng. Quiz là đường mới (từ 07/2026), đang được test dày (150 QC). Advertorial đã thử rồi bỏ.",
+      "apply": "Bắt đầu bằng đường đơn giản nhất: <b>QC Product Demo → trang sách → checkout 1 trang có upsell</b>. Quiz và advertorial để sau, khi đã có đơn đều.",
+      "related": ["q7", "q9", "q10"]
+    },
+    "q1": {
+      "stage": "doituong",
+      "q": "Họ nhắm ai, và Meta thực sự đưa QC tới ai?",
+      "concl": "Cả 203/203 QC ở EU đều nhắm <b>Worldwide, 18–65+, mọi giới</b>, không dùng sở thích. Người thực sự xem do thuật toán tìm: <b>75% nam, 58% ở 35–54 tuổi</b>; nhóm lớn nhất là nam 35–44 (23%). Anh chiếm 24% reach EU + Anh.",
+      "apply": "Nhắm rộng, để creative tự chọn người. Điều kiện là pixel + Conversions API đã gửi sự kiện Purchase, để Meta học từ đơn hàng. Viết creative cho nam 35–54 làm văn phòng / quản lý.",
+      "related": ["q2", "q4"]
+    },
+    "q2": {
+      "stage": "doituong",
+      "q": "Gọi đích danh 1 nhóm người trong QC có giúp không?",
+      "concl": "Ít khi giúp. 120/180 mẫu (67%) không gọi tên ai, mang về 78% reach và 18/20 mẫu top. Gọi tên chỉ thắng 1 chỗ: nhân viên văn phòng × Problem-led (mẫu #2, 38.406 reach). Gọi nhóm nào thì người xem vẫn là 71–85% nam, 58–66% ở 35–54 tuổi.",
+      "apply": "Mẫu đầu tiên không cần gọi tên ai: cho xem sách là đủ. Nếu gọi tên, dùng tình huống công sở cụ thể (bị hỏi vặn trong họp) thay vì chức danh.",
+      "related": ["q1", "q3"]
+    },
+    "q3": {
+      "stage": "thongdiep",
+      "q": "Angle nào kéo reach, angle nào chỉ tốn công?",
+      "concl": "<b>Product-led</b> (cho xem bên trong sách): 39 mẫu nhưng 61% reach, 127 reach/mẫu/ngày. <b>Offer / Urgency</b> có nhiều mẫu nhất (52) nhưng chỉ 13,5% reach, 29/ngày. Identity / Aspiration (21 mẫu) và Authority (6 mẫu) gần như không chạy (0,3–0,5% reach).",
+      "apply": "70% mẫu đợt đầu nên là Product-led, phần còn lại thử Problem-led. Chưa làm mẫu Offer khi chưa có mùa sale.",
+      "related": ["q4", "q6"]
+    },
+    "q4": {
+      "stage": "creative",
+      "q": "Creative type nào đang thắng?",
+      "concl": "<b>Product Demo</b> (tay lật sách in, quay điện thoại) chiếm 79% reach với 50/180 mẫu, 127 reach/mẫu/ngày: gấp hơn 2 lần Founder Letter (55), loại đứng thứ 2. Trong Product Demo, bản <b>chỉ có nhạc + chữ</b> (33 mẫu, 141/ngày) hơn bản có voiceover (16 mẫu, 103/ngày). Talking Head, Lifestyle Photo, Illustrated chỉ 4–9/ngày.",
+      "apply": "Creative chủ lực: Product Demo quay sách in, không cần giọng nói. Voiceover chỉ thêm làm biến thể của bản thắng.",
+      "related": ["q5", "q6", "q14"]
+    },
+    "q5": {
+      "stage": "creative",
+      "q": "Creative nào được giữ chạy lâu nhất trong 19 tháng?",
+      "concl": "Xét 694 QC tung trước 15/10/2026: <b>Product Demo sống trung vị 39 ngày</b>, 32% chạy ≥ 90 ngày, dài nhất 412 ngày. Talking Head (10 ngày), Product Render 3D/AI (9 ngày), Skit / Story (6 ngày) bị tắt sớm hơn nhiều. Native / Lo-fi sống lâu hơn (trung vị 62 ngày) nhưng chỉ có 9 QC, và hiện chỉ đạt 3% reach. Họ đã thử đủ loại suốt 19 tháng, nhưng chỉ Product Demo vừa nhiều mẫu, vừa sống lâu, vừa có reach cao.",
+      "apply": "Đây là bằng chứng mạnh nhất trong báo cáo. Dồn công sức vào Product Demo, không làm render 3D/AI hay talking head ở đợt đầu.",
+      "related": ["q4", "q11"]
+    },
+    "q6": {
+      "stage": "creative",
+      "q": "Câu hook 2 giây đầu nào đã được chứng minh?",
+      "concl": "Họ giữ nguyên cảnh lật sách, chỉ đổi <b>câu chữ trên màn hình</b>. Nhiều câu chạy 280–380 ngày. Hook gồm 3 kiểu: lời hứa (“The guide every consultant wishes they had on day one”), nỗi đau ngắn (“Problem: too many tasks!”), mệnh lệnh 2 vế (“No guessing. No fluff.”).",
+      "apply": "Quay 1 lần, xuất 6–10 bản chỉ khác câu chữ 2 giây đầu. Dùng khung ở cột cuối của bảng.",
+      "related": ["q4", "q14"]
+    },
+    "q7": {
+      "stage": "dich",
+      "q": "QC dẫn về đâu, và thay đổi thế nào qua từng tháng?",
+      "concl": "10 tháng đầu chỉ có Product Page và Bundle Page. <b>Advertorial</b> thử từ 03/2026 (104 QC), trung vị sống 7 ngày, nay còn 1: đã bỏ. <b>Quiz Funnel</b> từ 07/2026, tăng vọt 11–12/2026 (323 QC), hiện là 150/219 QC đang chạy, nhưng chưa chứng minh độ bền (trung vị sống 6 ngày). Product Page vẫn bền nhất: trung vị 39 ngày.",
+      "apply": "Đích đầu tiên là Product Page. Quiz là bước tối ưu khi đã có nhiều sản phẩm để gợi ý, chưa phải điểm khởi đầu.",
+      "related": ["q8", "q9"]
+    },
+    "q8": {
+      "stage": "dich",
+      "q": "Mỗi đích nhận loại creative nào, và đạt reach bao nhiêu?",
+      "concl": "Product Page: 38 QC nhưng 56% reach, vì nhận mẫu #1 và #3 (Product Demo). Quiz: 150 QC, 38% reach, nhận đủ 10 loại creative (đang test). Bundle Page: chủ yếu Offer Static, 7% reach. Bỏ 3 mẫu đầu ra thì QC dẫn về Product Page chỉ 13 reach/QC/ngày, Quiz 28: <b>reach do creative quyết định, không do đích</b>.",
+      "apply": "Đừng đánh giá đích qua reach. Khi chạy thật, so đích bằng chi phí/đơn (CPA) trên cùng một creative.",
+      "related": ["q4", "q7"]
+    },
+    "q9": {
+      "stage": "offer",
+      "q": "Sau khi bấm QC, người xem đi qua những bước nào?",
+      "concl": "Mọi đường đều về <b>checkout 1 trang</b>: thêm vào giỏ là sang thẳng checkout, không có trang giỏ riêng. Express checkout (Apple Pay, Google Pay, Link) nằm trên cùng; chỉ hỏi email + họ tên; ô nhận email tick sẵn. Ngay trong checkout có banner <b>“Last Call” đếm ngược 3 phút</b> mời nâng lên gói $99.",
+      "apply": "Checkout 1 trang + ví điện tử + upsell 1 chạm (sách + bộ template). Thu email ngay ở checkout để gửi email sau mua (họ dùng Klaviyo), nhưng <b>không nên tick sẵn ô đồng ý</b>: khách ở EU/Anh cần đồng ý chủ động theo GDPR.",
+      "related": ["q10", "q0"]
+    },
+    "q10": {
+      "stage": "offer",
+      "q": "Giá và offer được dựng ra sao?",
+      "concl": "Trang sản phẩm bắt người xem chọn 1 trong 3 bậc ngay tại chỗ: $39 sách lẻ · $79 5 sách (gạch $99) · $99 toàn bộ 70 sản phẩm (gạch $659 / $196, “$4.974 nếu mua lẻ”). Bậc $99 làm $39 trông rẻ, $79 nằm giữa để $99 trông lời. Đồng hồ đếm ngược ~1h19m xuất hiện lại mỗi lần mở trang: <b>đếm ngược lặp, không phải hạn thật</b>.",
+      "apply": "Với 1 cuốn: bậc 1 sách $X; bậc 2 sách + checklist/template (họ bán kèm 7 checklist, 9 bộ in). Bảo hành 30 ngày “no questions asked”. Không nên chép đếm ngược giả: dễ mất niềm tin và có thể vi phạm quy định quảng cáo của Meta về khuyến mãi gây hiểu lầm.",
+      "related": ["q9", "q13"]
+    },
+    "q11": {
+      "stage": "vanhanh",
+      "q": "Họ test và tắt mẫu nhanh thế nào?",
+      "concl": "Trong 11/2026 họ tung 641 QC, đã tắt 534. Một nửa bị tắt trong <b>3 ngày</b>, 90% trong 9 ngày. Nhưng QC nào sống qua 14 ngày thì <b>75%</b> chạy tiếp tới ≥ 30 ngày: tuần đầu là vòng loại.",
+      "apply": "Đợt đầu 10–15 mẫu; quyết định tắt/giữ ở ngày 3–7. Mẫu sống qua ngày 14 thì làm biến thể.",
+      "related": ["q5", "q14"]
+    },
+    "q12": {
+      "stage": "vanhanh",
+      "q": "Họ chạy theo mùa ra sao?",
+      "concl": "Có một lớp QC chạy nền quanh năm (Product Demo → Product Page), và các đợt sale dồn dập gắn với dịp lễ: Black Friday, Giáng sinh, Phục sinh, Father's Day, 4/7, sinh nhật thương hiệu. Black Friday 2025 chỉ 33 QC; 11/2026 lên 641 QC. QC sale sống ngắn nhất (trung vị 12 ngày).",
+      "apply": "Lịch của bạn: chạy nền bằng Product Demo; 1–2 đợt sale/năm gắn mùa (Black Friday, đầu năm). Không phát triển creative cho sale khi chưa có lớp chạy nền.",
+      "related": ["q11", "q7"]
+    },
+    "q13": {
+      "stage": "apdung",
+      "q": "Điều gì mang sang được cho sách của bạn, điều gì không?",
+      "concl": "Mang sang được với độ tin cậy cao: Product Demo quay sách in, hook đổi bằng chữ, caption chép mục lục, dồn vào 1 cuốn, nhắm rộng. Không nên chép: gói 70 sản phẩm, quiz chấm điểm, advertorial, đếm ngược giả, QC catalog.",
+      "apply": "Xem cột “Điều kiện” trong bảng: mỗi nguyên tắc cần gì để làm được với 1 cuốn sách mới.",
+      "related": ["q14"]
+    },
+    "q14": {
+      "stage": "apdung",
+      "q": "Đợt test đầu nên chạy thế nào?",
+      "concl": "3 tuần, 10–15 mẫu, gần như tất cả là Product Demo khác nhau ở hook, cùng 1 caption mục lục, dẫn thẳng về Product Page.",
+      "apply": "Kịch bản chi tiết: <a href='brief-sach.md'>brief-sach.md</a>. Gửi tên sách, mục lục, giá, 3–5 trang sơ đồ đẹp nhất để viết câu chữ hoàn chỉnh.",
+      "related": ["q6", "q11", "q13"]
+    }
+  },
+
+  "taxonomy": {
+    "Meta format": [["Single Video", "Video 1 cảnh, thường dọc 9:16"], ["Single Image", "Ảnh tĩnh 1 khung"], ["Carousel", "Nhiều thẻ trượt ngang"], ["Dynamic Creative (DCO)", "Meta tự ghép ảnh/chữ"], ["Catalog (DPA)", "QC tự lấy sản phẩm từ catalog ({{product.name}})"]],
+    "Creative type": [["Product Demo", "Tay cầm/lật sách in hoặc tablet, quay điện thoại, highlight, giấy note; có thể có chữ hoặc voiceover"], ["Talking Head", "Một người (thật hoặc avatar AI) nói vào camera, thường cầm sách"], ["Customer Testimonial", "Khách thật kể lại, phỏng vấn Zoom, ảnh trích review"], ["Founder Letter", "Thư thương hiệu dạng chữ, giọng thân mật (“We're so sorry…”)"], ["Offer Static", "Ảnh lấy giá/giảm giá làm thông điệp chính"], ["Product Render (3D/AI)", "Hộp/chồng sách dựng 3D hoặc AI trong bối cảnh, không lấy giá làm chính"], ["Native / Lo-fi", "Giả giao diện quen: tweet, nhắc việc, hoá đơn, bình luận"], ["Comparison", "So với lựa chọn khác: MBA, consultant, ly cà phê; before/after"], ["Visual Metaphor", "Ảnh ẩn dụ: “break glass”, bẫy CEO, billboard"], ["Skit / Story", "Cảnh diễn có nhân vật, phần lớn dựng AI"], ["Illustrated / Animated", "Tranh vẽ, hoạt hình, motion graphic, infographic"], ["Lifestyle Photo", "Ảnh người/bối cảnh có sách, không giá"]],
+    "Messaging angle": [["Product-led", "Cho xem sản phẩm, để nội dung tự bán"], ["Problem-led", "Mở bằng nỗi đau/tình huống công sở"], ["Identity / Aspiration", "Địa vị, sự nghiệp, “smartest person in the room”"], ["Social Proof", "Khách thật, số người mua, đánh giá"], ["Authority", "Người viết thật không phải AI, vĩ nhân, McKinsey/BCG"], ["Offer / Urgency", "Giảm giá, gói, hạn chót"], ["Value Reframe", "So chi phí: rẻ hơn MBA, consultant, Netflix"], ["Interactive (Quiz)", "Mời làm quiz"]],
+    "Destination": [["Product Page", "Trang 1 cuốn sách có bộ chọn 3 bậc giá"], ["Bundle Page", "Trang gói All Products / Everything Bundle"], ["Advertorial", "Bài viết dài kiểu báo, nhiều CTA về trang sách"], ["Quiz Funnel", "Quiz 7 câu → điểm → offer"]]
+  }
+}

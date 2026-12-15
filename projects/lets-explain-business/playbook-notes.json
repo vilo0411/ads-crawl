@@ -1,0 +1,287 @@
+{
+  "why": "Trang phân tích trước chỉ thấy 219 QC <b>đang chạy</b> ngày 14/12, nên chỉ đo được “được phân phối nhiều” trong 25 ngày gần nhất. Trang này cào thêm <b>toàn bộ lịch sử</b> của fanpage (cả QC đã tắt) để trả lời câu khác: <b>mẫu nào họ giữ chạy hàng tháng</b>. Một QC bị tắt sau 1–3 ngày là mẫu thua; một QC được giữ 200–380 ngày gần như chắc chắn đang có lãi, vì không ai trả tiền 1 năm cho mẫu lỗ. Rồi chuyển thành việc cụ thể cho cuốn sách kinh doanh tiếng Anh của bạn, bán qua landing page riêng.",
+  "tldr": [
+    "<b>Công thức thắng đã có từ 13 tháng trước, không phải mới:</b> video tay lật cuốn sách in Consulting Management Explained, caption chép mục lục, tiêu đề “Instant PDF Download”. 59 phiên bản của nó chạy ≥ 60 ngày, dài nhất 380 ngày (từ 10/2025). 3 mẫu reach cao nhất hiện nay chỉ là bản quay lại của công thức này.",
+    "<b>Dồn vào 1 cuốn chủ lực:</b> họ có 54 ebook nhưng 443/1.489 QC (30%) chỉ bán Consulting Management Explained. Chỉ 10/54 cuốn từng có QC riêng. Bạn có 1 cuốn sách: đây đúng là cách họ làm.",
+    "<b>Tung nhiều, tắt rất nhanh:</b> 11/2026 họ tung 641 QC, đã tắt 534; một nửa bị tắt trong 3 ngày, 90% trong 9 ngày. Nhưng QC nào sống qua 14 ngày thì 75% chạy tiếp tới ≥ 30 ngày. Tuần đầu là vòng loại.",
+    "<b>Phễu đơn giản đi trước, quiz đến sau:</b> 10 tháng đầu họ chỉ dẫn thẳng vào trang sản phẩm. Thử trang bài viết (advertorial) 104 QC từ 03/2026 rồi bỏ (còn 1). Quiz chỉ xuất hiện từ 07/2026, khi đã có 54 sách để gợi ý gói."
+  ],
+  "life_take": [
+    "Trong 694 QC tung trước 15/10/2026 (đủ lâu để biết số phận): trung vị sống 19 ngày; 31% bị tắt trong 7 ngày; 26% chạy ≥ 90 ngày.",
+    "<b>Video và ảnh sống lâu như nhau</b> (trung vị 19 và 20 ngày; ≥ 30 ngày: 44% và 42%). Khác biệt không nằm ở định dạng mà ở <b>nội dung</b>.",
+    "<b>QC giảm giá chết nhanh nhất:</b> trung vị 12 ngày, chỉ 14% sống ≥ 90 ngày. QC mô tả sách + mục lục: 17 ngày, 23%. Ảnh gói sản phẩm không sale: 64 ngày, 41%. Caption mở bằng nỗi đau của Marketing Frameworks (“Most people guess their way through marketing…”): 17 QC tung 05/2025–05/2026 đều sống ≥ 90 ngày (trung vị 238). Nhưng 10 bản tung lại trong 11/2026 đều bị tắt sau 1–6 ngày: một công thức từng thắng có thể hết tác dụng, phải test lại chứ không mặc định thắng.",
+    "Lưu ý: sống lâu ≠ tiêu nhiều. Ảnh gói sống lâu nhưng trong dữ liệu reach hiện tại chỉ đạt 25 reach/mẫu/ngày, có thể đang chạy ngân sách nhỏ, kiểu luôn bật (evergreen). Mẫu tốt nhất là mẫu <b>vừa sống lâu vừa có reach cao</b>: chỉ có video lật sách đạt cả hai."
+  ],
+  "funnel_take": "10 tháng đầu (05/2025–02/2026) chỉ có 2 đích: trang 1 cuốn sách và trang gói. Advertorial (bài viết kiểu “The problem-solving system that top consultants use…”) thử từ 03/2026, 104 QC, trung vị sống 7 ngày, nay còn 1. Quiz từ 07/2026, tăng vọt trong 11–12/2026 (323 QC) và hiện chiếm 150/219 QC đang chạy, nhưng QC quiz bị tắt cũng nhanh nhất (trung vị 1 ngày): họ đang test dày ở đó, chưa chứng minh được độ bền.",
+  "transfer": [
+    [
+      "<b>Product Demo</b> quay sách <b>in</b>, dù bán PDF",
+      "59 phiên bản Consulting Management chạy ≥ 60 ngày (dài nhất 380); 3 mẫu reach cao nhất hiện nay (88.355 / 38.406 / 12.119)",
+      "Cao",
+      "Cần 1 cuốn in thật (in POD 1–2 bản là đủ), bút dạ quang, giấy note. Trong sách phải có trang sơ đồ/framework màu, đáng dừng lại xem."
+    ],
+    [
+      "Hook bằng chữ trên màn hình: giữ cảnh quay, đổi câu",
+      "Cùng chất liệu lật sách nhưng hàng chục câu chữ khác nhau, nhiều câu chạy 280–380 ngày (xem thư viện hook)",
+      "Cao",
+      "Quay 1 lần, xuất 6–10 bản chỉ khác câu chữ 2 giây đầu."
+    ],
+    [
+      "Caption = lời hứa 1 câu + toàn bộ mục lục; tiêu đề về sự tiện",
+      "Caption “… gives you a proven system to solve any business challenge. Table of Contents…” dùng trên 617 QC, chạy tới 380 ngày",
+      "Cao",
+      "Tên chương phải cụ thể, có tên framework/kết quả. Tiêu đề: “Instant PDF Download” hoặc tương đương."
+    ],
+    [
+      "Một cuốn chủ lực",
+      "30% số QC cho 1 cuốn; 44/54 cuốn chưa từng có QC riêng",
+      "Cao",
+      "Bạn có 1 cuốn: dồn toàn lực, không cần chia."
+    ],
+    [
+      "Nhắm rộng (broad), để creative chọn người",
+      "203/203 QC ở EU: Worldwide, 18–65+, mọi giới; Meta tự tìm ra nam 35–54",
+      "Cao",
+      "Cần pixel/Conversions API đã cài trên landing để Meta học từ đơn hàng."
+    ],
+    [
+      "Tung nhiều, tắt nhanh, làm biến thể từ mẫu thắng",
+      "11/2026: 641 QC, 50% tắt trong 3 ngày; sống qua 14 ngày → 75% chạy ≥ 30 ngày",
+      "Trung bình",
+      "Quy mô của bạn nhỏ hơn nhiều: 10–15 mẫu/đợt thay vì hàng trăm, nhưng giữ nhịp quyết định 3–7 ngày."
+    ],
+    [
+      "Không ghi giá trên QC, để trang sản phẩm nói",
+      "3 mẫu đầu không có giá; QC giảm giá sống ngắn nhất (trung vị 12 ngày)",
+      "Trung bình",
+      "Giá chỉ lên QC trong đợt sale theo mùa."
+    ],
+    [
+      "Voiceover Problem-led phủ lên Product Demo",
+      "Chỉ 1 mẫu (#2, 1.536 reach/ngày); chưa có mẫu lời thoại thứ hai vượt 3.000 reach",
+      "Thấp",
+      "Nên thử như biến thể của mẫu lật sách thắng, không làm mẫu riêng từ đầu."
+    ],
+    [
+      "Dịch mẫu thắng sang ngôn ngữ khác",
+      "8 QC tiếng Tây Ban Nha, cả 8 sống 103–399 ngày (trung vị 320)",
+      "Trung bình",
+      "Chỉ làm khi bản tiếng Anh đã ổn và có sách bản dịch."
+    ]
+  ],
+  "not_transfer": [
+    [
+      "Offer Static / Product Render 3D: gói “All 70 products $99 (was $659)”",
+      "Cần kho hàng chục sản phẩm. Bạn có 1 cuốn: thay bằng sách + bộ checklist/template làm bậc giá thứ 2."
+    ],
+    [
+      "Quiz Funnel chấm điểm “Consulting Readiness”",
+      "Họ thêm sau 14 tháng, khi đã có nhiều gói để gợi ý; QC quiz chưa chứng minh độ bền (trung vị sống 1 ngày). Để sau khi đã có đơn ổn định."
+    ],
+    [
+      "Advertorial",
+      "Họ thử 104 QC rồi bỏ; trung vị sống 7 ngày."
+    ],
+    [
+      "Founder Letter “our finance team is not happy” + đếm ngược",
+      "Chỉ hiệu quả khi đang sale và khách đã biết thương hiệu."
+    ],
+    [
+      "Catalog (DPA)",
+      "Cần catalog nhiều sản phẩm."
+    ],
+    [
+      "Đồng hồ đếm ngược lặp lại (~1h19m mỗi lần mở)",
+      "Hạn giả làm mất niềm tin khi khách quay lại, và có thể vi phạm chính sách quảng cáo của Meta về khuyến mãi gây hiểu lầm."
+    ]
+  ],
+  "hooks": [
+    [
+      "The guide every consultant wishes they had on day one",
+      "Chữ trên video lật sách, 10/2025",
+      "380 ngày",
+      "The [guide] every [vai trò] wishes they had on day one"
+    ],
+    [
+      "Every solution starts with clarity.",
+      "Chữ trên video lật sách, 11/2025",
+      "372 ngày",
+      "Every [kết quả] starts with [nguyên lý trong sách]."
+    ],
+    [
+      "Cut waste. Keep quality high.",
+      "Chữ trên trang framework Lean",
+      "372 ngày",
+      "[Động từ] [vấn đề]. [Động từ] [kết quả]. (2 mệnh lệnh ngắn, đặt trên trang framework)"
+    ],
+    [
+      "No guessing. No fluff.",
+      "Chữ trên trang sơ đồ",
+      "340 ngày",
+      "No [điều người đọc ghét]. No [điều người đọc ghét]."
+    ],
+    [
+      "Why can't we communicate the problem clearly?",
+      "Chữ trên bìa sách cầm tay",
+      "340 ngày",
+      "Why can't we [việc công sở hay vấp]?"
+    ],
+    [
+      "Discover the hidden hack consultants use to organize any problem",
+      "Chữ trên bìa sách",
+      "302 ngày",
+      "The hidden [method] [chuyên gia] use to [kết quả]"
+    ],
+    [
+      "Client throws a problem at you…",
+      "Chữ trên bìa sách",
+      "297 ngày",
+      "[Sếp / khách] throws [tình huống] at you…"
+    ],
+    [
+      "Problem: too many tasks!",
+      "Chữ trên bìa sách",
+      "297 ngày",
+      "Problem: [nỗi đau 3 chữ]!"
+    ],
+    [
+      "How consultants think,",
+      "Người mặc vest cầm sách nói vào camera",
+      "287 ngày",
+      "How [chuyên gia] think"
+    ],
+    [
+      "Most people guess their way through marketing and then wonder why it's not working.",
+      "Câu mở caption, Marketing Frameworks",
+      "17 QC sống 90–252 ngày (bản tung lại 11/2026 tắt sau ≤ 6 ngày)",
+      "Most people guess their way through [lĩnh vực] and then wonder why it's not working."
+    ],
+    [
+      "Know your position. Stay ahead.",
+      "Chữ trên mẫu #1 hiện tại (chỉ nhạc)",
+      "3.534 reach/ngày",
+      "Know your [X]. Stay ahead."
+    ],
+    [
+      "You ever sit in a meeting and just hope your logic holds up?",
+      "Câu thoại mở mẫu #2",
+      "1.536 reach/ngày",
+      "You ever [tình huống công sở] and just hope [nỗi lo]?"
+    ],
+    [
+      "Turn chaos into control.",
+      "Chữ trên mẫu #3",
+      "527 reach/ngày",
+      "Turn [trạng thái xấu] into [trạng thái tốt]."
+    ],
+    [
+      "Be the Smartest Person in the Room",
+      "Tiêu đề, mẫu mới 12/2026",
+      "197 reach/ngày sau 5 ngày (chưa chắc)",
+      "Be the [vị thế mong muốn] in the room"
+    ]
+  ],
+  "scripts": [
+    {
+      "name": "K1 · Product Demo, chỉ nhạc + chữ (công thức chạy 380 ngày + mẫu #1)",
+      "evidence": "Mẫu #1 (88.355 reach, 3.534/ngày) và hàng chục phiên bản chạy 200–380 ngày",
+      "beats": [
+        [
+          "0–2s",
+          "Cận bìa sách hoặc trang sơ đồ màu lớn nhất. Chữ hook to giữa màn hình (chọn từ thư viện hook)."
+        ],
+        [
+          "2–24s",
+          "Lật liên tục, mỗi ~3 giây dừng 1 trang framework/sơ đồ: tay tô dạ quang, dán giấy note ghi nỗi đau ngắn. 1–2 câu chữ phụ kiểu “Turn chaos into control.”"
+        ],
+        [
+          "24–30s",
+          "Gập sách, cận bìa. Chữ: tên sách + “Instant PDF download”."
+        ],
+        [
+          "Kỹ thuật",
+          "Dọc 9:16, quay điện thoại, ánh sáng tự nhiên, nhạc nền không lời, không cần giọng nói. Caption = lời hứa 1 câu + mục lục. Tiêu đề “Instant PDF Download”. Nút Shop now."
+        ]
+      ]
+    },
+    {
+      "name": "K2 · Product Demo + Voiceover Problem-led (mẫu #2)",
+      "evidence": "1 mẫu, 38.406 reach, 1.536/ngày: nên thử như biến thể của K1",
+      "beats": [
+        [
+          "0–4s",
+          "“You ever [tình huống công sở] and just hope [nỗi lo]?” (giọng nói, hình là sách đang lật)"
+        ],
+        [
+          "4–12s",
+          "Leo thang: “You did [chuẩn bị]… Then [một câu hỏi/sự cố] and everything falls apart.”"
+        ],
+        [
+          "12–18s",
+          "Đảo nhận thức: “That's not a [knowledge] problem. That's a [system] problem.”"
+        ],
+        [
+          "18–28s",
+          "Chuyên gia làm khác thế nào, gọi tên 2–3 framework trong sách trong khi tay lật đúng trang đó."
+        ],
+        [
+          "28–34s",
+          "Tên sách + CTA 3 chữ: “Stop guessing, start solving.”"
+        ]
+      ]
+    },
+    {
+      "name": "K3 · Talking Head cầm sách",
+      "evidence": "2 phiên bản từng chạy 287–289 ngày, nhưng Talking Head nói chung sống trung vị 10 ngày và chỉ 9 reach/mẫu/ngày hiện tại: độ tin cậy thấp, nên thử 1–2 mẫu",
+      "beats": [
+        [
+          "0–3s",
+          "Người (tác giả hoặc người đóng) cầm sách, nói 1 câu: “How [chuyên gia] think about [vấn đề].”"
+        ],
+        [
+          "3–25s",
+          "Giải thích 1 framework trong sách bằng 3 ý; chèn cảnh cận trang sách tương ứng."
+        ],
+        [
+          "25–30s",
+          "“It's all in [tên sách]. Instant PDF download.”"
+        ]
+      ]
+    }
+  ],
+  "test_plan": [
+    [
+      "Chuẩn bị (trước ngày 1)",
+      "In 1–2 cuốn bản in để quay. Quay 30–40 clip lật trang (3–5 giây/clip) + 5–10 clip cận bìa. Landing page: lời hứa, mục lục, ảnh trang trong, giá, hoàn tiền. Cài pixel + Conversions API, sự kiện Purchase."
+    ],
+    [
+      "Đợt 1 · ngày 1–7",
+      "10–12 mẫu trong 1 chiến dịch Sales, nhắm rộng (quốc gia nói tiếng Anh hoặc Worldwide), 18–65+: 6 mẫu K1 khác nhau chỉ ở câu chữ 2 giây đầu; 3 mẫu K2; 1–2 ảnh (bìa cầm tay + trang mục lục). Tất cả dùng chung caption mục lục."
+    ],
+    [
+      "Quyết định ngày 3–7",
+      "Họ tắt 50% mẫu mới trong 3 ngày. Bạn: để Meta tự dồn ngân sách; tắt mẫu mà Meta gần như không tiêu, và mẫu đã tiêu ≥ 1 lần giá sách mà chưa ra đơn (nên thử, chỉnh theo biên lợi nhuận của bạn)."
+    ],
+    [
+      "Đợt 2 · ngày 8–21",
+      "Lấy 1–2 mẫu sống tốt nhất, làm 5–8 biến thể: đổi câu hook, đổi trang mở đầu, thêm giọng nói nỗi đau (K2 trên hình K1), đổi nhạc. Đây là cách họ có 59 phiên bản Consulting Management sống ≥ 60 ngày."
+    ],
+    [
+      "Sau 3 tuần",
+      "Mẫu nào sống qua 14 ngày thì giữ chạy nền (ở họ, 75% loại này chạy tiếp ≥ 30 ngày). Thêm mẫu khách thật khi có review. Bậc giá 2 và quiz chỉ xét khi đã có đơn đều."
+    ]
+  ],
+  "offer": [
+    "<b>Bắt đầu bằng trang 1 cuốn sách, dẫn thẳng từ QC.</b> Đó là cách họ chạy 10 tháng đầu và là nơi các QC sống lâu nhất dẫn tới.",
+    "<b>Giá:</b> sách lẻ của họ $39 (128 trang), không ghi trên QC. Bậc trên: gói 5 sách $79, toàn bộ $99. Với 1 cuốn, nên thử bậc 2 = sách + bộ checklist/template/printable trích từ sách (họ cũng bán 7 checklist và 9 bộ in kèm), và order bump ngay ở trang thanh toán.",
+    "<b>Bằng chứng trên landing:</b> họ dùng “80,000+ professionals · 190 countries · 4.97 · <0.4% refund rate · 30-day money-back”. Bạn chưa có số khách: dùng bảo hành hoàn tiền, ảnh trang trong, và review đầu tiên ngay khi có.",
+    "<b>Sale theo mùa là đòn phụ:</b> QC giảm giá sống ngắn nhất (trung vị 12 ngày). Họ chỉ tung dồn dập quanh Black Friday (33 QC năm 2025, 641 QC năm 2026), còn lại để công thức lật sách chạy nền."
+  ],
+  "limits": [
+    "Lịch sử cào ngày 15/12/2026 từ Meta Ad Library (active_status=all, country=ALL): 1.489 QC từ 21/05/2025. Meta chỉ cho biết ngày bắt đầu và ngày ngừng, không có chi tiêu, nên “sống lâu” là bằng chứng gián tiếp về lãi, không phải số đo trực tiếp.",
+    "39 QC có ngày bắt đầu đúng 21/05/2025, ngày sớm nhất trong dữ liệu: nhiều khả năng đây là mốc xa nhất Ad Library còn ghi, nên các QC này thực tế có thể đã chạy lâu hơn số ngày ghi trên thẻ.",
+    "Ngân sách có thể bị dồn sang QC khác, nên QC tắt sớm chưa chắc là lỗ: có thể nó bị thay bằng bản mới tốt hơn.",
+    "Không có reach cho QC đã tắt (chỉ cào reach cho 219 QC đang chạy). Phân loại nhóm QC lịch sử (sale, mục lục, gói…) làm tự động theo caption, tiêu đề, link; chữ trên video đọc từ ảnh thumbnail.",
+    "Bối cảnh của họ: thương hiệu đã có 13+ tháng dữ liệu pixel. Tài khoản mới của bạn sẽ học chậm hơn ở những ngày đầu."
+  ]
+}

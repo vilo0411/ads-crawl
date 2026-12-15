@@ -1,0 +1,154 @@
+{
+  "_source": "Đi tay trên Chrome 14/12/2026, chọn đáp án mẫu, không nhập dữ liệu cá nhân. Quiz không đòi email.",
+  "quiz_url": "https://business-explained.com/consulting-readiness-quiz/",
+  "header": "-85% OFF · HOLIDAY SALE FINAL HOURS + đồng hồ đếm ngược · 'Complete this quick quiz and get Holiday Sale 85% off deal'",
+  "questions": [
+    {
+      "q": "What describes you best?",
+      "type": "single",
+      "options": [
+        "Breaking into consulting",
+        "Leveling up in my career",
+        "Running a business",
+        "Managing a team or department",
+        "Exploring the field"
+      ]
+    },
+    {
+      "q": "What are you really after?",
+      "type": "multi",
+      "options": [
+        "Solving problems with more structure",
+        "Understanding the frameworks better",
+        "Mastering business across the board",
+        "Respect at work",
+        "Growing my business"
+      ]
+    },
+    {
+      "interstitial": "You're in the right place! 4.97 · 80,000+ professionals · 190 countries · <0.4% refund rate · '4 in 5 readers apply their first framework within a week'"
+    },
+    {
+      "q": "When you hit a problem you've never faced before, what do you do?",
+      "type": "multi",
+      "options": [
+        "Use Google / ChatGPT / Claude and piece something together",
+        "Lean on gut and past experience",
+        "Do the same few things, but results vary",
+        "Use a few frameworks I know",
+        "Apply a consistent, structured process"
+      ]
+    },
+    {
+      "q": "You have to convince the room your plan is right. What do you lean on?",
+      "type": "multi",
+      "options": [
+        "Confidence and how I deliver it",
+        "Piles of data and detail",
+        "Argumentation: the problem, the fix, and why",
+        "A story that makes it click",
+        "Proof it's worked before"
+      ]
+    },
+    {
+      "q": "Which of these frameworks have you actually used?",
+      "type": "multi",
+      "options": [
+        "MECE",
+        "SCQA",
+        "Porter's Five Forces",
+        "ICE Scoring",
+        "BCG Matrix",
+        "Root Cause / KPI Trees",
+        "The 80/20 Rule",
+        "Ansoff Matrix",
+        "TAM/SAM/SOM",
+        "Agile / Scrum / Kanban",
+        "Honestly, none of these yet"
+      ]
+    },
+    {
+      "q": "Which of these have you actually felt before?",
+      "type": "multi",
+      "options": [
+        "Nodded along about a framework I didn't know",
+        "Couldn't explain my reasoning when challenged",
+        "Had the right answer but couldn't prove it",
+        "Worried others knew things I'm expected to know",
+        "None of the above"
+      ]
+    },
+    {
+      "q": "What have you tried before?",
+      "type": "multi",
+      "options": [
+        "Business books",
+        "Courses / YouTube",
+        "An MBA (or thought about it)",
+        "Free stuff / winging it",
+        "Products that overpromised and underdelivered",
+        "Honestly, nothing structured yet"
+      ]
+    }
+  ],
+  "progress_copy": "Mỗi câu có dòng 'N more questions to the Holiday Sale'; sau câu 7: màn loading 'Building your Consulting Readiness Report… Scoring your structure… Mapping your gaps…'",
+  "result": "Điểm 'Consulting Readiness' (thử 2 lần: 36/100 và 27/100) so với 'Top consultants run at 85+' → '49/58-point gap', câu chẩn đoán theo đáp án (vd 'New problem? You open a search tab, not a method.'), 3 framework bạn chưa dùng (MECE, Porter, ICE) '+37 more in the eBook'",
+  "offer_ladder": [
+    {
+      "name": "Single eBook (Consulting Management Explained, 128 trang)",
+      "price": "$39"
+    },
+    {
+      "name": "Starter Pack 5 eBooks",
+      "price": "$79 (gạch $99, -20%)"
+    },
+    {
+      "name": "All 70 Products (54 eBooks, 7 checklists, 9 printable packs)",
+      "price": "$99 (gạch $659 / $196, -85%, 'lowest price ever', '$5093 if bought separately')"
+    }
+  ],
+  "shop_page_all_products": "Gạch $659 → $99, đếm ngược ~1h, '80,000 Satisfied Buyers', 4.93 sao, 30-day money-back, one-time payment",
+  "_source2": "Đi lại 15/12/2026: trang sản phẩm + advertorial (Playwright + Chrome), thêm 1 sách vào giỏ để xem checkout rồi xoá, không nhập dữ liệu, không thanh toán. Growth quiz bị Cloudflare chặn trình duyệt tự động nên không xem lại.",
+  "product_page": {
+    "url": "/shop/consulting-management-explained/",
+    "above_fold": "Thanh đầu trang 'CHRISTMAS SALE FINAL HOURS' + đếm ngược + nút 'Get all 70 products for $99'; ảnh 3D bìa sách + 5 ảnh trang trong; 4.93 sao + avatar khách; tiêu đề lời hứa 'How to solve any business problem, explained framework by framework across 109 pages'; 4 gạch đầu dòng lợi ích",
+    "offer_selector": "Chọn 1 trong 3 ngay trên trang: Single eBook $39 · Starter Pack 5 eBooks $79 (gạch $99) · All 70 Products $99 (gạch $659/$196, 'LOWEST PRICE EVER', '$4974 if bought separately')",
+    "trust": "No subscription · Instant access · One-time payment · 30-Day money-back 'no questions asked' · logo 'As featured in' · Apple Pay/Google Pay/Visa/Link",
+    "body": "Mô tả + mục lục đầy đủ 7 phần (giống caption QC) → khối upsell 'All 70 products for $99' → 98.9% feedback",
+    "countdown_note": "4 lần mở trang sản phẩm/advertorial trong ~10 phút đều hiện ~01h19m: đếm ngược lặp lại (evergreen), không phải hạn thật."
+  },
+  "checkout": {
+    "steps": "Thêm vào giỏ → thẳng /checkout (1 trang), không có trang giỏ riêng",
+    "in_checkout_upsell": "Banner 'Last Call' đếm ngược 3:00: 'You won't see this offer again, it's now or never!' $659 $196 → $99, nút 'Get all 70 products' (nâng cấp 1 chạm)",
+    "anchor": "Sách lẻ hiện $49 gạch → $39 'BLACK FRIDAY - 20% OFF', 'TOTAL SAVINGS $10'",
+    "fields": "Express checkout (Apple Pay, Google Pay, Stripe Link) trên cùng; chỉ hỏi Email, Họ, Tên; ô 'Sign me up to receive email updates' tick sẵn",
+    "trust": "30-day money-back, No monthly fees, Instant Access, 80,000+ customers, 3 review Trustpilot-style",
+    "post_purchase": "Không xem được (cần mua)"
+  },
+  "advertorial": {
+    "url": "/the-problem-solving-system-that-top-consultants-use-on-every-engagement/",
+    "ads": "104 QC 03–10/2026, nay còn 1",
+    "structure": [
+      "Tiêu đề kiểu bài báo + 'September 2026 · 9 min read'",
+      "Hook uy tín: 'McKinsey uses it. BCG uses it. Bain uses it. But why nobody taught it to the rest of us?'",
+      "Nỗi đau: họp, bị hỏi vặn, Google lúc 11 giờ đêm → map mỗi câu search vào 1 chương sách",
+      "So sánh Without / With a system (6 bước)",
+      "Khối offer giữa bài: 'LOWEST PRICE EVER', 40% off, đếm ngược, 'only on our website, not on Amazon'",
+      "'Be honest with yourself': 4 khoảnh khắc khó xử → chương tương ứng",
+      "Quiz 30 giây nhúng trong bài",
+      "5 framework minh hoạ, mỗi đoạn 1 CTA",
+      "'Monday morning test': 5 tình huống → chương",
+      "3 câu chuyện kết quả (40 phút, $340K, 42→3) ghi chức danh, không tên",
+      "Bảng so sánh với MBA / khoá học / sách / nội dung miễn phí",
+      "Số liệu tin cậy: 4.93/5, 80.000+, 190+ nước, <0.4% hoàn tiền",
+      "CTA cuối $49→$39"
+    ],
+    "ctas": "≥ 9 nút về trang sản phẩm, mỗi nút gắn tham số riêng ?src=adv-v1-3-<vị trí> để đo nút nào ra đơn"
+  },
+  "tech_stack": {
+    "platform": "WordPress + WooCommerce (theme Woodmart), WP Rocket, Cloudflare",
+    "payment": "Stripe (Apple Pay, Google Pay, Link)",
+    "email": "Klaviyo (form đăng ký, reviews, theo dõi hành vi)",
+    "tracking": "Meta Pixel + Pixel Manager Pro for WooCommerce, pixel first-party track.business-explained.com, GTM/gtag, Wicked Reports (đo attribution theo đơn hàng), tham số src= trên mọi CTA"
+  }
+}
